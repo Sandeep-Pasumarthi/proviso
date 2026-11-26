@@ -69,5 +69,15 @@
         }
       }
     }
+  },
+  "sops": {
+  "clause_id_format": "{sop}:v1:{section}.{rule}",
+  "examples": ["sop-complaints:v1:2.7", "sop-health:v1:9.3", "sop-motor:v1:4.9"],
+  "files": {
+    "sop-complaints": "data/sops/complaint-handling.md",
+    "sop-health": "data/sops/health-claims.md",
+    "sop-motor": "data/sops/motor-claims.md"
+  },
+  "insurer": "Proviso General Insurance Ltd (fictional). Case documents never name a real insurer or UIN."
   }
 }
