@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,6 +16,8 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://proviso:proviso@localhost:5432/proviso"
     redis_url: str = "redis://localhost:6379/0"
     cors_origins: list[str] = ["http://localhost:5173"]
+
+    openrouter_api_key: SecretStr | None = None
 
 
 @lru_cache
