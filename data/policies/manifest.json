@@ -1,19 +1,19 @@
 {
   "version_rule": "The wording version in force on the policy period start date governs every claim in that policy period. A revised wording applies from the next policy period that starts on or after its effective_from date.",
-  "clause_id": {
+    "clause_id": {
     "format": "{product}:{version}:{clause}",
-    "examples": [
-      "health:v1:6.1",
-      "health:v2:4.1.i",
-      "motor:v1:cond.1",
-      "motor:v2:s1a.5"
-    ],
+    "catalog": "data/policies/clauses.json",
+    "examples": ["health:v1:6.1", "health:v2:4.1.ii", "health:v1:9.1.1.vi", "health:v2:3.pre-existing-disease", "motor:v1:cond.1", "motor:v2:cond.i", "motor:v2:s1.dep", "motor:v2:ch5", "motor:v1:imt.22.a"],
     "rules": [
-      "All lowercase. product and version are the keys in this manifest (health/motor, v1/v2), never the UIN: the health UIN is the same in both versions.",
-      "clause is the number printed in that version's wording. Brackets become dots: 4.1(i) -> 4.1.i, 6.3(ii) -> 6.3.ii, 3(I) -> 3.i.",
-      "Motor parts get a prefix plus the number exactly as printed: Section I -> s1.<n> (v1), Section I(A) / I(B) -> s1a.<n> / s1b.<n> (v2), Section II -> s2.<n>, Section III -> s3.<n>, General Exceptions -> ge.<n>, Conditions -> cond.<n>. Arabic numbers stay Arabic and Roman numerals become lowercase roman, so notice of claim is motor:v1:cond.1 but motor:v2:cond.i. IMT endorsement 22 -> imt.22; add-on covers -> addon.<short-name>.<n>; unnumbered named parts -> idv, ncb, ded.",      "Cite the most specific clause that decides the point (6.1, not 6).",
-      "If a rule moves between versions, each version keeps its own number. That difference is what version-sensitive cases test.",
-      "Freeze these rules before Step 4. Day 3's chunker must produce exactly these IDs."
+      "Only IDs listed in the catalog are valid. SOPs, labels, run.py and the Day 3 chunker all use catalog IDs; `uv run python -m evals.corpus check-clauses` enforces this.",
+      "All lowercase. product and version are manifest keys, never the UIN.",
+      "clause is the path of printed labels from the outermost part inward, joined by dots: numbers as printed, Roman numerals as lowercase roman, letters lowercase, brackets dropped (4.1(ii) -> 4.1.ii, 6.1(d) -> 6.1.d).",
+      "When numbering restarts inside a section, prefix the section: item 1.1(vi) inside section 9 -> 9.1.1.vi. A note after a clause appends note<n>: 4.1.note2.",
+      "Unnumbered parts get a short name. Motor: s1 (v1 Section I), s1a and s1b (v2 Section I(A) and I(B)), s2, s3, ge, cond, imt.<n>[.<letter>], idv, ncb, ded, grv (grievances), cis.<row> (Customer Information Sheet), ch<n> (v2 chapters). Blocks inside motor Section I: s1.dep (depreciation), s1.exc.<n> (exclusions), s1.tow (towing); in v2 these are printed once after I(B) and apply to both, so they stay under s1.",
+      "Unnumbered definitions (health v2) use the defined term as a hyphenated slug: 3.pre-existing-disease.",
+      "Never cite ranges such as 6.1-6.3; cite each clause.",
+      "Evaluation matches an expected ID against retrieved or cited IDs that equal it or sit below it in the path (expected s1.dep matches s1.dep.2).",
+      "If a rule moves between versions, each version keeps its own path."
     ]
   },
   "products": {
