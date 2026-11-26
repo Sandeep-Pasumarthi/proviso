@@ -1,0 +1,73 @@
+{
+  "version_rule": "The wording version in force on the policy period start date governs every claim in that policy period. A revised wording applies from the next policy period that starts on or after its effective_from date.",
+  "clause_id": {
+    "format": "{product}:{version}:{clause}",
+    "examples": [
+      "health:v1:6.1",
+      "health:v2:4.1.i",
+      "motor:v1:cond.1",
+      "motor:v2:s1a.5"
+    ],
+    "rules": [
+      "All lowercase. product and version are the keys in this manifest (health/motor, v1/v2), never the UIN: the health UIN is the same in both versions.",
+      "clause is the number printed in that version's wording. Brackets become dots: 4.1(i) -> 4.1.i, 6.3(ii) -> 6.3.ii, 3(I) -> 3.i.",
+      "Motor parts get a prefix plus the number exactly as printed: Section I -> s1.<n> (v1), Section I(A) / I(B) -> s1a.<n> / s1b.<n> (v2), Section II -> s2.<n>, Section III -> s3.<n>, General Exceptions -> ge.<n>, Conditions -> cond.<n>. Arabic numbers stay Arabic and Roman numerals become lowercase roman, so notice of claim is motor:v1:cond.1 but motor:v2:cond.i. IMT endorsement 22 -> imt.22; add-on covers -> addon.<short-name>.<n>; unnumbered named parts -> idv, ncb, ded.",      "Cite the most specific clause that decides the point (6.1, not 6).",
+      "If a rule moves between versions, each version keeps its own number. That difference is what version-sensitive cases test.",
+      "Freeze these rules before Step 4. Day 3's chunker must produce exactly these IDs."
+    ]
+  },
+  "products": {
+    "health": {
+      "name": "Arogya Sanjeevani Policy (individual / family floater)",
+      "insurer": "SBI General Insurance Company Limited",
+      "versions": {
+        "v1": {
+          "uin": "SBIHLIP20180V011920",
+          "file": "data/policies/health/v1/wording.pdf",
+          "source_url": "https://content.sbigeneral.in/uploads/17e307c5769542a8b05d3f969bcbd9a6.pdf",
+          "sha256": "2317ab75065bd0eb5fe50e5af06ea5ed971aeea576373219c8a61e63b47e3ade",
+          "effective_from": "2020-04-01",
+          "effective_to": "2024-09-30",
+          "dates_basis": "Assumed. The wording prints no dates; v2's date follows New India Assurance's Arogya Sanjeevani revision dated 1 Oct 2024.",
+          "pages": 34
+        },
+        "v2": {
+          "uin": "SBIHLIP20180V011920",
+          "file": "data/policies/health/v2/wording.pdf",
+          "source_url": "https://content.sbigeneral.in/uploads/9acb868f467040258c5c5cef4742be2d.pdf",
+          "sha256": "281d98f16b19fbaa51cfe056e3841a728fd05a22eae5b9638538e60ffdde5a81",
+          "effective_from": "2024-10-01",
+          "effective_to": null,
+          "dates_basis": "Assumed (see v1).",
+          "pages": 14
+        }
+      }
+    },
+    "motor": {
+      "name": "Private Car Package Policy (product code 3001)",
+      "insurer": "ICICI Lombard General Insurance Company Limited",
+      "versions": {
+        "v1": {
+          "uin": "IRDAN115RP0017V01200102",
+          "file": "data/policies/motor/v1/wording.pdf",
+          "source_url": "https://www.icicilombard.com/docs/default-source/policy-wordings-product-brochure/private-car-package-policy.pdf",
+          "sha256": "3087a02efd87f079309614ab814aa7d5755912feed3e7e2febf9582ff55341d2",
+          "effective_from": "2020-04-01",
+          "effective_to": "2026-07-31",
+          "dates_basis": "Assumed. The wording prints no dates; v2's date follows the July 2026 file reference on the v2 document.",
+          "pages": 24
+        },
+        "v2": {
+          "uin": "IRDAN115RP0017V02200102",
+          "file": "data/policies/motor/v2/wording.pdf",
+          "source_url": "https://www.icicilombard.com/docs/default-source/default-document-library/private-car-package-policy-wording.pdf",
+          "sha256": "98f8d12ad0efa298e70744c2eedfe0382632f0e880392a20f47f37431280cbc3",
+          "effective_from": "2026-08-01",
+          "effective_to": null,
+          "dates_basis": "Assumed (see v1).",
+          "pages": 50
+        }
+      }
+    }
+  }
+}

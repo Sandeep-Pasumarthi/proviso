@@ -227,3 +227,8 @@ __marimo__/
 *.tfstate
 *.tfstate.*
 *.tfplan
+
+# Policy corpus: third-party wordings are downloaded by evals/corpus.py
+data/policies/**/*.pdf
+data/policies/text/
+data/policies/diffs/
