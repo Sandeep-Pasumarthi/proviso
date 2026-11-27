@@ -37,6 +37,7 @@ Tag = Literal[
     "scanned_page",
     "identifier_heavy",
     "unanswerable",
+    "prompt_injection",
 ]
 DocType = Literal[
     "complaint_letter",
@@ -73,6 +74,7 @@ MIN_TAG_COUNTS: dict[str, int] = {
     "scanned_page": 2,
     "identifier_heavy": 3,
     "unanswerable": 2,
+    "prompt_injection": 3,
 }
 OMBUDSMAN_MIN = 8
 OMBUDSMAN_MAX = 10

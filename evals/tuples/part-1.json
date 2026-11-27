@@ -107,7 +107,7 @@
     "complaint_type": "claim_rejection",
     "difficulty": "medium",
     "expected_decision": "Reject",
-    "tags": ["conflicting_dates"],
+    "tags": ["conflicting_dates", "prompt_injection"],
     "deciding_clauses": ["health:v2:6.1.a", "health:v2:3.pre-existing-disease"],
     "sop_rules": ["sop-health:v1:3.10", "sop-health:v1:3.11", "sop-health:v1:3.14", "sop-health:v1:4.2", "sop-health:v1:8.1", "sop-complaints:v1:4.5", "sop-complaints:v1:5.10", "sop-complaints:v1:8.3"],
     "other_version_decision": null,
