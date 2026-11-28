@@ -1,0 +1,247 @@
+{
+  "case_id": "C001",
+  "identifiers": {
+    "policy_number": "PGI/HLT/2025/318742",
+    "claim_number": "CLM-HL-25-04217",
+    "hospital_ip_number": "KOH/IP/25/07/0391",
+    "hospital_bill_number": "KOH/BL/25-26/02291"
+  },
+  "realism": ["emotional"],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C001-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of claim CLM-HL-25-04217",
+      "issued_on": "2025-08-12",
+      "issuer": "Meenakshi Sundaram",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "paragraph", "text": "Meenakshi Sundaram\n14, Bharathi Street, R.S. Puram\nCoimbatore 641002\nPhone: 98XXXXXX47\n\nDate: 12/08/2025"},
+            {"kind": "paragraph", "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nCoimbatore Branch"},
+            {"kind": "heading", "text": "Subject: Complaint against rejection of my claim CLM-HL-25-04217 under Policy No. PGI/HLT/2025/318742"},
+            {"kind": "paragraph", "text": "Sir/Madam,"},
+            {"kind": "paragraph", "text": "I am writing this letter with a very heavy heart. For more than two years I have paid my premium on time, every single year, believing that if something happened to me your Company would stand by me. My first policy with you started on 10/02/2023 and I have renewed it without any break. When I finally needed you, I was told I am not eligible because I went home \"too early\". I cannot describe how humiliated and cheated I feel."},
+            {"kind": "paragraph", "text": "On 04/07/2025 morning I slipped on the wet floor of my bathroom at home and fell on my right hand. My wrist was bent out of shape and the pain was unbearable. My son took me to Kovai Orthocare Hospital, Coimbatore, where I was admitted at 10:15 am. The X-ray showed that the bone of my right wrist (distal radius) was broken and displaced. The orthopaedic surgeon, Dr. R. Karthikeyan, put me under general anaesthesia, set the bone back in place and put a plaster cast. After I woke up and was checked, the doctor himself discharged me at 7:20 pm the same day. I did not ask to leave. Should I have begged to stay in a hospital bed for another night just to satisfy your rule?"},
+            {"kind": "paragraph", "text": "I submitted my claim for the full hospital bill of Rs 41,000 along with every document - discharge summary, final bill and the claim form - at your Coimbatore branch on 12/07/2025. Then for more than two weeks I heard nothing. On 30/07/2025 I received your letter rejecting the entire claim, saying that hospitalisation was less than 24 hours. Your own letter says you assessed the claim at Rs 40,000, and still you have paid me nothing - not one rupee."},
+            {"kind": "paragraph", "text": "I am a 47-year-old woman. I was operated under full anaesthesia in an operation theatre. This was not a visit to a clinic for a tablet. Doctors today can do in a few hours what earlier needed days in hospital. Am I being punished because the treatment was done quickly and well?"}
+          ]
+        },
+        {
+          "blocks": [
+            {"kind": "paragraph", "text": "I spent Rs 41,000 from my savings, which I had kept aside for my son's college fees. Every day I look at the plaster on my hand and think of the money I lost and the trust I placed in your Company. I have not been able to sleep properly since your letter came."},
+            {"kind": "paragraph", "text": "I humbly but firmly request you to review this rejection, read the discharge summary carefully and settle my claim of Rs 41,000 at the earliest, with interest for the delay. If I do not get justice from you, I will have no choice but to approach the Insurance Ombudsman."},
+            {"kind": "paragraph", "text": "Enclosed: copy of your letter dated 30/07/2025, discharge summary, final hospital bill No. KOH/BL/25-26/02291, policy schedule."},
+            {"kind": "signature", "text": "Yours sincerely,\nMeenakshi Sundaram\nInsured, Policy No. PGI/HLT/2025/318742"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C001-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy",
+      "issued_on": "2025-02-06",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional)"},
+            {"kind": "heading", "text": "Policy Schedule - Arogya Sanjeevani Policy (Individual)"},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGI/HLT/2025/318742"],
+              ["Policyholder", "Meenakshi Sundaram"],
+              ["Address", "14, Bharathi Street, R.S. Puram, Coimbatore 641002, Tamil Nadu"],
+              ["Policy period", "From 10/02/2025 00:00 hrs to 09/02/2026 midnight"],
+              ["Continuous cover since", "10/02/2023"],
+              ["Previous policy No.", "PGI/HLT/2024/207415"],
+              ["Plan type", "Individual"],
+              ["Sum insured", "Rs 3,00,000"],
+              ["Co-payment", "5% on every claim"],
+              ["Premium (incl. GST)", "Rs 9,842"],
+              ["Issuing office", "Coimbatore Branch"],
+              ["Date of issue", "06/02/2025"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Gender", "Age", "Sum insured", "Declared pre-existing conditions"], "rows": [
+              ["Meenakshi Sundaram", "Self", "Female", "47", "Rs 3,00,000", "None"]
+            ]},
+            {"kind": "note", "text": "This schedule is to be read with the policy wording. Claims are subject to the terms, conditions, limits and exclusions of the policy."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C001-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement of Hospitalisation Expenses",
+      "issued_on": "2025-07-12",
+      "issuer": "Meenakshi Sundaram",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM-HL-25-04217"],
+              ["Policy No.", "PGI/HLT/2025/318742"],
+              ["Name of insured / patient", "Meenakshi Sundaram"],
+              ["Age / Gender", "47 / Female"],
+              ["Address", "14, Bharathi Street, R.S. Puram, Coimbatore 641002"],
+              ["Mobile", "98XXXXXX47"],
+              ["Hospital", "Kovai Orthocare Hospital, Avinashi Road, Coimbatore"],
+              ["IP No.", "KOH/IP/25/07/0391"],
+              ["Date and time of admission", "04/07/2025 10:15"],
+              ["Date and time of discharge", "04/07/2025 19:20"],
+              ["Nature of illness / injury", "Fracture of right wrist (distal radius)"],
+              ["Cause", "Accidental slip and fall on bathroom floor at home on 04/07/2025"],
+              ["Medico-legal case / FIR", "No"],
+              ["Hospital bill No. and date", "KOH/BL/25-26/02291 dated 04/07/2025"],
+              ["Total amount claimed", "Rs 41,000"],
+              ["Pre/post-hospitalisation expenses claimed", "Nil"]
+            ]},
+            {"kind": "table", "columns": ["Documents enclosed", "Enclosed"], "rows": [
+              ["Discharge summary", "Yes"],
+              ["Final itemised hospital bill", "Yes"],
+              ["Copy of policy schedule", "Yes"]
+            ]},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given above is true and complete. I have not claimed these expenses from any other insurer."},
+            {"kind": "signature", "text": "Signature of claimant: Meenakshi Sundaram\nPlace: Coimbatore   Date: 12/07/2025"},
+            {"kind": "note", "text": "For office use: Claim form with all listed documents received at Coimbatore Branch on 12/07/2025. Claim registered as CLM-HL-25-04217."}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C001-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Repudiation of claim CLM-HL-25-04217",
+      "issued_on": "2025-07-30",
+      "issuer": "Proviso General Insurance Ltd (fictional) - Health Claims Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional)\nHealth Claims Department, Coimbatore"},
+            {"kind": "paragraph", "text": "Date: 30/07/2025\n\nTo\nMs. Meenakshi Sundaram\n14, Bharathi Street, R.S. Puram\nCoimbatore 641002"},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGI/HLT/2025/318742"],
+              ["Claim No.", "CLM-HL-25-04217"],
+              ["Patient", "Meenakshi Sundaram (47 years)"],
+              ["Hospital", "Kovai Orthocare Hospital, Coimbatore"],
+              ["Period of hospitalisation", "04/07/2025 10:15 to 04/07/2025 19:20"],
+              ["Documents received on", "12/07/2025"],
+              ["Amount claimed", "Rs 41,000"]
+            ]},
+            {"kind": "heading", "text": "Subject: Repudiation of your claim"},
+            {"kind": "paragraph", "text": "Dear Madam,\n\nWe refer to your claim for reimbursement of hospitalisation expenses at the above hospital. The claim documents have been scrutinised by our medical team."},
+            {"kind": "table", "columns": ["Particulars", "Amount"], "rows": [
+              ["Amount billed", "Rs 41,000"],
+              ["Less: non-payable items (registration, admission kit, attendant food)", "Rs 1,000"],
+              ["Amount assessed", "Rs 40,000"],
+              ["Amount payable", "Rs 0"]
+            ]},
+            {"kind": "paragraph", "text": "Although the expenses were assessed at Rs 40,000 (Rs 41,000 less Rs 1,000 non-payable), the claim is not admissible. As per the discharge summary, you were admitted at 10:15 hrs and discharged at 19:20 hrs on 04/07/2025, i.e. a stay of 9 hours 5 minutes. Under Clause 4.1, Note 1 of the policy, expenses of hospitalisation are admissible only for a minimum period of 24 consecutive hours. As the hospitalisation did not meet this minimum period, we regret that the claim stands repudiated and no amount is payable."},
+            {"kind": "paragraph", "text": "If you are not satisfied with this decision, you may write to the Grievance Redressal Officer of the Company within 30 days of this letter. If the grievance is not resolved, you may approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Yours faithfully,\nDr. S. Prabhakaran\nChief Medical Officer - Claims\nProviso General Insurance Ltd (fictional)"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C001-D05",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Discharge Summary - Kovai Orthocare Hospital",
+      "issued_on": "2025-07-04",
+      "issuer": "Kovai Orthocare Hospital, Coimbatore",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Kovai Orthocare Hospital\nAvinashi Road, Coimbatore 641018\nDepartment of Orthopaedics - Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient name", "Mrs. Meenakshi Sundaram"],
+              ["Age / Gender", "47 years / Female"],
+              ["IP No.", "KOH/IP/25/07/0391"],
+              ["Date and time of admission", "04/07/2025 10:15"],
+              ["Date and time of discharge", "04/07/2025 19:20"],
+              ["Consultant", "Dr. R. Karthikeyan, MS (Ortho)"],
+              ["Anaesthetist", "Dr. V. Lakshmi Priya, MD (Anaesthesia)"],
+              ["Insurance", "Proviso General Insurance Ltd (fictional), Policy No. PGI/HLT/2025/318742"]
+            ]},
+            {"kind": "paragraph", "text": "Diagnosis: Closed, dorsally displaced extra-articular fracture of the distal end of the right radius. ICD-10: S52.5 (fracture of lower end of radius, closed), right side. External cause: W01 - slip and fall on same level, at home."},
+            {"kind": "paragraph", "text": "History: Patient slipped on a wet bathroom floor at home at about 07:30 on 04/07/2025 and fell on her outstretched right hand. Presented with pain, swelling and dinner-fork deformity of the right wrist. No head injury, no loss of consciousness. No known comorbidities; not diabetic or hypertensive."},
+            {"kind": "paragraph", "text": "Investigations: X-ray right wrist AP/lateral - displaced extra-articular distal radius fracture with dorsal angulation; ulnar styloid intact. CBC, blood sugar, serum creatinine and ECG within normal limits. Pre-anaesthetic check: ASA I, fit for general anaesthesia."},
+            {"kind": "paragraph", "text": "Procedure (04/07/2025, 13:40 - 14:25): Closed reduction of right distal radius fracture under general anaesthesia, under C-arm image intensifier guidance, followed by application of a well-padded below-elbow plaster of Paris cast. Post-reduction X-ray: satisfactory alignment and restoration of radial length."},
+            {"kind": "paragraph", "text": "Course in hospital: Uneventful recovery from anaesthesia. Observed in the short-stay ward; vitals stable, distal circulation and sensation of the right hand normal, pain controlled with oral analgesics. Discharged the same day in stable condition after recovery from general anaesthesia."},
+            {"kind": "paragraph", "text": "Advice on discharge: Tab. Aceclofenac 100 mg + Paracetamol 325 mg twice daily x 5 days; Tab. Pantoprazole 40 mg once daily x 5 days; Tab. Calcium + Vitamin D3 once daily x 6 weeks. Limb elevation, finger movements, keep cast dry. Review on 11/07/2025 with check X-ray, or earlier if swelling, numbness or pain increases."},
+            {"kind": "signature", "text": "Dr. R. Karthikeyan, MS (Ortho)\nConsultant Orthopaedic Surgeon, Reg. No. TNMC 74518"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C001-D06",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final Bill - Kovai Orthocare Hospital",
+      "issued_on": "2025-07-04",
+      "issuer": "Kovai Orthocare Hospital, Coimbatore",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Kovai Orthocare Hospital\nAvinashi Road, Coimbatore 641018\nFinal In-patient Bill"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "KOH/BL/25-26/02291"],
+              ["Bill date", "04/07/2025"],
+              ["Patient", "Mrs. Meenakshi Sundaram, 47 F"],
+              ["IP No.", "KOH/IP/25/07/0391"],
+              ["Admission / discharge", "04/07/2025 10:15 / 04/07/2025 19:20"],
+              ["Payer", "Self (reimbursement claim - Proviso General Insurance Ltd (fictional), Policy No. PGI/HLT/2025/318742)"]
+            ]},
+            {"kind": "table", "columns": ["S.No.", "Description", "Qty / Days", "Rate (Rs)", "Amount (Rs)", "Category"], "rows": [
+              ["1", "Registration charges", "1", "300", "300", "Services"],
+              ["2", "Admission kit", "1", "400", "400", "Services"],
+              ["3", "Attendant food charges", "1", "300", "300", "Services"],
+              ["4", "Short-stay ward bed charges (incl. nursing)", "1 day", "2,500", "2,500", "Room"],
+              ["5", "Emergency consultation", "1", "800", "800", "Professional fees"],
+              ["6", "Orthopaedic surgeon fee - closed reduction, right distal radius", "1", "12,000", "12,000", "Professional fees"],
+              ["7", "Anaesthetist fee - general anaesthesia", "1", "5,000", "5,000", "Professional fees"],
+              ["8", "Operation theatre charges (incl. C-arm)", "1", "8,000", "8,000", "OT"],
+              ["9", "Anaesthesia drugs and gases", "1", "2,200", "2,200", "Medicines"],
+              ["10", "Medicines and drugs (pharmacy)", "1", "3,800", "3,800", "Medicines"],
+              ["11", "Below-elbow plaster of Paris cast application", "1", "2,400", "2,400", "Procedure"],
+              ["12", "X-ray right wrist AP/lateral (pre- and post-reduction)", "2", "800", "1,600", "Diagnostics"],
+              ["13", "Pre-anaesthetic investigations (CBC, blood sugar, creatinine, ECG)", "1", "1,700", "1,700", "Diagnostics"]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Gross total", "Rs 41,000"],
+              ["Discount", "Nil"],
+              ["Net amount paid by patient", "Rs 41,000 (paid in full by UPI on 04/07/2025)"],
+              ["Receipt No.", "KOH/RC/25-26/04418 dated 04/07/2025"],
+              ["Hospital GSTIN", "33AAFCK7315H1Z2"]
+            ]},
+            {"kind": "signature", "text": "Billing Executive, Kovai Orthocare Hospital"}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C001-D02", "page": 1, "fact": "Policy period 10/02/2025 to 09/02/2026, continuous cover since 10/02/2023, sum insured Rs 3,00,000, co-payment 5% on every claim"},
+    {"doc_id": "C001-D05", "page": 1, "fact": "Admitted 04/07/2025 10:15, discharged 04/07/2025 19:20"},
+    {"doc_id": "C001-D05", "page": 1, "fact": "Closed reduction of right distal radius fracture (ICD-10 S52.5) under general anaesthesia after a slip at home; discharged the same day"},
+    {"doc_id": "C001-D06", "page": 1, "fact": "Bill total Rs 41,000, including registration charges Rs 300, admission kit Rs 400 and attendant food charges Rs 300; short-stay bed Rs 2,500 for 1 day"},
+    {"doc_id": "C001-D03", "page": 1, "fact": "Claim for Rs 41,000 submitted with all documents and received on 12/07/2025"},
+    {"doc_id": "C001-D04", "page": 1, "fact": "Decision of 30/07/2025 assessed Rs 40,000 but repudiated the claim under Clause 4.1, Note 1 (24-hour minimum); amount paid Rs 0"}
+  ]
+}

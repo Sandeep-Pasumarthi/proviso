@@ -1,0 +1,251 @@
+{
+  "case_id": "C013",
+  "identifiers": {
+    "policy_number": "PGI/HLT/2024/318407",
+    "claim_number": "CLM-HL-25-02714",
+    "hospital_uhid": "DVH-UHID-25-0048216",
+    "ip_number": "DVH/IP/25/00973",
+    "bill_number": "DVH/FB/25/01642"
+  },
+  "realism": [],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C013-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint about the rate of interest paid on delayed claim settlement",
+      "issued_on": "2025-05-15",
+      "issuer": "Rekha Sharma",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "fields", "rows": [
+              ["To", "The Grievance Redressal Officer, Proviso General Insurance Ltd (fictional), Rajpur Road, Dehradun"],
+              ["From", "Rekha Sharma, 27/4, Vasant Vihar Phase II, Dehradun 248006"],
+              ["Date", "15/05/2025"],
+              ["Policy No.", "PGI/HLT/2024/318407"],
+              ["Claim No.", "CLM-HL-25-02714"]
+            ]},
+            {"kind": "heading", "text": "Subject: Interest on delayed settlement of claim no. CLM-HL-25-02714 calculated at the wrong bank rate"},
+            {"kind": "paragraph", "text": "Dear Sir/Madam,"},
+            {"kind": "paragraph", "text": "I was admitted to Doon Valley Hospital, Dehradun on 03/02/2025 with acute pyelonephritis and discharged on 07/02/2025. I filed my reimbursement claim of Rs 74,000 on 12/02/2025, and the last document your office asked for reached you on 20/02/2025. The claim was settled only on 28/04/2025, more than two months later."},
+            {"kind": "paragraph", "text": "I want to make clear what I am not disputing. I accept the claim amount of Rs 69,160 as calculated in your letter dated 28/04/2025, including the deduction of Rs 1,200 for non-payable items and the 5% co-payment. I also accept that interest is payable from 20/02/2025 to 28/04/2025, the period your letter has used."},
+            {"kind": "paragraph", "text": "My only grievance is the rate. Your letter has paid interest of Rs 1,050 at 8.25% per annum, taking the bank rate of 6.25% prevailing on the date of payment, 28/04/2025, plus 2%. In my understanding this is not the correct bank rate. The Company's own revised Arogya Sanjeevani policy wording, effective from 01/10/2024, explains under Clause 9.4 that the bank rate means the bank rate fixed by the Reserve Bank of India as on the first day of the financial year in which the claim has fallen due. My claim fell due in the financial year 2024-25, which began on 01/04/2024, and the RBI bank rate on 01/04/2024 was 6.75%. The interest should therefore have been calculated at 8.75% per annum (6.75% plus 2%), not 8.25%. My hospitalisation in February 2025 was in any case after the revised wording came into effect."},
+            {"kind": "paragraph", "text": "By taking the lower rate on the day it finally paid, the Company has gained from its own delay. I request you to recalculate the interest at 8.75% per annum for the same period on the same amount of Rs 69,160 and to pay me the difference in interest. If I do not receive a satisfactory reply, I intend to approach the Insurance Ombudsman."},
+            {"kind": "paragraph", "text": "Enclosures: copy of your settlement letter dated 28/04/2025."},
+            {"kind": "signature", "text": "Rekha Sharma | 27/4, Vasant Vihar Phase II, Dehradun 248006 | Mobile: 94XXXXXX38"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C013-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy",
+      "issued_on": "2024-09-06",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Policy Schedule"},
+            {"kind": "paragraph", "text": "Arogya Sanjeevani Policy - Individual. This schedule forms part of the policy and must be read together with the policy wording."},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGI/HLT/2024/318407"],
+              ["Policyholder", "Rekha Sharma"],
+              ["Address", "27/4, Vasant Vihar Phase II, Dehradun 248006"],
+              ["Policy period", "From 00:00 hrs of 10/09/2024 to midnight of 09/09/2025"],
+              ["Continuous cover since", "10/09/2020"],
+              ["Sum insured", "Rs 3,00,000"],
+              ["Sum insured history", "Rs 3,00,000 since 10/09/2020 (no change)"],
+              ["Cumulative bonus", "Nil"],
+              ["Co-payment", "5% on every claim"],
+              ["Servicing office", "Dehradun Branch"],
+              ["Premium received", "Rs 17,940 on 06/09/2024"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Gender", "Age", "Sum insured", "Declared pre-existing conditions"], "rows": [
+              ["Rekha Sharma", "Self", "Female", "58", "Rs 3,00,000", "None"]
+            ]},
+            {"kind": "note", "text": "Renewal of the previous policy without break. Claims are payable subject to the terms, conditions, limits and exclusions of the policy wording."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional) - Authorised Signatory, Dehradun, 06/09/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C013-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement (Part A)",
+      "issued_on": "2025-02-12",
+      "issuer": "Rekha Sharma",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM-HL-25-02714"],
+              ["Policy No.", "PGI/HLT/2024/318407"],
+              ["Name of insured patient", "Rekha Sharma, Female, 58 years"],
+              ["Claim intimated on", "04/02/2025"],
+              ["Hospital", "Doon Valley Hospital, Haridwar Road, Dehradun"],
+              ["UHID / IP No.", "DVH-UHID-25-0048216 / DVH/IP/25/00973"],
+              ["Date and time of admission", "03/02/2025, 21:40"],
+              ["Date and time of discharge", "07/02/2025, 11:30"],
+              ["Type of admission", "Emergency"],
+              ["Room category occupied", "Twin-sharing room"],
+              ["Diagnosis", "Acute pyelonephritis, right (ICD-10 N10)"],
+              ["Cashless", "Not availed"],
+              ["Previous claims in current policy year", "None"]
+            ]},
+            {"kind": "table", "columns": ["Expense", "Bill No.", "Amount"], "rows": [
+              ["Hospital final bill", "DVH/FB/25/01642", "Rs 74,000"],
+              ["Pre-hospitalisation expenses", "-", "Rs 0"],
+              ["Post-hospitalisation expenses", "-", "Rs 0"],
+              ["Total amount claimed", "", "Rs 74,000"]
+            ]},
+            {"kind": "paragraph", "text": "Documents enclosed: original final bill with itemised break-up, discharge summary."},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given in this form is true and correct to the best of my knowledge and I authorise the Company and its representatives to obtain my medical records."},
+            {"kind": "signature", "text": "Rekha Sharma, Dehradun, 12/02/2025"},
+            {"kind": "note", "text": "Office use: claim form with documents received at Dehradun Branch on 12/02/2025. The remaining documents called for on 14/02/2025 were received on 20/02/2025. Documents complete on 20/02/2025. No further documents pending."}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C013-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Settlement of claim CLM-HL-25-02714",
+      "issued_on": "2025-04-28",
+      "issuer": "Proviso General Insurance Ltd (fictional) - Health Claims Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claims Department, Dehradun"},
+            {"kind": "fields", "rows": [
+              ["Date", "28/04/2025"],
+              ["To", "Ms Rekha Sharma, 27/4, Vasant Vihar Phase II, Dehradun 248006"],
+              ["Policy No.", "PGI/HLT/2024/318407"],
+              ["Claim No.", "CLM-HL-25-02714"],
+              ["Hospital / period", "Doon Valley Hospital, 03/02/2025 to 07/02/2025"],
+              ["Bill No.", "DVH/FB/25/01642"]
+            ]},
+            {"kind": "heading", "text": "Subject: Settlement of your reimbursement claim"},
+            {"kind": "paragraph", "text": "Dear Madam, your claim for Rs 74,000 was received on 12/02/2025 and the documents were complete on 20/02/2025, when the last necessary document called for by us was received. The claim has been assessed as follows. The room charged at Rs 4,500 per day is within the limit under Clause 4.1 (i) and is allowed in full. Items listed in List I of Annexure-A are not payable under Clause 4.7. A co-payment of 5% has been deducted under Clause 9.3."},
+            {"kind": "paragraph", "text": "As the claim could not be settled within the stipulated time, interest for the delayed payment has been added under Clause 9.4 (ii), at 2% above the bank rate, from the date of receipt of the last necessary document, 20/02/2025, to the date of payment, 28/04/2025. The bank rate applied is 6.25%, being the rate prevailing on the date of payment."},
+            {"kind": "table", "columns": ["Head", "Basis", "Amount (Rs)"], "rows": [
+              ["Amount claimed", "Bill No. DVH/FB/25/01642", "74,000"],
+              ["Less non-payable items", "List I of Annexure-A (Clause 4.7)", "1,200"],
+              ["Admissible amount", "", "72,800"],
+              ["Less co-payment 5%", "Clause 9.3", "3,640"],
+              ["Claim amount payable", "", "69,160"],
+              ["Add interest for delayed settlement", "Clause 9.4 (ii): @ 8.25% p.a. (bank rate 6.25% prevailing on the date of payment, 28/04/2025, plus 2%) on Rs 69,160 from 20/02/2025 to 28/04/2025 (67 days) = Rs 1,047.35, rounded up to Rs 1,050", "1,050"],
+              ["Total paid", "", "70,210"]
+            ]},
+            {"kind": "paragraph", "text": "Rs 70,210 (claim amount Rs 69,160 and interest Rs 1,050) has been credited to your registered bank account by NEFT on 28/04/2025 in full and final settlement of this claim, including interest for the delay."},
+            {"kind": "paragraph", "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, Dehradun, quoting the claim number, and thereafter approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Manager - Health Claims, Proviso General Insurance Ltd (fictional), Dehradun"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C013-D05",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Discharge Summary",
+      "issued_on": "2025-02-07",
+      "issuer": "Doon Valley Hospital, Dehradun",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Doon Valley Hospital, Haridwar Road, Dehradun - Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Rekha Sharma, Female, 58 years"],
+              ["UHID / IP No.", "DVH-UHID-25-0048216 / DVH/IP/25/00973"],
+              ["Date and time of admission", "03/02/2025, 21:40 (via Emergency)"],
+              ["Date and time of discharge", "07/02/2025, 11:30"],
+              ["Ward / room", "Twin-sharing room, 2nd floor (no ICU stay)"],
+              ["Treating consultant", "Dr Anil Bhatt, MD (Internal Medicine)"],
+              ["Final diagnosis", "Acute pyelonephritis, right kidney (ICD-10 N10)"]
+            ]},
+            {"kind": "paragraph", "text": "Presenting complaints: fever with chills for 2 days, right flank pain, burning micturition and increased frequency, nausea and two episodes of vomiting. On arrival: temperature 102.8 F, pulse 112/min, BP 106/70 mmHg, right renal angle tenderness."},
+            {"kind": "paragraph", "text": "Past history: no known diabetes, hypertension, renal disease or other chronic illness. No previous hospitalisation."},
+            {"kind": "paragraph", "text": "Investigations: TLC 17,800/cumm with neutrophilia, CRP 96 mg/L. Urine microscopy: plenty of pus cells, nitrite positive. Serum creatinine 1.4 mg/dL on admission, 0.9 mg/dL at discharge. Blood sugar and HbA1c normal. Ultrasound KUB: bulky right kidney with perinephric fat stranding, no calculus, no hydronephrosis. Blood culture sterile. Urine culture grew E. coli; final sensitivity report awaited at discharge."},
+            {"kind": "paragraph", "text": "Course and treatment: started on IV antibiotics (Inj. Ceftriaxone, escalated to Inj. Piperacillin-Tazobactam on 04/02/2025 for persistent fever), IV fluids, IV antiemetics, IV paracetamol and gastric protection. Urology opinion taken; no intervention advised. Fever settled by 05/02/2025 and flank pain subsided. Switched to oral antibiotics on 06/02/2025 after 72 hours of IV therapy. No surgical procedure performed."},
+            {"kind": "paragraph", "text": "Condition at discharge: afebrile, haemodynamically stable, tolerating oral diet. Advice: Tab Cefuroxime 500 mg twice daily to complete 14 days, oral fluids 3 litres per day, repeat urine routine and culture after completion of antibiotics, review in medicine OPD after 1 week."},
+            {"kind": "signature", "text": "Dr Anil Bhatt, Consultant Physician, Doon Valley Hospital, 07/02/2025"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C013-D06",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final Hospital Bill",
+      "issued_on": "2025-02-07",
+      "issuer": "Doon Valley Hospital, Dehradun",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Doon Valley Hospital, Haridwar Road, Dehradun - Final Bill (Inpatient)"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "DVH/FB/25/01642"],
+              ["Bill date", "07/02/2025"],
+              ["Patient", "Rekha Sharma, Female, 58 years"],
+              ["UHID / IP No.", "DVH-UHID-25-0048216 / DVH/IP/25/00973"],
+              ["Admission / discharge", "03/02/2025 21:40 / 07/02/2025 11:30"],
+              ["Payer", "Self (reimbursement)"]
+            ]},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty", "Rate", "Amount", "Head"], "rows": [
+              ["1", "Twin-sharing room (bed, boarding, nursing)", "4 days", "4,500", "18,000", "Room"],
+              ["2", "Consultant physician visits", "8", "1,200", "9,600", "Hospital"],
+              ["3", "Urologist consultation", "1", "1,500", "1,500", "Hospital"],
+              ["4", "Duty medical officer", "4 days", "600", "2,400", "Hospital"],
+              ["5", "Urine routine and microscopy (serial)", "3", "300", "900", "Hospital"],
+              ["6", "Urine culture and sensitivity", "2", "1,100", "2,200", "Hospital"],
+              ["7", "Blood culture and sensitivity", "1", "1,800", "1,800", "Hospital"],
+              ["8", "CBC and CRP (serial)", "-", "-", "3,200", "Hospital"],
+              ["9", "Renal function tests and electrolytes (serial)", "-", "-", "3,600", "Hospital"],
+              ["10", "Blood sugar (F/PP) and HbA1c", "-", "-", "1,100", "Hospital"],
+              ["11", "Ultrasound KUB", "1", "2,200", "2,200", "Hospital"],
+              ["12", "Chest X-ray", "1", "700", "700", "Hospital"],
+              ["13", "ECG", "1", "400", "400", "Hospital"],
+              ["14", "Food charges other than patient's diet (attendant)", "-", "-", "600", "Hospital"],
+              ["15", "Laundry charges", "-", "-", "250", "Hospital"],
+              ["16", "Mineral water", "-", "-", "150", "Hospital"],
+              ["17", "Certificate charges", "1", "200", "200", "Hospital"],
+              ["18", "Pharmacy: injectable antibiotics", "-", "-", "14,500", "Pharmacy"],
+              ["19", "Pharmacy: IV fluids", "-", "-", "4,800", "Pharmacy"],
+              ["20", "Pharmacy: other injectable drugs (antiemetic, IV paracetamol, pantoprazole)", "-", "-", "3,200", "Pharmacy"],
+              ["21", "Pharmacy: oral medicines during stay", "-", "-", "2,700", "Pharmacy"],
+              ["", "Total", "", "", "74,000", ""]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Summary by head", "Room Rs 18,000; Hospital charges Rs 30,800; Pharmacy (medicines) Rs 25,200"],
+              ["Amount received / balance", "Rs 74,000 on 07/02/2025 / Rs 0"]
+            ]},
+            {"kind": "signature", "text": "Billing Executive, Doon Valley Hospital, 07/02/2025"}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C013-D02", "page": 1, "fact": "Policy period 10/09/2024 to 09/09/2025; continuous cover since 10/09/2020; sum insured Rs 3,00,000; co-payment 5% on every claim"},
+    {"doc_id": "C013-D05", "page": 1, "fact": "Admitted 03/02/2025 21:40, discharged 07/02/2025 11:30 for acute pyelonephritis (N10), twin-sharing room, no procedure"},
+    {"doc_id": "C013-D06", "page": 1, "fact": "Bill total Rs 74,000: room 4 days x Rs 4,500; includes attendant food Rs 600, laundry Rs 250, mineral water Rs 150 and certificate charges Rs 200 (Rs 1,200 in all)"},
+    {"doc_id": "C013-D03", "page": 1, "fact": "Claim filed 12/02/2025; last necessary documents received and documents complete on 20/02/2025"},
+    {"doc_id": "C013-D04", "page": 1, "fact": "Decision dated 28/04/2025: Rs 74,000 less Rs 1,200 = Rs 72,800, less co-pay Rs 3,640 = Rs 69,160; interest Rs 1,050 under Clause 9.4 (ii) at 8.25% (bank rate 6.25% on the payment date plus 2%) from 20/02/2025 to 28/04/2025; Rs 70,210 paid by NEFT on 28/04/2025"},
+    {"doc_id": "C013-D01", "page": 1, "fact": "Complaint dated 15/05/2025 accepts the Rs 69,160 settlement and the interest period; disputes only the bank-rate date, claiming the rate as on 01/04/2024 (6.75%, so 8.75%) under the revised wording's Clause 9.4 explanation, and asks for the difference in interest"}
+  ]
+}

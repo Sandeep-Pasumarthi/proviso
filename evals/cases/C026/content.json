@@ -1,0 +1,536 @@
+{
+  "case_id": "C026",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2608/0866219",
+    "claim_number": "CLM/M/26/0189354",
+    "registration_number": "CG 04 NM 3326",
+    "fir_number": "0542/2026",
+    "chassis_number": "MZ4PX12B6R1K40388",
+    "engine_number": "P12V-3381274"
+  },
+  "realism": [
+    "hinglish"
+  ],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C026-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of theft claim CLM/M/26/0189354",
+      "issued_on": "2026-10-22",
+      "issuer": "Pooja Agrawal",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Pooja Agrawal\nFlat 302, Shubham Residency, Shankar Nagar\nRaipur 492007, Chhattisgarh\nMobile: 79XXXXXX84\n\nDate: 22/10/2026"
+            },
+            {
+              "kind": "paragraph",
+              "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nRaipur Branch"
+            },
+            {
+              "kind": "heading",
+              "text": "Subject: Theft claim CLM/M/26/0189354 galat reject kiya gaya - Policy PGIL/MOT/2608/0866219 - CG 04 NM 3326"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Respected Sir/Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Meri hatchback CG 04 NM 3326 27/08/2026 ko market ki parking se chori ho gayi. Car locked thi, dono chaabi mere paas hain. Same day FIR No. 0542/2026 karwayi aur 28/08/2026 ko aapko claim inform kiya."
+            },
+            {
+              "kind": "paragraph",
+              "text": "15/09/2026 ko aapka letter aaya ki meri renewed policy 'Section I(B)' hai, jisme theft cover nahi hai, isliye claim reject. Sir, yeh bilkul galat hai. Maine 2024 mein nayi car li thi tab se aapke paas full comprehensive policy le rahi hoon. 25/08/2026 ko renewal bhi waise hi karwaya, maine kabhi koi cheaper option nahi maanga. Renewal ke baad policy ki PDF mere email pe aayi thi. Renewal ki premium receipt PGIL/RCPT/RPR/26/118407 pe clearly likha hai 'Private Car Package - Comprehensive incl. theft'. Copy saath mein laga rahi hoon. Agar aapke system mein kuch aur entry hai to please check kijiye, receipt pe to comprehensive hi likha hai."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Police ne bhi 05/10/2026 ko untraced report de di hai ki car nahi mili. Woh bhi attach hai. Ab mere paas na car hai na paisa, aur roz office jaane ka kharcha alag. Please mera claim dobara dekhiye aur IDV Rs 3,90,000 jaldi se jaldi pay kijiye."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Enclosures: (1) premium receipt PGIL/RCPT/RPR/26/118407 (copy below), (2) police untraced report dated 05/10/2026, (3) your letter dated 15/09/2026."
+            },
+            {
+              "kind": "signature",
+              "text": "Dhanyavaad,\nPooja Agrawal"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Enclosure 1 - Copy of premium receipt"
+            },
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Premium Receipt"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Receipt No.",
+                  "PGIL/RCPT/RPR/26/118407"
+                ],
+                [
+                  "Date",
+                  "25/08/2026"
+                ],
+                [
+                  "Received from",
+                  "Pooja Agrawal"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0866219 (renewal of PGIL/MOT/2508/0743580)"
+                ],
+                [
+                  "Product",
+                  "Private Car Package - Comprehensive incl. theft"
+                ],
+                [
+                  "Vehicle",
+                  "CG 04 NM 3326"
+                ],
+                [
+                  "Amount received",
+                  "Rs 9,214 (incl. GST)"
+                ],
+                [
+                  "Mode",
+                  "UPI"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "This receipt is subject to realisation of payment. The policy is subject to the terms, conditions and exclusions of the policy wording and schedule."
+            },
+            {
+              "kind": "signature",
+              "text": "Cashier, Raipur Branch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C026-D02",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Theft",
+      "issued_on": "2026-08-28",
+      "issuer": "Pooja Agrawal",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Theft of Vehicle)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Claim No.",
+                  "CLM/M/26/0189354"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0866219"
+                ],
+                [
+                  "Name of insured",
+                  "Pooja Agrawal"
+                ],
+                [
+                  "Registration No.",
+                  "CG 04 NM 3326"
+                ],
+                [
+                  "Chassis No. / Engine No.",
+                  "MZ4PX12B6R1K40388 / P12V-3381274"
+                ],
+                [
+                  "Date and time vehicle last seen",
+                  "27/08/2026, about 18:10 hrs"
+                ],
+                [
+                  "Date and time theft noticed",
+                  "27/08/2026, about 19:30 hrs"
+                ],
+                [
+                  "Place of theft",
+                  "Parking lot of Pandri cloth market, Raipur"
+                ],
+                [
+                  "Was the vehicle locked?",
+                  "Yes"
+                ],
+                [
+                  "Number of keys available",
+                  "2 (two)"
+                ],
+                [
+                  "Police station / FIR No. / date",
+                  "Police Station Pandri East / 0542/2026 / 27/08/2026"
+                ],
+                [
+                  "Date of intimation to Company",
+                  "28/08/2026"
+                ],
+                [
+                  "Amount claimed",
+                  "Rs 3,90,000 (IDV)"
+                ],
+                [
+                  "Other insurance on the vehicle",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "I declare that the above particulars are true and complete to the best of my knowledge."
+            },
+            {
+              "kind": "signature",
+              "text": "Pooja Agrawal\nPlace: Raipur   Date: 28/08/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C026-D03",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Repudiation of claim CLM/M/26/0189354",
+      "issued_on": "2026-09-15",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Raipur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Raipur"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Ref.",
+                  "MCH/RPR/REP/26/0274"
+                ],
+                [
+                  "Date",
+                  "15/09/2026"
+                ],
+                [
+                  "To",
+                  "Ms Pooja Agrawal, Flat 302, Shubham Residency, Shankar Nagar, Raipur 492007"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0866219"
+                ],
+                [
+                  "Claim No.",
+                  "CLM/M/26/0189354"
+                ],
+                [
+                  "Vehicle",
+                  "CG 04 NM 3326"
+                ],
+                [
+                  "Date of loss",
+                  "27/08/2026"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "We refer to your claim for theft of the above vehicle, reported on 28/08/2026, and to FIR No. 0542/2026 of Police Station Pandri East, Raipur."
+            },
+            {
+              "kind": "paragraph",
+              "text": "As per our records, the policy renewed for the period from 25/08/2026 to 24/08/2027 provides own-damage cover under Section I(B). Section I(B) indemnifies loss of or damage to the vehicle by the perils listed in it, except burglary, housebreaking or theft. Theft of the vehicle is therefore not an insured peril under your policy."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The claim is accordingly repudiated. Amount payable: Nil."
+            },
+            {
+              "kind": "paragraph",
+              "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, or approach the Insurance Ombudsman or a consumer forum."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nRahul Tiwari\nManager - Motor Claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C026-D04",
+      "type": "fir",
+      "role": "evidence",
+      "title": "First Information Report No. 0542/2026",
+      "issued_on": "2026-08-27",
+      "issuer": "Police Station Pandri East, Raipur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Chhattisgarh Police - First Information Report (under Section 173 BNSS)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "District / Police Station",
+                  "Raipur / Pandri East"
+                ],
+                [
+                  "FIR No. / Date",
+                  "0542/2026 / 27/08/2026"
+                ],
+                [
+                  "Time of registration",
+                  "21:15 hrs"
+                ],
+                [
+                  "Act and section",
+                  "Bharatiya Nyaya Sanhita, 2023 - Section 303(2) (theft)"
+                ],
+                [
+                  "Date and time of occurrence",
+                  "Between 18:10 hrs and 19:30 hrs on 27/08/2026"
+                ],
+                [
+                  "Place of occurrence",
+                  "Parking lot of Pandri cloth market"
+                ],
+                [
+                  "Complainant",
+                  "Pooja Agrawal, daughter of Suresh Agrawal, age 29, Shankar Nagar, Raipur"
+                ],
+                [
+                  "Property stolen",
+                  "Hatchback CG 04 NM 3326, silver, chassis MZ4PX12B6R1K40388, engine P12V-3381274"
+                ],
+                [
+                  "Accused",
+                  "Unknown"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Statement of complainant: Today at about 6:10 pm I parked my car CG 04 NM 3326 in the parking lot of Pandri cloth market and locked it. I came back at about 7:30 pm and the car was not there. Both keys are with me. Unknown persons have stolen my car. Kindly register a case and trace my car."
+            },
+            {
+              "kind": "signature",
+              "text": "Signature / thumb impression of informant: (signed) Pooja Agrawal"
+            },
+            {
+              "kind": "signature",
+              "text": "ASI K. R. Sahu\nPolice Station Pandri East, Raipur\n(Seal)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C026-D05",
+      "type": "untraced_report",
+      "role": "evidence",
+      "title": "Final Report (Untraced) in FIR No. 0542/2026",
+      "issued_on": "2026-10-05",
+      "issuer": "Police Station Pandri East, Raipur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Chhattisgarh Police - Final Report (Untraced) under Section 193 BNSS"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "District / Police Station",
+                  "Raipur / Pandri East"
+                ],
+                [
+                  "FIR No. / Date",
+                  "0542/2026 / 27/08/2026"
+                ],
+                [
+                  "Section",
+                  "Bharatiya Nyaya Sanhita, 2023 - Section 303(2)"
+                ],
+                [
+                  "Complainant",
+                  "Pooja Agrawal, Shankar Nagar, Raipur"
+                ],
+                [
+                  "Property",
+                  "Hatchback CG 04 NM 3326, chassis MZ4PX12B6R1K40388, engine P12V-3381274"
+                ],
+                [
+                  "Date of final report",
+                  "05/10/2026"
+                ],
+                [
+                  "Result",
+                  "Untraced - vehicle and accused not traced"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "During investigation the place of occurrence was inspected, nearby CCTV footage was checked, the vehicle details were circulated to all police stations and border check posts, and the national vehicle database was searched. Neither the vehicle nor the accused could be traced. Final report forwarded to the JMFC, Raipur under section 193(3) BNSS; to be reopened if information is received."
+            },
+            {
+              "kind": "signature",
+              "text": "ASI K. R. Sahu, Investigating Officer\nCountersigned: Station House Officer, Police Station Pandri East\n(Seal)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C026-D06",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - CG 04 NM 3326",
+      "issued_on": "2024-08-25",
+      "issuer": "Regional Transport Office, Raipur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Government of Chhattisgarh - Certificate of Registration"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Registration No.",
+                  "CG 04 NM 3326"
+                ],
+                [
+                  "Date of first registration",
+                  "25/08/2024"
+                ],
+                [
+                  "Registration valid up to",
+                  "24/08/2039"
+                ],
+                [
+                  "Registered owner",
+                  "Pooja Agrawal"
+                ],
+                [
+                  "Address",
+                  "Flat 302, Shubham Residency, Shankar Nagar, Raipur 492007"
+                ],
+                [
+                  "Vehicle class",
+                  "Motor Car (LMV), non-transport"
+                ],
+                [
+                  "Maker / Model",
+                  "Orion Motors / Pixa"
+                ],
+                [
+                  "Body type / Colour",
+                  "Hatchback / Silver"
+                ],
+                [
+                  "Month and year of manufacture",
+                  "06/2024"
+                ],
+                [
+                  "Fuel",
+                  "Petrol"
+                ],
+                [
+                  "Cubic capacity",
+                  "1199 cc"
+                ],
+                [
+                  "Seating capacity",
+                  "5"
+                ],
+                [
+                  "Chassis No.",
+                  "MZ4PX12B6R1K40388"
+                ],
+                [
+                  "Engine No.",
+                  "P12V-3381274"
+                ],
+                [
+                  "Hypothecated to",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Registering Authority, RTO Raipur"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "doc_id": "C026-D03",
+      "page": 1,
+      "fact": "Decision of 15/09/2026 states the policy for 25/08/2026 to 24/08/2027 is Section I(B) and rejects the theft claim"
+    },
+    {
+      "doc_id": "C026-D01",
+      "page": 2,
+      "fact": "Premium receipt of 25/08/2026 for the same policy reads 'Private Car Package - Comprehensive incl. theft'"
+    },
+    {
+      "doc_id": "C026-D04",
+      "page": 1,
+      "fact": "Locked car stolen on 27/08/2026; FIR 0542/2026 the same day"
+    },
+    {
+      "doc_id": "C026-D05",
+      "page": 1,
+      "fact": "Police untraced report dated 05/10/2026"
+    },
+    {
+      "doc_id": "C026-D02",
+      "page": 1,
+      "fact": "Claim intimated 28/08/2026 for IDV Rs 3,90,000; no policy schedule on file"
+    }
+  ]
+}

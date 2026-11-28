@@ -1,0 +1,704 @@
+{
+  "case_id": "C017",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2607/0718826",
+    "claim_number": "CLM/M/26/0172405",
+    "registration_number": "TG 08 HQ 2290",
+    "fir_number": "0613/2026",
+    "chassis_number": "MKSRG14E2R6A21907",
+    "engine_number": "K15R-7730914",
+    "investigation_ref": "INV/HYD/26/0841"
+  },
+  "realism": [],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C017-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of theft claim CLM/M/26/0172405",
+      "issued_on": "2026-11-05",
+      "issuer": "Nandini Reddy",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Nandini Reddy\nFlat 402, Lakshmi Residency, Hafeezpet\nHyderabad 500049, Telangana\nEmail: nandini.r@example.in\n\nDate: 05/11/2026"
+            },
+            {
+              "kind": "paragraph",
+              "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nHyderabad Branch"
+            },
+            {
+              "kind": "heading",
+              "text": "Subject: Complaint against rejection of theft claim CLM/M/26/0172405 - Policy No. PGIL/MOT/2607/0718826 - TG 08 HQ 2290"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Sir/Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "My compact SUV, TG 08 HQ 2290, was stolen from the visitor parking of my apartment complex on the night of 28/08/2026. I had parked and locked it at about 9 pm and found it missing at about 11:15 pm. I lodged FIR No. 0613/2026 at Police Station Hafeezpet East the same night and reported the claim to your call centre on 29/08/2026. Your investigator met me, examined the parking area and collected both keys from me. The police issued the untraced report on 20/10/2026, which I submitted immediately."
+            },
+            {
+              "kind": "paragraph",
+              "text": "On 27/10/2026 I received your letter rejecting the claim. It says that under a policy wording effective from 01/08/2026 my policy is 'Section I(B)', own damage without theft. I do not understand this at all. I have insured this car with your Company since I bought it on 20/07/2024. I renewed it on 20/07/2026 exactly as in the previous year, for the same type of cover and almost the same premium. My policy schedule says 'Section I - Own Damage' and 'Package Policy'. It does not say I(A) or I(B) anywhere, and no one told me at renewal that theft had been removed from my cover. I would never have bought a car policy without theft cover in a city like Hyderabad."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The theft itself is not in doubt. Your own investigator has accepted it, the FIR was lodged within hours and the police have closed the case as untraced. I request you to withdraw the rejection and settle my claim for the IDV of Rs 6,20,000 shown on my schedule, with interest for the delay."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Enclosures: rejection letter dated 27/10/2026, policy schedule, FIR, untraced report dated 20/10/2026."
+            },
+            {
+              "kind": "signature",
+              "text": "Yours sincerely,\nNandini Reddy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C017-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Private Car Package Policy",
+      "issued_on": "2026-07-17",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional)"
+            },
+            {
+              "kind": "heading",
+              "text": "Schedule of Insurance - Private Car Package Policy"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2607/0718826"
+                ],
+                [
+                  "Previous policy No.",
+                  "PGIL/MOT/2507/0602143"
+                ],
+                [
+                  "Insured",
+                  "Nandini Reddy"
+                ],
+                [
+                  "Address",
+                  "Flat 402, Lakshmi Residency, Hafeezpet, Hyderabad 500049, Telangana"
+                ],
+                [
+                  "Period of insurance",
+                  "From 00:00 hrs on 20/07/2026 to midnight of 19/07/2027"
+                ],
+                [
+                  "Insured with the Company since",
+                  "20/07/2024"
+                ],
+                [
+                  "Cover",
+                  "Package Policy: Section I - Own Damage; Section II - Liability to Third Parties; Section III - PA Owner-Driver"
+                ],
+                [
+                  "Registration No.",
+                  "TG 08 HQ 2290"
+                ],
+                [
+                  "Make / Model / Body",
+                  "Kestrel Auto Ranger ZX / Compact SUV"
+                ],
+                [
+                  "Cubic capacity / Seating",
+                  "1462 cc / 5"
+                ],
+                [
+                  "Year of manufacture",
+                  "2024"
+                ],
+                [
+                  "Chassis No.",
+                  "MKSRG14E2R6A21907"
+                ],
+                [
+                  "Engine No.",
+                  "K15R-7730914"
+                ],
+                [
+                  "Insured's Declared Value (IDV)",
+                  "Rs 6,20,000"
+                ],
+                [
+                  "Compulsory deductible (IMT 22)",
+                  "Rs 1,000"
+                ],
+                [
+                  "Voluntary deductible (IMT 22A)",
+                  "Nil"
+                ],
+                [
+                  "No Claim Bonus",
+                  "25%"
+                ],
+                [
+                  "Hypothecation",
+                  "None"
+                ],
+                [
+                  "Total premium (incl. GST)",
+                  "Rs 15,742"
+                ],
+                [
+                  "Issuing office",
+                  "Hyderabad Branch"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Limitations as to use: use only for social, domestic and pleasure purposes and for the insured's business. Driver: any person including the insured, provided he holds an effective driving licence at the time of the accident. This schedule is to be read with the policy wording, conditions and endorsements."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory\nDate of issue: 17/07/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C017-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Theft",
+      "issued_on": "2026-08-29",
+      "issuer": "Nandini Reddy",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Theft of Vehicle)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Claim No.",
+                  "CLM/M/26/0172405"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2607/0718826"
+                ],
+                [
+                  "Name of insured",
+                  "Nandini Reddy"
+                ],
+                [
+                  "Registration No.",
+                  "TG 08 HQ 2290"
+                ],
+                [
+                  "Chassis No. / Engine No.",
+                  "MKSRG14E2R6A21907 / K15R-7730914"
+                ],
+                [
+                  "Date and time vehicle last seen",
+                  "28/08/2026, about 21:00 hrs"
+                ],
+                [
+                  "Date and time theft noticed",
+                  "28/08/2026, about 23:15 hrs"
+                ],
+                [
+                  "Place of theft",
+                  "Visitor parking, Lakshmi Residency, Hafeezpet, Hyderabad"
+                ],
+                [
+                  "Was the vehicle locked?",
+                  "Yes"
+                ],
+                [
+                  "Where were the keys?",
+                  "Both keys with me in my flat"
+                ],
+                [
+                  "Number of keys available",
+                  "2 (two)"
+                ],
+                [
+                  "Police station / FIR No. / date",
+                  "Police Station Hafeezpet East / 0613/2026 / 28/08/2026"
+                ],
+                [
+                  "Date of intimation to Company",
+                  "29/08/2026"
+                ],
+                [
+                  "Amount claimed",
+                  "Rs 6,20,000 (IDV)"
+                ],
+                [
+                  "Other insurance on the vehicle",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "I declare that the above particulars are true and complete to the best of my knowledge."
+            },
+            {
+              "kind": "signature",
+              "text": "Nandini Reddy\nPlace: Hyderabad   Date: 29/08/2026\nClaim registered on 29/08/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C017-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Repudiation of claim CLM/M/26/0172405",
+      "issued_on": "2026-10-27",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Hyderabad",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Hyderabad"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Ref.",
+                  "MCH/HYD/REP/26/1037"
+                ],
+                [
+                  "Date",
+                  "27/10/2026"
+                ],
+                [
+                  "To",
+                  "Ms Nandini Reddy, Flat 402, Lakshmi Residency, Hafeezpet, Hyderabad 500049"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2607/0718826"
+                ],
+                [
+                  "Claim No.",
+                  "CLM/M/26/0172405"
+                ],
+                [
+                  "Vehicle",
+                  "TG 08 HQ 2290"
+                ],
+                [
+                  "Date of loss",
+                  "28/08/2026"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "We refer to your claim for theft of the above vehicle, the FIR No. 0613/2026, the police final report dated 20/10/2026 and our investigator's report ref. INV/HYD/26/0841."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The Private Car Package Policy wording effective from 01/08/2026 provides own-damage cover in two alternative forms: Section I(A), loss of or damage to the vehicle insured including burglary, housebreaking or theft, and Section I(B), loss of or damage to the vehicle insured by the perils listed therein except burglary, housebreaking or theft. The loss in question occurred on 28/08/2026, after this wording came into effect. Our records show that the own-damage cover under your policy is Section I(B)."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Section I(B) of the policy expressly excludes loss by burglary, housebreaking or theft. As the loss claimed is the theft of the entire vehicle, it does not fall within the scope of cover granted, and the Company is unable to admit the claim. The claim is accordingly repudiated. Amount payable: Nil."
+            },
+            {
+              "kind": "paragraph",
+              "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, or approach the Insurance Ombudsman or a consumer forum."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nV. Srinivasa Rao\nChief Manager - Motor Claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C017-D05",
+      "type": "fir",
+      "role": "evidence",
+      "title": "First Information Report No. 0613/2026",
+      "issued_on": "2026-08-28",
+      "issuer": "Police Station Hafeezpet East, Cyberabad",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Telangana State Police - First Information Report (under Section 173 BNSS)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Commissionerate / Police Station",
+                  "Cyberabad / Hafeezpet East"
+                ],
+                [
+                  "FIR No. / Date",
+                  "0613/2026 / 28/08/2026"
+                ],
+                [
+                  "Time of registration",
+                  "23:55 hrs"
+                ],
+                [
+                  "Act and section",
+                  "Bharatiya Nyaya Sanhita, 2023 - Section 303(2) (theft)"
+                ],
+                [
+                  "Date and time of occurrence",
+                  "Between 21:00 hrs and 23:15 hrs on 28/08/2026"
+                ],
+                [
+                  "Place of occurrence",
+                  "Visitor parking, Lakshmi Residency, Hafeezpet"
+                ],
+                [
+                  "Complainant",
+                  "Nandini Reddy, daughter of K. Ramachandra Reddy, age 35, Flat 402, Lakshmi Residency, Hafeezpet"
+                ],
+                [
+                  "Property stolen",
+                  "Compact SUV TG 08 HQ 2290, grey, chassis MKSRG14E2R6A21907, engine K15R-7730914"
+                ],
+                [
+                  "Accused",
+                  "Unknown"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Statement of complainant: I parked my car TG 08 HQ 2290 in the visitor parking of our apartment at about 9 pm on 28/08/2026, as my own slot was occupied by a guest's vehicle, and locked it. When I came down at about 11:15 pm to move it, the car was missing. The watchman did not notice the car leaving. Both keys are with me. Unknown persons have stolen my car. I request action."
+            },
+            {
+              "kind": "signature",
+              "text": "Signature / thumb impression of informant: (signed) Nandini Reddy"
+            },
+            {
+              "kind": "signature",
+              "text": "Station House Officer\nPolice Station Hafeezpet East, Cyberabad\n(Seal)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C017-D06",
+      "type": "untraced_report",
+      "role": "evidence",
+      "title": "Final Report (Untraced) in FIR No. 0613/2026",
+      "issued_on": "2026-10-20",
+      "issuer": "Police Station Hafeezpet East, Cyberabad",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Telangana State Police - Final Report under Section 193 BNSS (Undetected)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Police Station",
+                  "Hafeezpet East, Cyberabad"
+                ],
+                [
+                  "FIR No. / Date",
+                  "0613/2026 / 28/08/2026"
+                ],
+                [
+                  "Section",
+                  "303(2) Bharatiya Nyaya Sanhita, 2023"
+                ],
+                [
+                  "Complainant",
+                  "Nandini Reddy"
+                ],
+                [
+                  "Property",
+                  "Compact SUV TG 08 HQ 2290, chassis MKSRG14E2R6A21907, engine K15R-7730914"
+                ],
+                [
+                  "Date of final report",
+                  "20/10/2026"
+                ],
+                [
+                  "Result",
+                  "Vehicle not traced; accused not traced"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "The scene was inspected and the apartment watchman and residents were examined. Footage from the apartment gate camera shows a grey SUV leaving at 22:41 hrs on 28/08/2026 with two unidentified persons; the number plate is not legible. Vehicle details were circulated through the state vehicle-theft network and to neighbouring states. Despite efforts the vehicle and the accused could not be traced. The case is closed as true but undetected, with liberty to reopen on recovery."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Submitted to the Court of the Judicial Magistrate First Class, Cyberabad."
+            },
+            {
+              "kind": "signature",
+              "text": "Investigating Officer, SI M. Anjaiah\nStation House Officer, Police Station Hafeezpet East\n(Seal)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C017-D07",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - TG 08 HQ 2290",
+      "issued_on": "2024-07-20",
+      "issuer": "Regional Transport Authority, Ranga Reddy",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Government of Telangana - Certificate of Registration"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Registration No.",
+                  "TG 08 HQ 2290"
+                ],
+                [
+                  "Date of registration",
+                  "20/07/2024"
+                ],
+                [
+                  "Registration valid up to",
+                  "19/07/2039"
+                ],
+                [
+                  "Registered owner",
+                  "Nandini Reddy"
+                ],
+                [
+                  "Address",
+                  "Flat 402, Lakshmi Residency, Hafeezpet, Hyderabad 500049"
+                ],
+                [
+                  "Vehicle class",
+                  "Motor Car (LMV), non-transport"
+                ],
+                [
+                  "Maker / Model",
+                  "Kestrel Auto / Ranger ZX"
+                ],
+                [
+                  "Body type / Colour",
+                  "Compact SUV / Grey"
+                ],
+                [
+                  "Month and year of manufacture",
+                  "06/2024"
+                ],
+                [
+                  "Fuel",
+                  "Petrol"
+                ],
+                [
+                  "Cubic capacity",
+                  "1462 cc"
+                ],
+                [
+                  "Seating capacity",
+                  "5"
+                ],
+                [
+                  "Chassis No.",
+                  "MKSRG14E2R6A21907"
+                ],
+                [
+                  "Engine No.",
+                  "K15R-7730914"
+                ],
+                [
+                  "Hypothecated to",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Registering Authority, RTA Ranga Reddy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C017-D08",
+      "type": "survey_report",
+      "role": "evidence",
+      "title": "Theft Investigation and Assessment Report INV/HYD/26/0841",
+      "issued_on": "2026-09-10",
+      "issuer": "Golconda Surveyors and Loss Assessors, Hyderabad",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Golconda Surveyors and Loss Assessors - Theft Investigation Report"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Report ref.",
+                  "INV/HYD/26/0841"
+                ],
+                [
+                  "Report date",
+                  "10/09/2026"
+                ],
+                [
+                  "Appointed by",
+                  "Proviso General Insurance Ltd (fictional), on 29/08/2026"
+                ],
+                [
+                  "Claim No. / Policy No.",
+                  "CLM/M/26/0172405 / PGIL/MOT/2607/0718826"
+                ],
+                [
+                  "Vehicle",
+                  "TG 08 HQ 2290, chassis MKSRG14E2R6A21907, engine K15R-7730914"
+                ],
+                [
+                  "Date of theft",
+                  "28/08/2026, between 21:00 and 23:15 hrs"
+                ],
+                [
+                  "FIR",
+                  "0613/2026, Police Station Hafeezpet East, lodged 28/08/2026 at 23:55 hrs"
+                ],
+                [
+                  "Intimation to insurer",
+                  "29/08/2026"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Findings: The visitor parking was inspected on 01/09/2026. The watchman and the residents' association secretary confirmed that the insured's car was parked there on the evening of 28/08/2026. Gate camera footage seen at the police station shows a grey SUV leaving at 22:41 hrs. No loan, sale agreement or financial stress was found, and Vahan shows no change of ownership."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Both original keys (2 nos.) and the original RC were surrendered by the insured and are held by the surveyor. The transfer forms (Forms 28, 29 and 30), an indemnity and a letter of subrogation have been signed by the insured."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Opinion: The theft is genuine. No evidence of collusion, delay or misrepresentation was found."
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Assessment (subject to policy terms and the Company's admission of liability)",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Insured's Declared Value as per schedule",
+                  "6,20,000"
+                ],
+                [
+                  "Less: compulsory deductible (IMT 22) as per schedule",
+                  "1,000"
+                ],
+                [
+                  "Less: voluntary deductible",
+                  "Nil"
+                ],
+                [
+                  "Net assessed loss",
+                  "6,19,000"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "P. Venkat Raman, Licensed Surveyor and Loss Assessor (IRDAI licence SLA/HYD/0391)\nGolconda Surveyors and Loss Assessors, Hyderabad"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "doc_id": "C017-D02",
+      "page": 1,
+      "fact": "Policy period 20/07/2026 to 19/07/2027; cover shown as 'Section I - Own Damage' with no I(A)/I(B) split; IDV Rs 6,20,000; compulsory deductible Rs 1,000; voluntary deductible nil"
+    },
+    {
+      "doc_id": "C017-D05",
+      "page": 1,
+      "fact": "Locked car stolen between 21:00 and 23:15 on 28/08/2026; FIR 0613/2026 registered 23:55 the same night; both keys with complainant"
+    },
+    {
+      "doc_id": "C017-D03",
+      "page": 1,
+      "fact": "Claim intimated 29/08/2026 for Rs 6,20,000; two keys available"
+    },
+    {
+      "doc_id": "C017-D08",
+      "page": 1,
+      "fact": "Investigation report of 10/09/2026: theft genuine, both keys surrendered, net assessed loss Rs 6,19,000"
+    },
+    {
+      "doc_id": "C017-D06",
+      "page": 1,
+      "fact": "Police untraced final report dated 20/10/2026"
+    },
+    {
+      "doc_id": "C017-D04",
+      "page": 1,
+      "fact": "Decision of 27/10/2026 repudiated the claim on the basis of the wording effective 01/08/2026, treating the cover as Section I(B) without theft; amount paid nil"
+    }
+  ]
+}

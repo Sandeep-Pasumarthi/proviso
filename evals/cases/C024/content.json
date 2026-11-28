@@ -1,0 +1,793 @@
+{
+  "case_id": "C024",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2510/0447821",
+    "claim_number": "CLM/M/25/0396204",
+    "registration_number": "UP 80 EV 5512",
+    "survey_ref": "SR/AGR/25/2964",
+    "driving_licence_number": "UP80 19900041127",
+    "chassis_number": "MHD4SV14K3M607281",
+    "engine_number": "S14E-5530918",
+    "estimate_ref": "YAC/EST/25/0688"
+  },
+  "realism": [
+    "multi_issue",
+    "emotional"
+  ],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C024-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against repair-basis settlement of claim CLM/M/25/0396204",
+      "issued_on": "2026-01-28",
+      "issuer": "Arvind Saxena",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Arvind Saxena\n27, Kamla Nagar\nAgra 282005, Uttar Pradesh\nMobile: 97XXXXXX30\n\nDate: 28/01/2026"
+            },
+            {
+              "kind": "paragraph",
+              "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nAgra Branch"
+            },
+            {
+              "kind": "heading",
+              "text": "Subject: Claim CLM/M/25/0396204 - Policy PGIL/MOT/2510/0447821 - UP 80 EV 5512 - request for total loss settlement and correction of deductions"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Respected Sir/Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "I am a retired school teacher of 60 years. On the night of 19/12/2025 I was returning from my daughter's house on the canal service road near Sikandra when thick fog came down. I could not see even the road edge, the car skidded and went nose-first into the canal. The water came up to my chest before two boys from the village pulled me out through the window. I still wake up at night thinking of that cold water. My wife has a knee problem and that car was how I took her to the hospital every week. Since that night we have been depending on autos and on neighbours."
+            },
+            {
+              "kind": "paragraph",
+              "text": "I reported the claim on 20/12/2025. By your letter dated 10/01/2026 you settled the claim on a repair basis and paid me Rs 2,95,000. I am not satisfied, for three reasons."
+            },
+            {
+              "kind": "paragraph",
+              "text": "1. The car should be treated as a total loss. Your own surveyor has put the crane and towing at Rs 1,500 and the repair after depreciation at Rs 2,98,500. Together that is Rs 3,00,000, which is 75% of my IDV of Rs 4,00,000. The policy says a vehicle is a total loss at 75%. The garage, Yamuna Auto Care, has estimated Rs 3,60,000, which is 90% of the IDV. A car that has lain in canal water for a whole night will never be reliable again, and I am too old to be stranded on the highway at night. I want the IDV of Rs 4,00,000 less the Rs 1,000 deductible, that is Rs 3,99,000, and the Company may take the wreck."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "2. You have deducted Rs 2,500 as 'voluntary deductible'. I never asked for any voluntary deductible when I renewed on 01/10/2025, and my schedule does not show one. Why has this money been cut?"
+            },
+            {
+              "kind": "paragraph",
+              "text": "3. I paid the crane operator Rs 1,500 in cash the next morning to pull the car out of the canal and take it to Yamuna Auto Care, 6 km away, which was the nearest workshop open. Your surveyor has recorded this amount, but it has not been paid to me."
+            },
+            {
+              "kind": "paragraph",
+              "text": "I have been with your Company since 2021 and have never made a claim before. I request you to settle the claim as a total loss for Rs 3,99,000. If you will not do that, then at least return the Rs 2,500 and pay the Rs 1,500 towing. I have not yet got the car repaired, as I am waiting for your reply."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Enclosures: settlement letter dated 10/01/2026, estimate No. YAC/EST/25/0688."
+            },
+            {
+              "kind": "signature",
+              "text": "Yours faithfully,\nArvind Saxena"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C024-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Private Car Package Policy",
+      "issued_on": "2025-09-27",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional)"
+            },
+            {
+              "kind": "heading",
+              "text": "Schedule of Insurance - Private Car Package Policy"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2510/0447821"
+                ],
+                [
+                  "Previous policy No.",
+                  "PGIL/MOT/2410/0362095"
+                ],
+                [
+                  "Insured",
+                  "Arvind Saxena"
+                ],
+                [
+                  "Address",
+                  "27, Kamla Nagar, Agra 282005, Uttar Pradesh"
+                ],
+                [
+                  "Period of insurance",
+                  "From 00:00 hrs on 01/10/2025 to midnight of 30/09/2026"
+                ],
+                [
+                  "Insured with the Company since",
+                  "01/10/2021"
+                ],
+                [
+                  "Cover",
+                  "Package Policy: Section I - Own Damage; Section II - Liability to Third Parties; Section III - PA Owner-Driver"
+                ],
+                [
+                  "Registration No.",
+                  "UP 80 EV 5512"
+                ],
+                [
+                  "Make / Model / Body",
+                  "Halden Motors Aura SX / Sedan"
+                ],
+                [
+                  "Cubic capacity / Seating",
+                  "1462 cc / 5"
+                ],
+                [
+                  "Year of manufacture",
+                  "2021"
+                ],
+                [
+                  "Chassis No.",
+                  "MHD4SV14K3M607281"
+                ],
+                [
+                  "Engine No.",
+                  "S14E-5530918"
+                ],
+                [
+                  "Insured's Declared Value (IDV)",
+                  "Rs 4,00,000"
+                ],
+                [
+                  "Compulsory deductible (IMT 22)",
+                  "Rs 1,000"
+                ],
+                [
+                  "Voluntary deductible (IMT 22A)",
+                  "Nil"
+                ],
+                [
+                  "No Claim Bonus",
+                  "45%"
+                ],
+                [
+                  "Add-on covers",
+                  "None"
+                ],
+                [
+                  "Total premium (incl. GST)",
+                  "Rs 7,112"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Limitations as to use: use only for social, domestic and pleasure purposes and for the insured's business. This schedule is to be read with the policy wording, conditions and endorsements."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory, Agra Branch\nDate of issue: 27/09/2025"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C024-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Own Damage",
+      "issued_on": "2025-12-20",
+      "issuer": "Arvind Saxena",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Accidental Damage)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Claim No.",
+                  "CLM/M/25/0396204"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2510/0447821"
+                ],
+                [
+                  "Name of insured",
+                  "Arvind Saxena"
+                ],
+                [
+                  "Registration No.",
+                  "UP 80 EV 5512"
+                ],
+                [
+                  "Chassis No. / Engine No.",
+                  "MHD4SV14K3M607281 / S14E-5530918"
+                ],
+                [
+                  "Date and time of accident",
+                  "19/12/2025, about 22:15 hrs"
+                ],
+                [
+                  "Place of accident",
+                  "Canal service road near Sikandra, Agra"
+                ],
+                [
+                  "Driver at the time",
+                  "Arvind Saxena (self)"
+                ],
+                [
+                  "Driving licence No. / valid till",
+                  "UP80 19900041127 / 13/03/2030"
+                ],
+                [
+                  "Description of accident",
+                  "In dense fog the car skidded off the service road and went front-first into the canal. The car stayed in the water overnight"
+                ],
+                [
+                  "Injuries / third-party damage",
+                  "No injury; no third-party damage"
+                ],
+                [
+                  "Police informed",
+                  "No; single-vehicle accident"
+                ],
+                [
+                  "Removal of vehicle",
+                  "Pulled out by crane on 20/12/2025 and towed to Yamuna Auto Care, Sikandra (6 km); Rs 1,500 paid by me"
+                ],
+                [
+                  "Date of intimation to Company",
+                  "20/12/2025, 10:30 hrs"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "I declare that the above particulars are true and complete to the best of my knowledge."
+            },
+            {
+              "kind": "signature",
+              "text": "Arvind Saxena\nPlace: Agra   Date: 20/12/2025"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C024-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Settlement of claim CLM/M/25/0396204",
+      "issued_on": "2026-01-10",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Agra",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Agra"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Ref.",
+                  "MCH/AGR/PL/26/0014"
+                ],
+                [
+                  "Date",
+                  "10/01/2026"
+                ],
+                [
+                  "To",
+                  "Mr Arvind Saxena, 27, Kamla Nagar, Agra 282005"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2510/0447821"
+                ],
+                [
+                  "Claim No.",
+                  "CLM/M/25/0396204"
+                ],
+                [
+                  "Vehicle",
+                  "UP 80 EV 5512"
+                ],
+                [
+                  "Date of accident",
+                  "19/12/2025"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Sir,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "We refer to your claim and to the report of the licensed surveyor, ref. SR/AGR/25/2964 dated 05/01/2026. The surveyor has assessed the loss on a repair basis, and the claim is settled as a partial loss under Condition 3(b) of the policy. As you have not yet repaired the vehicle, the settlement is made in cash on the surveyor's assessment and no repair bills are required."
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Settlement",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Repair cost after depreciation as assessed by the surveyor",
+                  "2,98,500"
+                ],
+                [
+                  "Less: compulsory deductible (IMT 22)",
+                  "1,000"
+                ],
+                [
+                  "Less: voluntary deductible (IMT 22A)",
+                  "2,500"
+                ],
+                [
+                  "Amount paid",
+                  "2,95,000"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Crane and towing charges are incidental expenses incurred by the insured and do not form part of the cost of repair; they are not payable under the policy."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Rs 2,95,000 has been paid today by NEFT to your registered bank account. With this payment the claim stands settled in full."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nNeha Agarwal\nManager - Motor Claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C024-D05",
+      "type": "driving_licence",
+      "role": "evidence",
+      "title": "Driving Licence UP80 19900041127",
+      "issued_on": "2025-03-10",
+      "issuer": "Licensing Authority, ARTO Agra",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Union of India - Driving Licence (Uttar Pradesh)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "DL No.",
+                  "UP80 19900041127"
+                ],
+                [
+                  "Name",
+                  "Arvind Saxena"
+                ],
+                [
+                  "Date of birth",
+                  "14/03/1965"
+                ],
+                [
+                  "Address",
+                  "27, Kamla Nagar, Agra 282005"
+                ],
+                [
+                  "Date of first issue",
+                  "22/06/1990"
+                ],
+                [
+                  "Class of vehicle",
+                  "LMV (non-transport)"
+                ],
+                [
+                  "Validity (non-transport)",
+                  "14/03/2025 to 13/03/2030 (renewed on 10/03/2025)"
+                ],
+                [
+                  "Endorsements / disqualification",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Licensing Authority, ARTO Agra"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C024-D06",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - UP 80 EV 5512",
+      "issued_on": "2021-10-04",
+      "issuer": "Assistant Regional Transport Office, Agra",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Government of Uttar Pradesh - Certificate of Registration"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Registration No.",
+                  "UP 80 EV 5512"
+                ],
+                [
+                  "Date of first registration",
+                  "04/10/2021"
+                ],
+                [
+                  "Registration valid up to",
+                  "03/10/2036"
+                ],
+                [
+                  "Registered owner",
+                  "Arvind Saxena"
+                ],
+                [
+                  "Address",
+                  "27, Kamla Nagar, Agra 282005"
+                ],
+                [
+                  "Vehicle class",
+                  "Motor Car (LMV), non-transport"
+                ],
+                [
+                  "Maker / Model",
+                  "Halden Motors / Aura SX"
+                ],
+                [
+                  "Body type / Colour",
+                  "Sedan / Maroon"
+                ],
+                [
+                  "Month and year of manufacture",
+                  "08/2021"
+                ],
+                [
+                  "Fuel",
+                  "Petrol"
+                ],
+                [
+                  "Cubic capacity",
+                  "1462 cc"
+                ],
+                [
+                  "Seating capacity",
+                  "5"
+                ],
+                [
+                  "Chassis No.",
+                  "MHD4SV14K3M607281"
+                ],
+                [
+                  "Engine No.",
+                  "S14E-5530918"
+                ],
+                [
+                  "Hypothecated to",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Registering Authority, ARTO Agra"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C024-D07",
+      "type": "survey_report",
+      "role": "evidence",
+      "title": "Motor Survey and Loss Assessment Report SR/AGR/25/2964",
+      "issued_on": "2026-01-05",
+      "issuer": "Braj Surveyors and Loss Assessors, Agra",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Braj Surveyors and Loss Assessors - Final Survey Report (Own Damage)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Report ref. / date",
+                  "SR/AGR/25/2964 / 05/01/2026"
+                ],
+                [
+                  "Surveyor",
+                  "Rajeev Chaturvedi, IRDAI licence SLA/AGR/0179 (motor)"
+                ],
+                [
+                  "Appointed on",
+                  "21/12/2025, 09:45 hrs"
+                ],
+                [
+                  "Inspected",
+                  "22/12/2025 and 29/12/2025 (dismantled) at Yamuna Auto Care, Sikandra"
+                ],
+                [
+                  "Claim No. / Policy No.",
+                  "CLM/M/25/0396204 / PGIL/MOT/2510/0447821"
+                ],
+                [
+                  "Vehicle",
+                  "UP 80 EV 5512, 1462 cc, chassis MHD4SV14K3M607281, engine S14E-5530918"
+                ],
+                [
+                  "Date of first registration / age on loss",
+                  "04/10/2021 / 4 years 2 months"
+                ],
+                [
+                  "Date of accident",
+                  "19/12/2025"
+                ],
+                [
+                  "Driver / DL",
+                  "Arvind Saxena / UP80 19900041127, valid to 13/03/2030"
+                ],
+                [
+                  "IDV as per schedule",
+                  "Rs 4,00,000"
+                ],
+                [
+                  "Repairer's estimate",
+                  "YAC/EST/25/0688 for Rs 3,60,000"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Cause of loss: Vehicle skidded off the canal service road in fog and lay front-down in the canal overnight. Water entered the engine, gearbox, cabin and wiring. Front structure damaged by impact with the canal bank; windscreen and RH front door glass broken. No attempt was made to start the engine after immersion; the water damage is a direct result of the accident. Damage is consistent with the stated cause. Vehicle is repairable."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Assessment of loss - SR/AGR/25/2964"
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Head",
+                "Assessed (Rs)",
+                "Depreciation",
+                "Net (Rs)"
+              ],
+              "rows": [
+                [
+                  "Metal and other parts (incl. engine parts, wiring harness, ECU)",
+                  "1,00,000",
+                  "35% = 35,000",
+                  "65,000"
+                ],
+                [
+                  "Rubber, nylon and plastic parts",
+                  "30,000",
+                  "50% = 15,000",
+                  "15,000"
+                ],
+                [
+                  "Glass parts",
+                  "20,000",
+                  "Nil",
+                  "20,000"
+                ],
+                [
+                  "Labour (incl. engine overhaul, electricals, cabin drying and cleaning)",
+                  "1,74,000",
+                  "Nil",
+                  "1,74,000"
+                ],
+                [
+                  "Painting (consolidated; material 25% = 7,000)",
+                  "28,000",
+                  "50% on material = 3,500",
+                  "24,500"
+                ],
+                [
+                  "Repair cost after depreciation",
+                  "3,52,000",
+                  "53,500",
+                  "2,98,500"
+                ]
+              ]
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Other items",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Crane retrieval from canal and towing to Yamuna Auto Care, Sikandra (nearest repairer, 6 km), paid by insured",
+                  "1,500"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Labour assessed at Rs 1,74,000 against Rs 1,82,000 in the estimate, at rates agreed with the repairer; parts and painting allowed as estimated. Deductibles to be applied as per the policy schedule."
+            },
+            {
+              "kind": "signature",
+              "text": "Rajeev Chaturvedi\nLicensed Surveyor and Loss Assessor, Braj Surveyors and Loss Assessors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C024-D08",
+      "type": "repair_estimate",
+      "role": "evidence",
+      "title": "Repair Estimate YAC/EST/25/0688",
+      "issued_on": "2025-12-23",
+      "issuer": "Yamuna Auto Care, Sikandra",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Yamuna Auto Care - Estimate of Repairs"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Estimate No. / date",
+                  "YAC/EST/25/0688 / 23/12/2025"
+                ],
+                [
+                  "Customer",
+                  "Arvind Saxena, 27, Kamla Nagar, Agra"
+                ],
+                [
+                  "Vehicle",
+                  "UP 80 EV 5512, Halden Aura SX, chassis MHD4SV14K3M607281"
+                ],
+                [
+                  "Insurer / claim No.",
+                  "Proviso General Insurance Ltd (fictional) / CLM/M/25/0396204"
+                ]
+              ]
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Item",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Metal and other parts (engine parts, wiring harness, ECU, front structure)",
+                  "1,00,000"
+                ],
+                [
+                  "Rubber, nylon and plastic parts (bumpers, trims, seals)",
+                  "30,000"
+                ],
+                [
+                  "Windscreen and RH front door glass",
+                  "20,000"
+                ],
+                [
+                  "Labour (engine overhaul, electricals, denting, cabin drying and cleaning)",
+                  "1,82,000"
+                ],
+                [
+                  "Painting (consolidated)",
+                  "28,000"
+                ],
+                [
+                  "Total estimate (incl. GST)",
+                  "3,60,000"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Estimate subject to change after dismantling. Crane charges not included; paid by customer directly."
+            },
+            {
+              "kind": "signature",
+              "text": "For Yamuna Auto Care\nWorks Manager"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "doc_id": "C024-D02",
+      "page": 1,
+      "fact": "Period 01/10/2025 to 30/09/2026; IDV Rs 4,00,000; compulsory deductible Rs 1,000; voluntary deductible Nil"
+    },
+    {
+      "doc_id": "C024-D07",
+      "page": 2,
+      "fact": "Survey of 05/01/2026: repair after depreciation Rs 2,98,500; crane retrieval and towing to the nearest repairer Rs 1,500"
+    },
+    {
+      "doc_id": "C024-D08",
+      "page": 1,
+      "fact": "Garage estimate Rs 3,60,000"
+    },
+    {
+      "doc_id": "C024-D04",
+      "page": 1,
+      "fact": "Decision of 10/01/2026 paid Rs 2,95,000 on repair basis after Rs 1,000 compulsory and Rs 2,500 voluntary deductibles; towing refused"
+    },
+    {
+      "doc_id": "C024-D01",
+      "page": 1,
+      "fact": "Complaint of 28/01/2026 demands CTL at Rs 3,99,000 because Rs 3,00,000 is 75% of IDV"
+    },
+    {
+      "doc_id": "C024-D01",
+      "page": 2,
+      "fact": "Complaint also disputes the Rs 2,500 voluntary deductible and the unpaid Rs 1,500 towing"
+    }
+  ]
+}

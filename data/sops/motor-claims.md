@@ -50,7 +50,7 @@ Synthetic SOP for a fictional insurer, written for evaluation purposes.
 
 ## 4. Survey
 
-4.1 A loss of Rs 50,000 or more, by claimed or estimated amount, must be assessed by a licensed surveyor.
+4.1 A loss of Rs 50,000 or more, by claimed or estimated amount, must be assessed by a licensed surveyor. This applies to assessing the amount of a loss. A claim refused wholly on a cover or policy-condition ground, without any assessment of the amount, needs no survey, and 4.9 does not apply to it.
 
 4.2 Allocate the surveyor within 24 hours of the claim report (motor:v2:ch6.4).
 

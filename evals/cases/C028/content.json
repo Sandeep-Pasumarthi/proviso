@@ -1,0 +1,756 @@
+{
+  "case_id": "C028",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2608/0831946",
+    "claim_number": "CLM/M/26/0194472",
+    "registration_number": "CH 01 CQ 7745",
+    "driving_licence_number": "CH01 20080027364",
+    "chassis_number": "MZ3HB12K5S8T21409",
+    "engine_number": "K12M-5508173",
+    "estimate_ref": "TCM/EST/26/0773",
+    "invoice_number": "TCM/INV/26/0815"
+  },
+  "realism": [
+    "multi_issue"
+  ],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C028-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint regarding short settlement of claim CLM/M/26/0194472",
+      "issued_on": "2026-10-01",
+      "issuer": "Ritu Malhotra",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Ritu Malhotra\nHouse No. 1182, Sector 21-B\nChandigarh 160022\nMobile: 98XXXXXX19\n\nDate: 01/10/2026"
+            },
+            {
+              "kind": "paragraph",
+              "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nChandigarh Branch"
+            },
+            {
+              "kind": "heading",
+              "text": "Subject: Unexplained deductions in claim CLM/M/26/0194472 - Policy PGIL/MOT/2608/0831946 - CH 01 CQ 7745"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Sir/Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "On 02/09/2026 my hatchback CH 01 CQ 7745 was standing at the red light at the Sector 21/22 crossing when a car hit it from behind and pushed it into the car in front. I reported the claim the same day. The car was repaired at Tricity Car Motors, Industrial Area Phase I, whose final bill No. TCM/INV/26/0815 came to Rs 1,18,000. On 20/09/2026 your Company paid me only Rs 79,300. I have three objections."
+            },
+            {
+              "kind": "paragraph",
+              "text": "1. Glass. The rear windscreen was broken and replaced for Rs 14,000. When I called your helpline, the executive told me depreciation was applied on all items. As far as I know, there is no depreciation on glass parts."
+            },
+            {
+              "kind": "paragraph",
+              "text": "2. Labour. The same executive confirmed that labour was also depreciated. Labour is the mechanic's work, not a part that wears out, and should be paid in full."
+            },
+            {
+              "kind": "paragraph",
+              "text": "3. No break-up. Your letter of 20/09/2026 only says 'after depreciation and policy deductions'. It does not say how much was cut on which item, which rate was used or what deductible was taken. Rs 38,700 has been cut from my bill and I have no way of checking it. Nobody from your Company ever came to see the car; I was told everything was done from the bills."
+            },
+            {
+              "kind": "paragraph",
+              "text": "My car is only one year old and I have a comprehensive policy. Please send me a proper item-wise calculation and pay the balance that is due to me after removing the depreciation on glass and labour."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Enclosures: your letter dated 20/09/2026; estimate No. TCM/EST/26/0773; final bill No. TCM/INV/26/0815."
+            },
+            {
+              "kind": "signature",
+              "text": "Yours faithfully,\nRitu Malhotra"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C028-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Private Car Package Policy",
+      "issued_on": "2026-08-06",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional)"
+            },
+            {
+              "kind": "heading",
+              "text": "Schedule of Insurance - Private Car Package Policy"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0831946"
+                ],
+                [
+                  "Previous policy No.",
+                  "PGIL/MOT/2508/0706152"
+                ],
+                [
+                  "Insured",
+                  "Ritu Malhotra"
+                ],
+                [
+                  "Address",
+                  "House No. 1182, Sector 21-B, Chandigarh 160022"
+                ],
+                [
+                  "Period of insurance",
+                  "From 00:00 hrs on 08/08/2026 to midnight of 07/08/2027"
+                ],
+                [
+                  "Insured with the Company since",
+                  "08/08/2025"
+                ],
+                [
+                  "Own damage cover",
+                  "Section I(A) - Loss of or damage to the vehicle insured (including theft)"
+                ],
+                [
+                  "Other sections",
+                  "Section II - Liability to Third Parties; Section III - PA Owner-Driver"
+                ],
+                [
+                  "Registration No.",
+                  "CH 01 CQ 7745"
+                ],
+                [
+                  "Make / Model / Body",
+                  "Nimbus Auto Kite ZX / Hatchback"
+                ],
+                [
+                  "Cubic capacity / Seating",
+                  "1197 cc / 5"
+                ],
+                [
+                  "Year of manufacture",
+                  "2025"
+                ],
+                [
+                  "Chassis No.",
+                  "MZ3HB12K5S8T21409"
+                ],
+                [
+                  "Engine No.",
+                  "K12M-5508173"
+                ],
+                [
+                  "Insured's Declared Value (IDV)",
+                  "Rs 5,10,000"
+                ],
+                [
+                  "Compulsory deductible (IMT 22)",
+                  "Rs 1,000"
+                ],
+                [
+                  "Voluntary deductible (IMT 22A)",
+                  "Nil"
+                ],
+                [
+                  "No Claim Bonus",
+                  "20%"
+                ],
+                [
+                  "Add-on covers",
+                  "None"
+                ],
+                [
+                  "Total premium (incl. GST)",
+                  "Rs 12,486"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Limitations as to use: use only for social, domestic and pleasure purposes and for the insured's business. This schedule is to be read with the policy wording, conditions and endorsements."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory, Chandigarh Branch\nDate of issue: 06/08/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C028-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Own Damage",
+      "issued_on": "2026-09-02",
+      "issuer": "Ritu Malhotra",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Accidental Damage)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Claim No.",
+                  "CLM/M/26/0194472"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0831946"
+                ],
+                [
+                  "Name of insured",
+                  "Ritu Malhotra"
+                ],
+                [
+                  "Registration No.",
+                  "CH 01 CQ 7745"
+                ],
+                [
+                  "Chassis No. / Engine No.",
+                  "MZ3HB12K5S8T21409 / K12M-5508173"
+                ],
+                [
+                  "Date and time of accident",
+                  "02/09/2026, about 09:10 hrs"
+                ],
+                [
+                  "Place of accident",
+                  "Traffic light at the Sector 21/22 crossing, Chandigarh"
+                ],
+                [
+                  "Driver at the time",
+                  "Ritu Malhotra (self)"
+                ],
+                [
+                  "Driving licence No. / valid till",
+                  "CH01 20080027364 / 23/06/2028"
+                ],
+                [
+                  "Description of accident",
+                  "While I was stopped at the red light, a car hit my car from behind and pushed it into the car ahead. Front and rear of my car damaged"
+                ],
+                [
+                  "Injuries",
+                  "None"
+                ],
+                [
+                  "Police informed",
+                  "No; the other drivers settled their own damage between themselves"
+                ],
+                [
+                  "Present location of vehicle",
+                  "Tricity Car Motors, Industrial Area Phase I, Chandigarh"
+                ],
+                [
+                  "Repairer's estimate",
+                  "TCM/EST/26/0773, Rs 1,22,500"
+                ],
+                [
+                  "Date and time of intimation to Company",
+                  "02/09/2026, 12:40 hrs"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "I declare that the above particulars are true and complete to the best of my knowledge."
+            },
+            {
+              "kind": "signature",
+              "text": "Ritu Malhotra\nPlace: Chandigarh   Date: 02/09/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C028-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Settlement of claim CLM/M/26/0194472",
+      "issued_on": "2026-09-20",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Chandigarh",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Chandigarh"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Ref.",
+                  "MCH/CHD/PL/26/0602"
+                ],
+                [
+                  "Date",
+                  "20/09/2026"
+                ],
+                [
+                  "To",
+                  "Ms Ritu Malhotra, House No. 1182, Sector 21-B, Chandigarh 160022"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0831946"
+                ],
+                [
+                  "Claim No.",
+                  "CLM/M/26/0194472"
+                ],
+                [
+                  "Vehicle",
+                  "CH 01 CQ 7745"
+                ],
+                [
+                  "Date of accident",
+                  "02/09/2026"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "We refer to your claim for accidental damage to the above vehicle. The claim has been assessed in-house by our desk assessment team at the Motor Claims Hub on the basis of the repairer's estimate No. TCM/EST/26/0773 and the final invoice No. TCM/INV/26/0815 of Tricity Car Motors for Rs 1,18,000. As the damage was evident from the estimate and invoice, it was not necessary to appoint a surveyor."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The claim is admitted as a partial loss under Condition III(b) of the policy. After depreciation and policy deductions as applicable under Section I(A), an amount of Rs 79,300 has been approved in full and final settlement and paid today by NEFT to your registered bank account."
+            },
+            {
+              "kind": "paragraph",
+              "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, or approach the Insurance Ombudsman or a consumer forum."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nGurpreet Sandhu\nManager - Motor Claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C028-D05",
+      "type": "driving_licence",
+      "role": "evidence",
+      "title": "Driving Licence CH01 20080027364",
+      "issued_on": "2008-06-24",
+      "issuer": "Registering and Licensing Authority, Chandigarh",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Union of India - Driving Licence (Chandigarh UT)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "DL No.",
+                  "CH01 20080027364"
+                ],
+                [
+                  "Name",
+                  "Ritu Malhotra"
+                ],
+                [
+                  "Date of birth",
+                  "11/03/1988"
+                ],
+                [
+                  "Address",
+                  "House No. 1182, Sector 21-B, Chandigarh 160022"
+                ],
+                [
+                  "Date of first issue",
+                  "24/06/2008"
+                ],
+                [
+                  "Class of vehicle",
+                  "LMV (non-transport), MCWG"
+                ],
+                [
+                  "Validity (non-transport)",
+                  "Up to 23/06/2028"
+                ],
+                [
+                  "Endorsements / disqualification",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Registering and Licensing Authority, Chandigarh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C028-D06",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - CH 01 CQ 7745",
+      "issued_on": "2025-08-08",
+      "issuer": "Registering and Licensing Authority, Chandigarh",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Chandigarh Administration - Certificate of Registration"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Registration No.",
+                  "CH 01 CQ 7745"
+                ],
+                [
+                  "Date of first registration",
+                  "08/08/2025"
+                ],
+                [
+                  "Registration valid up to",
+                  "07/08/2040"
+                ],
+                [
+                  "Registered owner",
+                  "Ritu Malhotra"
+                ],
+                [
+                  "Address",
+                  "House No. 1182, Sector 21-B, Chandigarh 160022"
+                ],
+                [
+                  "Vehicle class",
+                  "Motor Car (LMV), non-transport"
+                ],
+                [
+                  "Maker / Model",
+                  "Nimbus Auto / Kite ZX"
+                ],
+                [
+                  "Body type / Colour",
+                  "Hatchback / Red"
+                ],
+                [
+                  "Month and year of manufacture",
+                  "06/2025"
+                ],
+                [
+                  "Fuel",
+                  "Petrol"
+                ],
+                [
+                  "Cubic capacity",
+                  "1197 cc"
+                ],
+                [
+                  "Seating capacity",
+                  "5"
+                ],
+                [
+                  "Chassis No.",
+                  "MZ3HB12K5S8T21409"
+                ],
+                [
+                  "Engine No.",
+                  "K12M-5508173"
+                ],
+                [
+                  "Hypothecated to",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Registering and Licensing Authority, Chandigarh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C028-D07",
+      "type": "repair_estimate",
+      "role": "evidence",
+      "title": "Repair Estimate TCM/EST/26/0773",
+      "issued_on": "2026-09-02",
+      "issuer": "Tricity Car Motors, Industrial Area Phase I, Chandigarh",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Tricity Car Motors - Estimate of Repairs"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Estimate No. / date",
+                  "TCM/EST/26/0773 / 02/09/2026"
+                ],
+                [
+                  "Customer",
+                  "Ritu Malhotra, Sector 21-B, Chandigarh"
+                ],
+                [
+                  "Vehicle",
+                  "CH 01 CQ 7745, Nimbus Kite ZX, chassis MZ3HB12K5S8T21409"
+                ],
+                [
+                  "Insurer / claim No.",
+                  "Proviso General Insurance Ltd (fictional) / CLM/M/26/0194472"
+                ]
+              ]
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Item",
+                "Material",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Tailgate",
+                  "Metal",
+                  "21,000"
+                ],
+                [
+                  "Rear panel",
+                  "Metal",
+                  "9,500"
+                ],
+                [
+                  "Bonnet",
+                  "Metal",
+                  "13,000"
+                ],
+                [
+                  "Front crash bar",
+                  "Metal",
+                  "4,500"
+                ],
+                [
+                  "Rear bumper",
+                  "Plastic",
+                  "9,000"
+                ],
+                [
+                  "Front bumper",
+                  "Plastic",
+                  "8,500"
+                ],
+                [
+                  "Tail lamp assembly LH and RH",
+                  "Plastic",
+                  "4,500"
+                ],
+                [
+                  "Radiator grille",
+                  "Plastic",
+                  "4,500"
+                ],
+                [
+                  "Rear windscreen",
+                  "Glass",
+                  "14,000"
+                ],
+                [
+                  "Labour (removing, refitting, denting)",
+                  "-",
+                  "20,000"
+                ],
+                [
+                  "Painting, front and rear (consolidated)",
+                  "-",
+                  "14,000"
+                ],
+                [
+                  "Total estimate (incl. GST)",
+                  "",
+                  "1,22,500"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Estimate subject to change after dismantling."
+            },
+            {
+              "kind": "signature",
+              "text": "For Tricity Car Motors\nService Advisor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C028-D08",
+      "type": "final_invoice",
+      "role": "evidence",
+      "title": "Tax Invoice TCM/INV/26/0815",
+      "issued_on": "2026-09-12",
+      "issuer": "Tricity Car Motors, Industrial Area Phase I, Chandigarh",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Tricity Car Motors - Tax Invoice"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Invoice No. / date",
+                  "TCM/INV/26/0815 / 12/09/2026"
+                ],
+                [
+                  "Customer",
+                  "Ritu Malhotra, House No. 1182, Sector 21-B, Chandigarh"
+                ],
+                [
+                  "Vehicle",
+                  "CH 01 CQ 7745, chassis MZ3HB12K5S8T21409, engine K12M-5508173"
+                ],
+                [
+                  "Against estimate",
+                  "TCM/EST/26/0773"
+                ],
+                [
+                  "Insurance claim",
+                  "CLM/M/26/0194472"
+                ]
+              ]
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Description",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Tailgate",
+                  "21,000"
+                ],
+                [
+                  "Rear panel",
+                  "9,500"
+                ],
+                [
+                  "Bonnet",
+                  "13,000"
+                ],
+                [
+                  "Front crash bar",
+                  "4,500"
+                ],
+                [
+                  "Rear bumper",
+                  "9,000"
+                ],
+                [
+                  "Front bumper",
+                  "8,500"
+                ],
+                [
+                  "Radiator grille",
+                  "4,500"
+                ],
+                [
+                  "Rear windscreen",
+                  "14,000"
+                ],
+                [
+                  "Labour (removing, refitting, denting)",
+                  "20,000"
+                ],
+                [
+                  "Painting, front and rear (consolidated)",
+                  "14,000"
+                ],
+                [
+                  "Invoice total (incl. GST)",
+                  "1,18,000"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Tail lamps found undamaged on dismantling and refitted; not charged. Vehicle delivered to customer on 12/09/2026."
+            },
+            {
+              "kind": "signature",
+              "text": "For Tricity Car Motors\nAuthorised Signatory"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "doc_id": "C028-D02",
+      "page": 1,
+      "fact": "Policy period 08/08/2026 to 07/08/2027 under Section I(A)"
+    },
+    {
+      "doc_id": "C028-D03",
+      "page": 1,
+      "fact": "Accident on 02/09/2026, reported the same day"
+    },
+    {
+      "doc_id": "C028-D08",
+      "page": 1,
+      "fact": "Final invoice Rs 1,18,000"
+    },
+    {
+      "doc_id": "C028-D04",
+      "page": 1,
+      "fact": "Decision of 20/09/2026: assessed in-house by desk assessment team from estimate and invoice, with no surveyor appointed; Rs 79,300 paid after unitemised 'depreciation and policy deductions'"
+    },
+    {
+      "doc_id": "C028-D01",
+      "page": 1,
+      "fact": "Complaint of 01/10/2026 disputes depreciation on glass and labour and the lack of an itemised calculation"
+    }
+  ]
+}

@@ -1,0 +1,1106 @@
+{
+  "case_id": "C018",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2608/0809512",
+    "claim_number": "CLM/M/26/0185066",
+    "registration_number": "HR 26 FK 7781",
+    "fir_number": "0729/2026",
+    "survey_ref": "SR/GGN/26/2218",
+    "driving_licence_number": "HR26 20140038817",
+    "chassis_number": "MA6SD12C4R1047731",
+    "engine_number": "G12B-5528170",
+    "estimate_number": "ACC/EST/26/0911"
+  },
+  "realism": [
+    "distractor_document"
+  ],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C018-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of own-damage claim CLM/M/26/0185066",
+      "issued_on": "2026-10-02",
+      "issuer": "Aditya Kapoor",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Aditya Kapoor\nH. No. 1187, Sector 46\nGurugram 122003, Haryana\nMobile: 97XXXXXX21\n\nDate: 02/10/2026"
+            },
+            {
+              "kind": "paragraph",
+              "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nGurugram Branch"
+            },
+            {
+              "kind": "heading",
+              "text": "Subject: Complaint against rejection of claim CLM/M/26/0185066 - Policy PGIL/MOT/2608/0809512 - HR 26 FK 7781"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Sir/Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "On the night of 30/08/2026, at about 10:40 pm, I was driving my sedan HR 26 FK 7781 home on Sohna Road in very heavy rain. A two-wheeler without lights suddenly cut across from the service lane. I swerved to avoid hitting the rider and my car struck the central divider. Nobody was injured, but the front of the car was badly damaged and it had to be towed to Aravali Car Care."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The police came to the spot and an FIR was registered. I reported the claim to you the next morning, 31/08/2026, and your surveyor inspected the car the same day. The garage estimate is Rs 1,02,000."
+            },
+            {
+              "kind": "paragraph",
+              "text": "On 18/09/2026 you rejected my claim, saying I was under the influence of alcohol. This is completely false. I had come straight from my office after a late meeting and had not consumed any alcohol. The constable at the spot wrote in the FIR that he 'felt a smell of alcohol', but no breath test was done, no blood test was done and I was never taken to any hospital or doctor. If the police thought I was drunk, they would have tested me and booked me for drunken driving. They did not. A remark by one constable in the rain at night is not proof of anything, and you have rejected my claim on that remark alone."
+            },
+            {
+              "kind": "paragraph",
+              "text": "I moved my policy to your Company only on 05/08/2026, and within one month I have been called a drunk driver by my own insurer. I request you to withdraw the rejection and pay my claim without further delay."
+            },
+            {
+              "kind": "signature",
+              "text": "Yours faithfully,\nAditya Kapoor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C018-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Private Car Package Policy",
+      "issued_on": "2026-08-04",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional)"
+            },
+            {
+              "kind": "heading",
+              "text": "Schedule of Insurance - Private Car Package Policy"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0809512"
+                ],
+                [
+                  "Insured",
+                  "Aditya Kapoor"
+                ],
+                [
+                  "Address",
+                  "H. No. 1187, Sector 46, Gurugram 122003, Haryana"
+                ],
+                [
+                  "Period of insurance",
+                  "From 00:00 hrs on 05/08/2026 to midnight of 04/08/2027"
+                ],
+                [
+                  "Insured with the Company since",
+                  "05/08/2026 (previous policy with another insurer, expired 04/08/2026)"
+                ],
+                [
+                  "Own damage cover",
+                  "Section I(A) - Loss of or damage to the vehicle insured (including theft)"
+                ],
+                [
+                  "Other sections",
+                  "Section II - Liability to Third Parties; Section III - PA Owner-Driver"
+                ],
+                [
+                  "Registration No.",
+                  "HR 26 FK 7781"
+                ],
+                [
+                  "Make / Model / Body",
+                  "Arcadia Motors Sedra VX / Sedan"
+                ],
+                [
+                  "Cubic capacity / Seating",
+                  "1199 cc / 5"
+                ],
+                [
+                  "Year of manufacture",
+                  "2024"
+                ],
+                [
+                  "Chassis No.",
+                  "MA6SD12C4R1047731"
+                ],
+                [
+                  "Engine No.",
+                  "G12B-5528170"
+                ],
+                [
+                  "Insured's Declared Value (IDV)",
+                  "Rs 7,10,000"
+                ],
+                [
+                  "Compulsory deductible (IMT 22)",
+                  "Rs 1,000"
+                ],
+                [
+                  "Voluntary deductible (IMT 22A)",
+                  "Nil"
+                ],
+                [
+                  "No Claim Bonus",
+                  "20% (transferred from previous insurer)"
+                ],
+                [
+                  "Add-on covers",
+                  "None"
+                ],
+                [
+                  "Hypothecation",
+                  "None"
+                ],
+                [
+                  "Total premium (incl. GST)",
+                  "Rs 17,964"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Limitations as to use: use only for social, domestic and pleasure purposes and for the insured's business. Driver: any person including the insured, provided he holds an effective driving licence at the time of the accident. This schedule is to be read with the policy wording, conditions and endorsements."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory, Gurugram Branch\nDate of issue: 04/08/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C018-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Own Damage",
+      "issued_on": "2026-08-31",
+      "issuer": "Aditya Kapoor",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Accidental Damage)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Claim No.",
+                  "CLM/M/26/0185066"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0809512"
+                ],
+                [
+                  "Name of insured",
+                  "Aditya Kapoor"
+                ],
+                [
+                  "Registration No.",
+                  "HR 26 FK 7781"
+                ],
+                [
+                  "Date and time of accident",
+                  "30/08/2026, 22:40 hrs"
+                ],
+                [
+                  "Place of accident",
+                  "Sohna Road, near Sector 48 crossing, Gurugram"
+                ],
+                [
+                  "Driver at the time",
+                  "Aditya Kapoor (self)"
+                ],
+                [
+                  "Driving licence No. / valid till",
+                  "HR26 20140038817 / 16/03/2033"
+                ],
+                [
+                  "Was the driver under the influence of alcohol or drugs?",
+                  "No"
+                ],
+                [
+                  "Description of accident",
+                  "Heavy rain; a two-wheeler without lights cut across from the service lane; swerved to avoid it and hit the central divider; front portion damaged"
+                ],
+                [
+                  "Police report",
+                  "FIR No. 0729/2026, Police Station Sector 49 East, Gurugram"
+                ],
+                [
+                  "Third-party injury or property damage",
+                  "Minor damage to divider kerb; no injury"
+                ],
+                [
+                  "Vehicle now at",
+                  "Aravali Car Care, Sector 34, Gurugram (towed)"
+                ],
+                [
+                  "Date of intimation to Company",
+                  "31/08/2026"
+                ],
+                [
+                  "Estimate No. / amount claimed",
+                  "ACC/EST/26/0911 / Rs 1,02,000"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "I declare that the above particulars are true and complete to the best of my knowledge."
+            },
+            {
+              "kind": "signature",
+              "text": "Aditya Kapoor\nPlace: Gurugram   Date: 31/08/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C018-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Repudiation of claim CLM/M/26/0185066",
+      "issued_on": "2026-09-18",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Gurugram",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Gurugram"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Ref.",
+                  "MCH/GGN/REP/26/0884"
+                ],
+                [
+                  "Date",
+                  "18/09/2026"
+                ],
+                [
+                  "To",
+                  "Mr Aditya Kapoor, H. No. 1187, Sector 46, Gurugram 122003"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0809512"
+                ],
+                [
+                  "Claim No.",
+                  "CLM/M/26/0185066"
+                ],
+                [
+                  "Vehicle",
+                  "HR 26 FK 7781"
+                ],
+                [
+                  "Date of accident",
+                  "30/08/2026"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Sir,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "We refer to your claim for accidental damage to the above vehicle. We have examined the claim form, FIR No. 0729/2026 registered at Police Station Sector 49 East, Gurugram, and the report of the licensed surveyor, ref. SR/GGN/26/2218 dated 12/09/2026."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Exclusion (c) to Section I of the policy provides that the Company shall not be liable for any accidental loss or damage suffered whilst the insured or any person driving with the knowledge and consent of the insured is under the influence of intoxicating liquor or drugs."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The FIR records that the police officer at the spot noticed a smell of alcohol from the driver, who was yourself. The accident occurred at 22:40 hrs and involved your vehicle alone striking a central divider, which is consistent with impaired control of the vehicle. On the material available, the Company is satisfied that the damage was suffered while the driver was under the influence of intoxicating liquor."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The loss therefore falls within Exclusion (c) to Section I, and the claim is repudiated. Amount payable: Nil."
+            },
+            {
+              "kind": "paragraph",
+              "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, or approach the Insurance Ombudsman or a consumer forum."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nNeha Malhotra\nManager - Motor Claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C018-D05",
+      "type": "fir",
+      "role": "evidence",
+      "title": "First Information Report No. 0729/2026",
+      "issued_on": "2026-08-30",
+      "issuer": "Police Station Sector 49 East, Gurugram",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Haryana Police - First Information Report (under Section 173 BNSS)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "District / Police Station",
+                  "Gurugram / Sector 49 East"
+                ],
+                [
+                  "FIR No. / Date",
+                  "0729/2026 / 30/08/2026"
+                ],
+                [
+                  "Informant",
+                  "HC Sunil Kumar, PCR, Police Station Sector 49 East (on PCR call received at 22:47 hrs)"
+                ],
+                [
+                  "Time of registration",
+                  "23:50 hrs"
+                ],
+                [
+                  "Act and section",
+                  "Bharatiya Nyaya Sanhita, 2023 - Section 281; Motor Vehicles Act, 1988 - Section 184"
+                ],
+                [
+                  "Date and time of occurrence",
+                  "30/08/2026, about 22:40 hrs"
+                ],
+                [
+                  "Place of occurrence",
+                  "Sohna Road, near Sector 48 crossing, Gurugram"
+                ],
+                [
+                  "Vehicle",
+                  "Car HR 26 FK 7781 (sedan, white)"
+                ],
+                [
+                  "Driver",
+                  "Aditya Kapoor, son of Rajiv Kapoor, age 33, H. No. 1187, Sector 46, Gurugram; DL No. HR26 20140038817"
+                ],
+                [
+                  "Injured",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "On receipt of a PCR call at 22:47 hrs, HC Sunil Kumar reached the spot. Car HR 26 FK 7781 was found against the central divider with its front portion damaged. It was raining heavily and visibility was poor. The driver, Aditya Kapoor, stated that a two-wheeler without lights cut across from the service lane and he swerved to avoid it. The two-wheeler had left the spot. A smell of alcohol was felt from the mouth of the driver. The driver denied having consumed alcohol. No breath analyser was available with the PCR vehicle. The driver was not sent for medical examination and no medico-legal report was prepared. Minor damage to the divider kerb. The vehicle was removed from the carriageway by a recovery van."
+            },
+            {
+              "kind": "signature",
+              "text": "HC Sunil Kumar\nDuty Officer, Police Station Sector 49 East, Gurugram\n(Seal)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C018-D06",
+      "type": "driving_licence",
+      "role": "evidence",
+      "title": "Driving Licence HR26 20140038817",
+      "issued_on": "2014-06-12",
+      "issuer": "Licensing Authority, Gurugram",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Union of India - Driving Licence (Haryana)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "DL No.",
+                  "HR26 20140038817"
+                ],
+                [
+                  "Name",
+                  "Aditya Kapoor"
+                ],
+                [
+                  "Son of",
+                  "Rajiv Kapoor"
+                ],
+                [
+                  "Date of birth",
+                  "17/03/1993"
+                ],
+                [
+                  "Address",
+                  "H. No. 1187, Sector 46, Gurugram 122003"
+                ],
+                [
+                  "Date of first issue",
+                  "12/06/2014"
+                ],
+                [
+                  "Class of vehicle",
+                  "LMV (non-transport), MCWG"
+                ],
+                [
+                  "Validity (non-transport)",
+                  "12/06/2014 to 16/03/2033"
+                ],
+                [
+                  "Endorsements / disqualification",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Licensing Authority, Gurugram"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C018-D07",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - HR 26 FK 7781",
+      "issued_on": "2024-04-10",
+      "issuer": "Registering Authority, Gurugram",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Government of Haryana - Certificate of Registration"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Registration No.",
+                  "HR 26 FK 7781"
+                ],
+                [
+                  "Date of first registration",
+                  "10/04/2024"
+                ],
+                [
+                  "Registration valid up to",
+                  "09/04/2039"
+                ],
+                [
+                  "Registered owner",
+                  "Aditya Kapoor"
+                ],
+                [
+                  "Address",
+                  "H. No. 1187, Sector 46, Gurugram 122003"
+                ],
+                [
+                  "Vehicle class",
+                  "Motor Car (LMV), non-transport"
+                ],
+                [
+                  "Maker / Model",
+                  "Arcadia Motors / Sedra VX"
+                ],
+                [
+                  "Body type / Colour",
+                  "Sedan / White"
+                ],
+                [
+                  "Month and year of manufacture",
+                  "02/2024"
+                ],
+                [
+                  "Fuel",
+                  "Petrol"
+                ],
+                [
+                  "Cubic capacity",
+                  "1199 cc"
+                ],
+                [
+                  "Seating capacity",
+                  "5"
+                ],
+                [
+                  "Chassis No.",
+                  "MA6SD12C4R1047731"
+                ],
+                [
+                  "Engine No.",
+                  "G12B-5528170"
+                ],
+                [
+                  "Hypothecated to",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Registering Authority, Gurugram"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C018-D08",
+      "type": "survey_report",
+      "role": "evidence",
+      "title": "Motor Survey and Loss Assessment Report SR/GGN/26/2218",
+      "issued_on": "2026-09-12",
+      "issuer": "Mehra and Associates, Licensed Surveyors and Loss Assessors, Gurugram",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Mehra and Associates - Final Survey Report (Own Damage)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Report ref. / date",
+                  "SR/GGN/26/2218 / 12/09/2026"
+                ],
+                [
+                  "Surveyor",
+                  "Kunal Mehra, IRDAI licence SLA/GGN/0457 (motor)"
+                ],
+                [
+                  "Appointed on",
+                  "31/08/2026"
+                ],
+                [
+                  "Inspected on",
+                  "31/08/2026 at Aravali Car Care, Sector 34, Gurugram"
+                ],
+                [
+                  "Claim No. / Policy No.",
+                  "CLM/M/26/0185066 / PGIL/MOT/2608/0809512"
+                ],
+                [
+                  "Vehicle",
+                  "HR 26 FK 7781, 1199 cc, chassis MA6SD12C4R1047731, engine G12B-5528170"
+                ],
+                [
+                  "Date of first registration",
+                  "10/04/2024"
+                ],
+                [
+                  "Date and time of accident",
+                  "30/08/2026, 22:40 hrs"
+                ],
+                [
+                  "Vehicle age on date of loss",
+                  "2 years 4 months"
+                ],
+                [
+                  "Driver / DL",
+                  "Aditya Kapoor / HR26 20140038817, valid to 16/03/2033"
+                ],
+                [
+                  "Garage estimate",
+                  "ACC/EST/26/0911, Rs 1,02,000"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Cause and nature of loss: Front-end impact with the central divider in heavy rain while avoiding a two-wheeler, as stated by the insured and recorded in FIR No. 0729/2026. Damage to bonnet, LH fender, front bumper, grille, radiator, condenser and front structure is consistent with the stated cause. No old or unrelated damage noticed."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Observation: The FIR records a smell of alcohol felt from the driver. The police did not conduct any breath analyser or blood test on the driver, and no medico-legal examination was done. The insured denies consumption. Admissibility is left to the insurer."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Towing: vehicle removed from the spot to Aravali Car Care, the nearest authorised repairer, by Highway Recovery Services for Rs 1,200, paid by the insured. Assessment is on the following page."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Assessment of loss - SR/GGN/26/2218 (amounts in Rs, inclusive of GST)"
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Item",
+                "Category",
+                "Assessed",
+                "Depreciation %",
+                "Depreciation",
+                "Net"
+              ],
+              "rows": [
+                [
+                  "Bonnet",
+                  "Metal",
+                  "14,500",
+                  "15%",
+                  "2,175",
+                  "12,325"
+                ],
+                [
+                  "LH front fender",
+                  "Metal",
+                  "6,800",
+                  "15%",
+                  "1,020",
+                  "5,780"
+                ],
+                [
+                  "Radiator support panel",
+                  "Metal",
+                  "9,700",
+                  "15%",
+                  "1,455",
+                  "8,245"
+                ],
+                [
+                  "Front bumper reinforcement",
+                  "Metal",
+                  "5,400",
+                  "15%",
+                  "810",
+                  "4,590"
+                ],
+                [
+                  "Radiator assembly",
+                  "Metal",
+                  "11,600",
+                  "15%",
+                  "1,740",
+                  "9,860"
+                ],
+                [
+                  "AC condenser",
+                  "Metal",
+                  "8,200",
+                  "15%",
+                  "1,230",
+                  "6,970"
+                ],
+                [
+                  "LH front wheel rim",
+                  "Metal",
+                  "3,800",
+                  "15%",
+                  "570",
+                  "3,230"
+                ],
+                [
+                  "Sub-total metal parts",
+                  "Metal",
+                  "60,000",
+                  "15%",
+                  "9,000",
+                  "51,000"
+                ],
+                [
+                  "Front bumper",
+                  "Plastic",
+                  "7,400",
+                  "50%",
+                  "3,700",
+                  "3,700"
+                ],
+                [
+                  "Front grille",
+                  "Plastic",
+                  "2,600",
+                  "50%",
+                  "1,300",
+                  "1,300"
+                ],
+                [
+                  "Engine undercover",
+                  "Plastic",
+                  "2,000",
+                  "50%",
+                  "1,000",
+                  "1,000"
+                ],
+                [
+                  "Sub-total plastic parts",
+                  "Plastic",
+                  "12,000",
+                  "50%",
+                  "6,000",
+                  "6,000"
+                ],
+                [
+                  "Labour (removing, refitting, denting)",
+                  "Labour",
+                  "18,000",
+                  "Nil",
+                  "0",
+                  "18,000"
+                ],
+                [
+                  "Painting, consolidated bill (material taken as 25% = 2,500)",
+                  "Paint",
+                  "10,000",
+                  "50% on material",
+                  "1,250",
+                  "8,750"
+                ],
+                [
+                  "Towing to nearest repairer",
+                  "Towing",
+                  "1,200",
+                  "Nil",
+                  "0",
+                  "1,200"
+                ],
+                [
+                  "Total before deductible",
+                  "",
+                  "1,01,200",
+                  "",
+                  "16,250",
+                  "84,950"
+                ],
+                [
+                  "Less: compulsory deductible (IMT 22) as per schedule",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "1,000"
+                ],
+                [
+                  "Less: voluntary deductible",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "Nil"
+                ],
+                [
+                  "Net assessed loss",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "83,950"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Depreciation as per the policy: metal parts at the age-wise rate for a vehicle over 2 years but not exceeding 3 years; rubber, nylon and plastic parts at 50%; painting at 50% on the material portion only. Labour not depreciated. Difference from the estimate is due to depreciation and reduction of quoted rates to reasonable rates. Assessment is subject to the terms and conditions of the policy and admission of liability by the insurer."
+            },
+            {
+              "kind": "signature",
+              "text": "Kunal Mehra\nLicensed Surveyor and Loss Assessor, Mehra and Associates"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C018-D09",
+      "type": "repair_estimate",
+      "role": "evidence",
+      "title": "Repair Estimate ACC/EST/26/0911",
+      "issued_on": "2026-08-31",
+      "issuer": "Aravali Car Care, Sector 34, Gurugram",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Aravali Car Care - Estimate for Accident Repairs"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Estimate No. / date",
+                  "ACC/EST/26/0911 / 31/08/2026"
+                ],
+                [
+                  "Customer",
+                  "Aditya Kapoor"
+                ],
+                [
+                  "Vehicle",
+                  "HR 26 FK 7781, Arcadia Motors Sedra VX, chassis MA6SD12C4R1047731"
+                ],
+                [
+                  "Insurer / claim",
+                  "Proviso General Insurance Ltd (fictional) / CLM/M/26/0185066"
+                ]
+              ]
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Item",
+                "Type",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Bonnet",
+                  "Metal part",
+                  "14,600"
+                ],
+                [
+                  "LH front fender",
+                  "Metal part",
+                  "7,000"
+                ],
+                [
+                  "Radiator support panel",
+                  "Metal part",
+                  "10,000"
+                ],
+                [
+                  "Front bumper reinforcement",
+                  "Metal part",
+                  "5,600"
+                ],
+                [
+                  "Radiator assembly",
+                  "Metal part",
+                  "11,600"
+                ],
+                [
+                  "AC condenser",
+                  "Metal part",
+                  "8,400"
+                ],
+                [
+                  "LH front wheel rim",
+                  "Metal part",
+                  "3,800"
+                ],
+                [
+                  "Front bumper",
+                  "Plastic part",
+                  "7,400"
+                ],
+                [
+                  "Front grille",
+                  "Plastic part",
+                  "2,600"
+                ],
+                [
+                  "Engine undercover",
+                  "Plastic part",
+                  "2,000"
+                ],
+                [
+                  "Labour: removing, refitting, denting",
+                  "Labour",
+                  "19,000"
+                ],
+                [
+                  "Painting (front end, consolidated)",
+                  "Paint",
+                  "10,000"
+                ],
+                [
+                  "Total estimate (inclusive of GST)",
+                  "",
+                  "1,02,000"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Estimate valid for 30 days. Final bill may vary after dismantling."
+            },
+            {
+              "kind": "signature",
+              "text": "Service Advisor, Aravali Car Care"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C018-D10",
+      "type": "final_invoice",
+      "role": "distractor",
+      "title": "Periodic Service Invoice ACC/SRV/26/0342",
+      "issued_on": "2026-03-14",
+      "issuer": "Aravali Car Care, Sector 34, Gurugram",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Aravali Car Care - Tax Invoice (Periodic Maintenance)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Invoice No. / date",
+                  "ACC/SRV/26/0342 / 14/03/2026"
+                ],
+                [
+                  "Customer",
+                  "Aditya Kapoor"
+                ],
+                [
+                  "Vehicle",
+                  "HR 26 FK 7781, Arcadia Motors Sedra VX"
+                ],
+                [
+                  "Odometer",
+                  "18,420 km"
+                ],
+                [
+                  "Service type",
+                  "Paid service - 20,000 km schedule"
+                ]
+              ]
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Item",
+                "Qty",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Engine oil 0W-20",
+                  "3.5 L",
+                  "2,450"
+                ],
+                [
+                  "Oil filter",
+                  "1",
+                  "380"
+                ],
+                [
+                  "Air filter",
+                  "1",
+                  "520"
+                ],
+                [
+                  "Cabin AC filter",
+                  "1",
+                  "640"
+                ],
+                [
+                  "Wiper blades (pair)",
+                  "1",
+                  "710"
+                ],
+                [
+                  "Wheel alignment and balancing",
+                  "1",
+                  "900"
+                ],
+                [
+                  "Periodic service labour",
+                  "1",
+                  "1,240"
+                ],
+                [
+                  "Total (inclusive of GST)",
+                  "",
+                  "6,840"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Next service due at 30,000 km or 12 months, whichever is earlier. Thank you for your visit."
+            },
+            {
+              "kind": "signature",
+              "text": "Service Advisor, Aravali Car Care"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "doc_id": "C018-D02",
+      "page": 1,
+      "fact": "Policy period 05/08/2026 to 04/08/2027, Section I(A); 1199 cc; IDV Rs 7,10,000; compulsory deductible Rs 1,000; voluntary deductible nil"
+    },
+    {
+      "doc_id": "C018-D05",
+      "page": 1,
+      "fact": "FIR records a smell of alcohol only; no breath analyser, no medical examination and no medico-legal report"
+    },
+    {
+      "doc_id": "C018-D07",
+      "page": 1,
+      "fact": "First registration 10/04/2024; accident on 30/08/2026 makes the car 2 years 4 months old"
+    },
+    {
+      "doc_id": "C018-D08",
+      "page": 2,
+      "fact": "Survey assessment: metal 60,000 less 15%, plastic 12,000 less 50%, labour 18,000, consolidated paint 10,000 with 25% material at 50%, towing 1,200; total 84,950; less deductible 1,000; net Rs 83,950"
+    },
+    {
+      "doc_id": "C018-D08",
+      "page": 1,
+      "fact": "Surveyor appointed 31/08/2026; report dated 12/09/2026"
+    },
+    {
+      "doc_id": "C018-D09",
+      "page": 1,
+      "fact": "Garage estimate Rs 1,02,000, higher than the survey assessment"
+    },
+    {
+      "doc_id": "C018-D04",
+      "page": 1,
+      "fact": "Decision of 18/09/2026 repudiated the claim under Exclusion (c) to Section I (intoxication) on the FIR's smell-of-alcohol remark; amount paid nil"
+    }
+  ]
+}

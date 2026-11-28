@@ -1,0 +1,286 @@
+{
+  "case_id": "C003",
+  "identifiers": {
+    "policy_number": "PGI/HLT/2025/318476",
+    "claim_number": "CLM-HL-26-00412",
+    "hospital_uhid": "GHG-UHID-18-0045821",
+    "ip_number": "GHG/IP/26/01187",
+    "bill_number": "GHG/BL/26/04419"
+  },
+  "realism": ["hinglish"],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C003-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of health claim",
+      "issued_on": "2026-03-10",
+      "issuer": "Farida Sheikh",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "fields", "rows": [
+              ["To", "The Grievance Redressal Officer, Proviso General Insurance Ltd (fictional), Hazratganj, Lucknow"],
+              ["From", "Farida Sheikh, B-27 Gulmohar Enclave, Indira Nagar, Lucknow 226016"],
+              ["Date", "10/03/2026"],
+              ["Policy No.", "PGI/HLT/2025/318476"],
+              ["Claim No.", "CLM-HL-26-00412"]
+            ]},
+            {"kind": "heading", "text": "Subject: Complaint against rejection of my claim no. CLM-HL-26-00412"},
+            {"kind": "paragraph", "text": "Respected Sir/Madam,"},
+            {"kind": "paragraph", "text": "I, Farida Sheikh, aged 61 years, am writing against your letter dated 27/02/2026 by which my claim no. CLM-HL-26-00412 for Rs 1,64,000 has been rejected completely. Main paanch saal se premium bhar rahi hoon, every year on time and without any break, and now when I actually needed the policy you have refused to pay even one rupee."},
+            {"kind": "paragraph", "text": "On 20/01/2026 late at night I was admitted to Gomti Heart and General Hospital, Lucknow with very high BP and saans lene mein bahut taklif. I was kept in the ICU for 2 days and then in the general ward for 3 days, and I was discharged on 25/01/2026. The total hospital bill was Rs 1,64,000, which my son paid from his own savings. I submitted the claim form with the original hospital bill, and the old OPD papers that your office asked for were also given, the last of them on 02/02/2026."},
+            {"kind": "paragraph", "text": "Your letter says that I did not mention blood pressure in my proposal form in 2020. Haan, doctor ne 2018 mein BP ki dawai shuru ki thi, but it was under control and the agent filled the form himself in a hurry. Maine jaan-boojh kar kuch nahi chhupaya. My policy is running continuously since 15/06/2020 and has been renewed every year. I have been insured with your company for more than five years now. After so many years of taking my premium, you cannot suddenly say that one answer in a 2020 form makes my policy useless. Yeh bilkul galat hai."},
+            {"kind": "paragraph", "text": "I request you to review the rejection and pay my full claim of Rs 1,64,000 at the earliest. Agar mujhe insaaf nahi mila, I will have to approach the Insurance Ombudsman."},
+            {"kind": "paragraph", "text": "Enclosures: copy of your letter dated 27/02/2026, copy of policy schedule."},
+            {"kind": "signature", "text": "Farida Sheikh | B-27 Gulmohar Enclave, Indira Nagar, Lucknow 226016 | Mobile: 94XXXXXX65"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C003-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy",
+      "issued_on": "2025-06-10",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Policy Schedule"},
+            {"kind": "paragraph", "text": "Arogya Sanjeevani Policy - Individual. This schedule forms part of the policy and must be read together with the policy wording."},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGI/HLT/2025/318476"],
+              ["Policyholder", "Farida Sheikh"],
+              ["Address", "B-27 Gulmohar Enclave, Indira Nagar, Lucknow 226016"],
+              ["Policy period", "From 00:00 hrs of 15/06/2025 to midnight of 14/06/2026"],
+              ["Continuous cover since", "15/06/2020"],
+              ["Sum insured", "Rs 5,00,000"],
+              ["Sum insured history", "Rs 5,00,000 since 15/06/2020 (no change)"],
+              ["Co-payment", "5% on every claim"],
+              ["Servicing office", "Lucknow Branch"],
+              ["Premium received", "Rs 21,480 on 08/06/2025"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Gender", "Age", "Sum insured", "Declared pre-existing conditions"], "rows": [
+              ["Farida Sheikh", "Self", "Female", "61", "Rs 5,00,000", "None"]
+            ]},
+            {"kind": "note", "text": "Renewal of the previous policy without break. Claims are payable subject to the terms, conditions, limits and exclusions of the policy wording."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional) - Authorised Signatory, Lucknow, 10/06/2025"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C003-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement (Part A)",
+      "issued_on": "2026-01-28",
+      "issuer": "Farida Sheikh",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM-HL-26-00412"],
+              ["Policy No.", "PGI/HLT/2025/318476"],
+              ["Name of insured patient", "Farida Sheikh, Female, 61 years"],
+              ["Claim intimated on", "21/01/2026"],
+              ["Hospital", "Gomti Heart and General Hospital, Kapoorthala, Lucknow"],
+              ["UHID / IP No.", "GHG-UHID-18-0045821 / GHG/IP/26/01187"],
+              ["Date and time of admission", "20/01/2026, 22:15"],
+              ["Date and time of discharge", "25/01/2026, 11:30"],
+              ["Type of admission", "Emergency"],
+              ["Diagnosis", "Hypertensive heart disease with heart failure, presenting as hypertensive emergency, with acute left ventricular failure (ICD-10 I11.0, I50.1)"],
+              ["Cashless", "Not availed"],
+              ["Past history of chronic illness", "Hypertension since 2018"],
+              ["Previous claims in current policy year", "None"]
+            ]},
+            {"kind": "table", "columns": ["Expense", "Bill No.", "Amount"], "rows": [
+              ["Hospital main bill", "GHG/BL/26/04419", "Rs 1,64,000"],
+              ["Pre-hospitalisation expenses", "-", "Rs 0"],
+              ["Post-hospitalisation expenses", "-", "Rs 0"],
+              ["Total amount claimed", "", "Rs 1,64,000"]
+            ]},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given in this form is true and correct to the best of my knowledge and I authorise the Company and its representatives to obtain my medical records."},
+            {"kind": "signature", "text": "Farida Sheikh, Lucknow, 28/01/2026"},
+            {"kind": "note", "text": "Office use: claim form with original hospital bill received at Lucknow Branch on 28/01/2026."}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C003-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Repudiation of claim CLM-HL-26-00412",
+      "issued_on": "2026-02-27",
+      "issuer": "Proviso General Insurance Ltd (fictional) - Health Claims Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claims Department, Lucknow"},
+            {"kind": "fields", "rows": [
+              ["Date", "27/02/2026"],
+              ["To", "Ms Farida Sheikh, B-27 Gulmohar Enclave, Indira Nagar, Lucknow 226016"],
+              ["Policy No.", "PGI/HLT/2025/318476"],
+              ["Claim No.", "CLM-HL-26-00412"],
+              ["Patient", "Farida Sheikh"],
+              ["Hospital / period", "Gomti Heart and General Hospital, 20/01/2026 to 25/01/2026"]
+            ]},
+            {"kind": "heading", "text": "Subject: Repudiation of your claim"},
+            {"kind": "paragraph", "text": "Dear Madam, we refer to your reimbursement claim for hospitalisation from 20/01/2026 to 25/01/2026 for hypertensive heart disease with heart failure, presenting as hypertensive emergency with acute left ventricular failure. The claim documents were completed on 02/02/2026, when the certified copies of your hospital medical records, including your OPD card dated 14/03/2018, were received."},
+            {"kind": "paragraph", "text": "The records show that you have been a known case of hypertension since 2018 and were on regular antihypertensive medication. In the proposal form dated 08/06/2020 for your first policy with us, the question on high blood pressure and any other pre-existing illness was answered 'No', and the policy schedule records the declared conditions as 'None'. The present hospitalisation is a direct complication of this undisclosed condition."},
+            {"kind": "paragraph", "text": "Under Clause 6.1 (d) of Pre-Existing Diseases (Code-Excl01), coverage for any pre-existing disease after the waiting period is subject to the disease being declared at the time of application and accepted by the Company. Hypertension was never declared or accepted. Further, under Condition 10.1 (Disclosure of Information), non-disclosure of any material fact entitles the Company to treat the policy as void. The claim is therefore not admissible."},
+            {"kind": "paragraph", "text": "The claim was placed before the Claims Review Committee (CRC) on 25/02/2026, which approved its repudiation in full."},
+            {"kind": "table", "columns": ["Amount claimed", "Amount approved", "Amount paid"], "rows": [
+              ["Rs 1,64,000", "Rs 0", "Rs 0"]
+            ]},
+            {"kind": "paragraph", "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, Lucknow, quoting the claim number, and thereafter approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Manager - Health Claims, Proviso General Insurance Ltd (fictional), Lucknow"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C003-D05",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Discharge Summary",
+      "issued_on": "2026-01-25",
+      "issuer": "Gomti Heart and General Hospital, Lucknow",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Gomti Heart and General Hospital, Kapoorthala, Lucknow - Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Farida Sheikh, Female, 61 years"],
+              ["UHID / IP No.", "GHG-UHID-18-0045821 / GHG/IP/26/01187"],
+              ["Date and time of admission", "20/01/2026, 22:15 (via Emergency)"],
+              ["Date and time of discharge", "25/01/2026, 11:30"],
+              ["Stay", "ICU 20/01/2026 22:15 to 22/01/2026 (2 days); general ward 22/01/2026 to 25/01/2026 (3 days)"],
+              ["Treating consultant", "Dr Anil Saxena, MD, DM (Cardiology)"],
+              ["Final diagnosis", "Hypertensive heart disease with heart failure (ICD-10 I11.0), presenting as hypertensive emergency, with acute left ventricular failure (ICD-10 I50.1)"]
+            ]},
+            {"kind": "paragraph", "text": "Presenting complaints: severe headache, breathlessness at rest and orthopnoea for 6 hours. BP at arrival 220/124 mmHg, HR 118/min, SpO2 86% on room air, bilateral basal crepitations."},
+            {"kind": "paragraph", "text": "Past history: known hypertensive since 2018, on Tab Amlodipine 5 mg OD with irregular compliance. No diabetes, no prior cardiac admission."},
+            {"kind": "paragraph", "text": "Investigations: ECG - sinus tachycardia with LVH strain pattern. Chest X-ray - pulmonary venous congestion. 2D Echo - concentric LVH, LVEF 40%. NT-proBNP 4,860 pg/mL. Troponin I negative. Serum creatinine 1.1 mg/dL."},
+            {"kind": "paragraph", "text": "Course and treatment: managed in ICU with IV nitroglycerin infusion, IV furosemide and BiPAP (non-invasive ventilation) support with oxygen; pulmonology opinion taken for non-invasive ventilation. BP controlled within 48 hours; shifted to ward on 22/01/2026. Oral antihypertensives optimised. No surgical procedure performed."},
+            {"kind": "paragraph", "text": "Condition at discharge: stable, BP 138/84 mmHg, SpO2 97% on room air. Advice: Tab Telmisartan 40 mg OD, Tab Amlodipine 5 mg OD, Tab Torsemide 10 mg OD, low-salt diet, review in cardiology OPD after 7 days."},
+            {"kind": "signature", "text": "Dr Anil Saxena, Consultant Cardiologist, Gomti Heart and General Hospital, 25/01/2026"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C003-D06",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final Hospital Bill",
+      "issued_on": "2026-01-25",
+      "issuer": "Gomti Heart and General Hospital, Lucknow",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Gomti Heart and General Hospital, Kapoorthala, Lucknow - Final Bill (Inpatient)"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "GHG/BL/26/04419"],
+              ["Bill date", "25/01/2026"],
+              ["Patient", "Farida Sheikh, Female, 61 years"],
+              ["UHID / IP No.", "GHG-UHID-18-0045821 / GHG/IP/26/01187"],
+              ["Admission / discharge", "20/01/2026 22:15 / 25/01/2026 11:30"],
+              ["Payer", "Self (reimbursement)"]
+            ]},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty / Days", "Rate (Rs)", "Amount (Rs)", "Category"], "rows": [
+              ["1", "ICU charges (bed, boarding, nursing)", "2 days", "8,000", "16,000", "Room / ICU"],
+              ["2", "General ward charges (bed, boarding, nursing)", "3 days", "4,500", "13,500", "Room / ICU"],
+              ["3", "Cardiologist visits", "5", "3,000", "15,000", "Medical"],
+              ["4", "Pulmonologist consultation (ICU)", "2", "4,500", "9,000", "Medical"],
+              ["5", "Physician ward visits", "3", "1,500", "4,500", "Medical"],
+              ["6", "Medicines and drugs (pharmacy)", "-", "-", "58,000", "Medical"],
+              ["7", "IV fluids and infusions", "-", "-", "6,800", "Medical"],
+              ["8", "Laboratory investigations", "-", "-", "16,000", "Medical"],
+              ["9", "2D Echocardiography", "1", "3,500", "3,500", "Medical"],
+              ["10", "ECG (serial)", "6", "300", "1,800", "Medical"],
+              ["11", "Chest X-ray (portable)", "2", "700", "1,400", "Medical"],
+              ["12", "Oxygen charges", "2 days", "3,000", "6,000", "Medical"],
+              ["13", "Cardiac biomarkers (NT-proBNP, troponin I, serial)", "-", "-", "8,500", "Medical"],
+              ["14", "Admission / registration charges", "1", "1,000", "1,000", "Services"],
+              ["15", "Admission kit", "1", "1,100", "1,100", "Services"],
+              ["16", "Food charges other than patient's diet (attendant)", "-", "-", "1,100", "Services"],
+              ["17", "Documentation / administrative charges", "1", "800", "800", "Services"],
+              ["", "Total", "", "", "1,64,000", ""]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Amount received", "Rs 1,64,000 (paid by patient's son on 25/01/2026)"],
+              ["Balance due", "Rs 0"]
+            ]},
+            {"kind": "signature", "text": "Billing Executive, Gomti Heart and General Hospital, 25/01/2026"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C003-D07",
+      "type": "medical_records",
+      "role": "evidence",
+      "title": "Medical Records - OPD Card and ICU Notes (certified copy)",
+      "issued_on": "2026-01-31",
+      "issuer": "Gomti Heart and General Hospital, Medical Records Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Gomti Heart and General Hospital - OPD Card, Department of Medicine"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Farida Sheikh, Female, 53 years"],
+              ["UHID", "GHG-UHID-18-0045821"],
+              ["Registered on", "14/03/2018"]
+            ]},
+            {"kind": "table", "columns": ["Date", "Findings", "Impression / advice"], "rows": [
+              ["14/03/2018", "Headache and giddiness for 1 week. BP 172/104 mmHg, pulse 88/min.", "Essential hypertension, newly detected (I10). Tab Amlodipine 5 mg OD. Low-salt diet. Review in 2 weeks."],
+              ["02/04/2018", "BP 148/92 mmHg. Tolerating medicine.", "Hypertension. Continue Tab Amlodipine 5 mg OD."],
+              ["19/08/2019", "BP 156/96 mmHg. Missed medicines for some weeks.", "Hypertension, poor compliance. Continue Tab Amlodipine 5 mg OD regularly."]
+            ]},
+            {"kind": "signature", "text": "Dr R. K. Mishra, MD (Medicine), Consultant Physician"},
+            {"kind": "note", "text": "Certified true copy issued by the Medical Records Department on 31/01/2026."}
+          ]
+        },
+        {
+          "blocks": [
+            {"kind": "heading", "text": "ICU Progress Notes - IP No. GHG/IP/26/01187"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Farida Sheikh, Female, 61 years, UHID GHG-UHID-18-0045821"],
+              ["Unit", "Medical ICU, bed 6"]
+            ]},
+            {"kind": "table", "columns": ["Date / time", "BP (mmHg)", "HR", "SpO2", "Notes"], "rows": [
+              ["20/01/2026 22:30", "220/124", "118", "86% RA", "Received from Emergency. Known HTN since 2018. BiPAP started, IV NTG infusion, IV furosemide 40 mg."],
+              ["21/01/2026 06:00", "176/100", "102", "93% on BiPAP", "Breathlessness reduced. Urine output adequate."],
+              ["21/01/2026 18:00", "158/92", "94", "95% on O2 4 L", "BiPAP weaned. NTG tapered."],
+              ["22/01/2026 08:00", "144/88", "86", "96% on O2 2 L", "Oral antihypertensives started."],
+              ["22/01/2026 13:00", "140/86", "84", "97% RA", "Haemodynamically stable. Shifted to general ward."]
+            ]},
+            {"kind": "signature", "text": "Dr Meenal Tripathi, Intensivist, Medical ICU"},
+            {"kind": "note", "text": "Certified true copy issued by the Medical Records Department on 31/01/2026."}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C003-D02", "page": 1, "fact": "Policy period 15/06/2025 to 14/06/2026; continuous cover since 15/06/2020; sum insured Rs 5,00,000; co-payment 5% on every claim; declared conditions None"},
+    {"doc_id": "C003-D05", "page": 1, "fact": "Admitted 20/01/2026 22:15, discharged 25/01/2026 11:30; hypertensive heart disease with heart failure I11.0, presenting as hypertensive emergency, with acute LVF I50.1; ICU 2 days, ward 3 days; known hypertensive since 2018"},
+    {"doc_id": "C003-D07", "page": 1, "fact": "OPD card dated 14/03/2018 records essential hypertension newly detected (I10), on Tab Amlodipine; certified copy issued 31/01/2026"},
+    {"doc_id": "C003-D06", "page": 1, "fact": "Bill total Rs 1,64,000: ICU 2 days x Rs 8,000, ward 3 days x Rs 4,500, includes admission/registration charges Rs 1,000, admission kit Rs 1,100, attendant food charges Rs 1,100 and documentation/administrative charges Rs 800"},
+    {"doc_id": "C003-D04", "page": 1, "fact": "Decision dated 27/02/2026 repudiates the whole claim for non-disclosure under Clause 6.1 (d) (Excl01) and Condition 10.1, with CRC approval; amount paid Rs 0; documents completed on 02/02/2026"},
+    {"doc_id": "C003-D01", "page": 1, "fact": "Complaint dated 10/03/2026 argues continuous cover since 15/06/2020, more than five years, and seeks payment of the Rs 1,64,000 claim"}
+  ]
+}

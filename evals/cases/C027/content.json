@@ -1,0 +1,867 @@
+{
+  "case_id": "C027",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2608/1103552",
+    "previous_policy_number": "PGIL/MOT/2508/0912846",
+    "claim_number": "CLM/M/26/0198820",
+    "registration_number": "AP 39 TK 4410",
+    "driving_licence_number": "AP1620160049817",
+    "survey_ref": "SR/VJA/26/3307",
+    "surveyor_licence": "SLA/VJA/0368",
+    "chassis_number": "MBJ11EZ8XS7012345",
+    "engine_number": "2NR-X91283",
+    "fir_number": "0611/2026",
+    "estimate_ref": "STA/EST/26/0412",
+    "decision_ref": "MCH/VJA/REP/26/0533",
+    "third_party_vehicle": "AP 16 TX 7721"
+  },
+  "realism": [
+    "irrelevant_grievance"
+  ],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C027-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of own-damage claim CLM/M/26/0198820",
+      "issued_on": "2026-09-14",
+      "issuer": "Naveen Prasad",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Naveen Prasad\nD. No. 40-12-7, Labbipet\nVijayawada 520010, Andhra Pradesh\nMobile: 90XXXXXX57\n\nDate: 14/09/2026"
+            },
+            {
+              "kind": "paragraph",
+              "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nVijayawada Branch"
+            },
+            {
+              "kind": "heading",
+              "text": "Subject: Wrong rejection of claim CLM/M/26/0198820 - your ref. MCH/VJA/REP/26/0533 dated 01/09/2026"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sir,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Details: Policy PGIL/MOT/2608/1103552 (renewed from PGIL/MOT/2508/0912846); Claim CLM/M/26/0198820; Car AP 39 TK 4410; Chassis MBJ11EZ8XS7012345; Engine 2NR-X91283; Survey SR/VJA/26/3307; FIR 0611/2026; DL No. AP1620160049817."
+            },
+            {
+              "kind": "paragraph",
+              "text": "On 15/08/2026 I was driving my car on the Eluru Road when lorry AP 16 TX 7721 turned right without signal and hit the front left of my car. Your surveyor inspected the car and the garage estimate STA/EST/26/0412 is Rs 88,000. On 01/09/2026 you rejected my claim saying my driving licence expired on 12/08/2026."
+            },
+            {
+              "kind": "paragraph",
+              "text": "This is not correct. My licence AP1620160049817 was valid up to 18/08/2026. I applied for renewal in time and it was renewed at the RTA office on 17/08/2026. So on 15/08/2026 my licence was valid. The copy your office has is a mobile scan which is not clear, and your staff have read the date wrongly. I am ready to show the original licence or any record you want."
+            },
+            {
+              "kind": "paragraph",
+              "text": "I also want to say that your service has been very poor. Your branch made me come three times to sign papers, and twice the claims officer was not available. The toll-free number gives the menu only in Hindi and English, not in Telugu. And the rejection letter was sent by ordinary post and reached me only on 09/09/2026."
+            },
+            {
+              "kind": "paragraph",
+              "text": "I request you to withdraw the rejection and settle my claim for the repair of my car."
+            },
+            {
+              "kind": "signature",
+              "text": "Yours faithfully,\nNaveen Prasad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C027-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Private Car Package Policy",
+      "issued_on": "2026-07-30",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional)"
+            },
+            {
+              "kind": "heading",
+              "text": "Schedule of Insurance - Private Car Package Policy"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/1103552"
+                ],
+                [
+                  "Previous policy No.",
+                  "PGIL/MOT/2508/0912846"
+                ],
+                [
+                  "Insured",
+                  "Naveen Prasad"
+                ],
+                [
+                  "Address",
+                  "D. No. 40-12-7, Labbipet, Vijayawada 520010, Andhra Pradesh"
+                ],
+                [
+                  "Period of insurance",
+                  "From 00:00 hrs on 02/08/2026 to midnight of 01/08/2027"
+                ],
+                [
+                  "Insured with the Company since",
+                  "02/08/2024"
+                ],
+                [
+                  "Own damage cover",
+                  "Section I(A) - Loss of or damage to the vehicle insured (including theft)"
+                ],
+                [
+                  "Other sections",
+                  "Section II - Liability to Third Parties; Section III - PA Owner-Driver"
+                ],
+                [
+                  "Registration No.",
+                  "AP 39 TK 4410"
+                ],
+                [
+                  "Make / Model / Body",
+                  "Nimbus Auto Sora VX / Sedan"
+                ],
+                [
+                  "Cubic capacity / Seating",
+                  "1197 cc / 5"
+                ],
+                [
+                  "Year of manufacture",
+                  "2024"
+                ],
+                [
+                  "Chassis No.",
+                  "MBJ11EZ8XS7012345"
+                ],
+                [
+                  "Engine No.",
+                  "2NR-X91283"
+                ],
+                [
+                  "Insured's Declared Value (IDV)",
+                  "Rs 6,30,000"
+                ],
+                [
+                  "Compulsory deductible (IMT 22)",
+                  "Rs 1,000"
+                ],
+                [
+                  "Voluntary deductible (IMT 22A)",
+                  "Nil"
+                ],
+                [
+                  "No Claim Bonus",
+                  "25%"
+                ],
+                [
+                  "Add-on covers",
+                  "None"
+                ],
+                [
+                  "Total premium (incl. GST)",
+                  "Rs 14,706"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Persons entitled to drive: any person including the insured, provided that the person driving holds an effective driving licence at the time of the accident and is not disqualified from holding or obtaining such a licence. This schedule is to be read with the policy wording, conditions and endorsements."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory, Vijayawada Branch\nDate of issue: 30/07/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C027-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Own Damage",
+      "issued_on": "2026-08-16",
+      "issuer": "Naveen Prasad",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Accidental Damage)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Claim No.",
+                  "CLM/M/26/0198820"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/1103552"
+                ],
+                [
+                  "Name of insured",
+                  "Naveen Prasad"
+                ],
+                [
+                  "Registration No.",
+                  "AP 39 TK 4410"
+                ],
+                [
+                  "Chassis No. / Engine No.",
+                  "MBJ11EZ8XS7012345 / 2NR-X91283"
+                ],
+                [
+                  "Date and time of accident",
+                  "15/08/2026, about 11:20 hrs"
+                ],
+                [
+                  "Place of accident",
+                  "Eluru Road near Gunadala junction, Vijayawada"
+                ],
+                [
+                  "Driver at the time",
+                  "Naveen Prasad (self)"
+                ],
+                [
+                  "Driving licence No.",
+                  "AP1620160049817 (copy attached)"
+                ],
+                [
+                  "Description of accident",
+                  "Lorry AP 16 TX 7721 turned right across my lane without signal and hit the front left of my car"
+                ],
+                [
+                  "Injuries",
+                  "None"
+                ],
+                [
+                  "Police report",
+                  "FIR No. 0611/2026, Police Station Gunadala East"
+                ],
+                [
+                  "Present location of vehicle",
+                  "Sai Teja Auto Works, Benz Circle, Vijayawada"
+                ],
+                [
+                  "Repairer's estimate",
+                  "STA/EST/26/0412, Rs 88,000"
+                ],
+                [
+                  "Date of intimation to Company",
+                  "15/08/2026, 16:05 hrs"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "I declare that the above particulars are true and complete to the best of my knowledge."
+            },
+            {
+              "kind": "signature",
+              "text": "Naveen Prasad\nPlace: Vijayawada   Date: 16/08/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C027-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Repudiation of claim CLM/M/26/0198820",
+      "issued_on": "2026-09-01",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Vijayawada",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Vijayawada"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Ref.",
+                  "MCH/VJA/REP/26/0533"
+                ],
+                [
+                  "Date",
+                  "01/09/2026"
+                ],
+                [
+                  "To",
+                  "Mr Naveen Prasad, D. No. 40-12-7, Labbipet, Vijayawada 520010"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/1103552"
+                ],
+                [
+                  "Claim No.",
+                  "CLM/M/26/0198820"
+                ],
+                [
+                  "Vehicle",
+                  "AP 39 TK 4410 (chassis MBJ11EZ8XS7012345)"
+                ],
+                [
+                  "Date of accident",
+                  "15/08/2026"
+                ],
+                [
+                  "Survey ref.",
+                  "SR/VJA/26/3307 dated 26/08/2026"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Sir,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "We refer to your claim for damage to the above vehicle in the accident of 15/08/2026 involving lorry AP 16 TX 7721, recorded in FIR No. 0611/2026 of Police Station Gunadala East."
+            },
+            {
+              "kind": "paragraph",
+              "text": "At the time of the accident the vehicle was driven by you. The copy of your driving licence No. AP1620160049817 submitted with the claim shows that it was valid for non-transport vehicles only up to 12/08/2026, three days before the accident. The policy covers the vehicle only while it is driven by a person holding an effective driving licence, as set out in the Driver's Clause of the policy wording (repeated under 'Persons entitled to drive' in your schedule) and General Exception III(b) of the policy. As the driver did not hold an effective licence on 15/08/2026, the loss is not payable."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The claim is accordingly repudiated. Amount payable: Nil."
+            },
+            {
+              "kind": "paragraph",
+              "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, or approach the Insurance Ombudsman or a consumer forum."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nSrinivasa Rao Kolli\nManager - Motor Claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C027-D05",
+      "type": "fir",
+      "role": "evidence",
+      "title": "First Information Report No. 0611/2026",
+      "issued_on": "2026-08-15",
+      "issuer": "Police Station Gunadala East, Vijayawada City",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Andhra Pradesh Police - First Information Report (under Section 173 BNSS)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "City / Police Station",
+                  "Vijayawada / Gunadala East"
+                ],
+                [
+                  "FIR No. / Date",
+                  "0611/2026 / 15/08/2026"
+                ],
+                [
+                  "Time of registration",
+                  "13:45 hrs"
+                ],
+                [
+                  "Act and section",
+                  "Bharatiya Nyaya Sanhita, 2023 - Section 281 and Section 324(4)"
+                ],
+                [
+                  "Date and time of occurrence",
+                  "15/08/2026, about 11:20 hrs"
+                ],
+                [
+                  "Place of occurrence",
+                  "Eluru Road near Gunadala junction"
+                ],
+                [
+                  "Complainant",
+                  "Naveen Prasad, age about 50, D. No. 40-12-7, Labbipet; driver of car AP 39 TK 4410; DL No. AP1620160049817"
+                ],
+                [
+                  "Accused",
+                  "Driver of lorry AP 16 TX 7721 (name to be ascertained)"
+                ],
+                [
+                  "Injured",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Statement of complainant: Today at about 11:20 am I was driving my car AP 39 TK 4410 towards Benz Circle. Near Gunadala junction the lorry AP 16 TX 7721 coming from the opposite side suddenly turned right without any signal and hit the front left side of my car. The bumper, headlamp, fender, bonnet and front left wheel of my car are damaged. No one was injured. The lorry driver stopped and then left the spot. Action may be taken against the lorry driver."
+            },
+            {
+              "kind": "signature",
+              "text": "Signature / thumb impression of informant: (signed) Naveen Prasad"
+            },
+            {
+              "kind": "signature",
+              "text": "SI P. Venkateswarlu\nPolice Station Gunadala East, Vijayawada City\n(Seal)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C027-D06",
+      "type": "driving_licence",
+      "role": "evidence",
+      "title": "Driving Licence AP1620160049817 (mobile scan)",
+      "issued_on": "2016-10-11",
+      "issuer": "Licensing Authority, RTA Vijayawada",
+      "scanned": true,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Union of India - Driving Licence - Government of Andhra Pradesh"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "DL No.",
+                  "AP1620160049817"
+                ],
+                [
+                  "Name",
+                  "NAVEEN PRASAD"
+                ],
+                [
+                  "S/D/W of",
+                  "K. RAMA PRASAD"
+                ],
+                [
+                  "Date of birth",
+                  "1?-08-1976"
+                ],
+                [
+                  "Address",
+                  "D NO 40-1?-7, LABBIPET, VIJAYAWADA"
+                ],
+                [
+                  "Date of first issue",
+                  "11-10-2016"
+                ],
+                [
+                  "Class of vehicle",
+                  "LMV, MCWG"
+                ],
+                [
+                  "Non-Transport valid till",
+                  "1?-08-2026"
+                ],
+                [
+                  "Blood group",
+                  "B+"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "[Image-only scan of the licence card photographed on a mobile phone. Lower right corner blurred; the second digit of the day in the date of birth and validity lines cannot be read.]"
+            },
+            {
+              "kind": "signature",
+              "text": "Licensing Authority, RTA Vijayawada"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C027-D07",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - AP 39 TK 4410",
+      "issued_on": "2024-08-02",
+      "issuer": "Regional Transport Authority, Vijayawada",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Government of Andhra Pradesh - Certificate of Registration"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Registration No.",
+                  "AP 39 TK 4410"
+                ],
+                [
+                  "Date of first registration",
+                  "02/08/2024"
+                ],
+                [
+                  "Registration valid up to",
+                  "01/08/2039"
+                ],
+                [
+                  "Registered owner",
+                  "Naveen Prasad"
+                ],
+                [
+                  "Address",
+                  "D. No. 40-12-7, Labbipet, Vijayawada 520010"
+                ],
+                [
+                  "Vehicle class",
+                  "Motor Car (LMV), non-transport"
+                ],
+                [
+                  "Maker / Model",
+                  "Nimbus Auto / Sora VX"
+                ],
+                [
+                  "Body type / Colour",
+                  "Sedan / Blue"
+                ],
+                [
+                  "Month and year of manufacture",
+                  "06/2024"
+                ],
+                [
+                  "Fuel",
+                  "Petrol"
+                ],
+                [
+                  "Cubic capacity",
+                  "1197 cc"
+                ],
+                [
+                  "Seating capacity",
+                  "5"
+                ],
+                [
+                  "Chassis No.",
+                  "MBJ11EZ8XS7012345"
+                ],
+                [
+                  "Engine No.",
+                  "2NR-X91283"
+                ],
+                [
+                  "Hypothecated to",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Registering Authority, RTA Vijayawada"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C027-D08",
+      "type": "survey_report",
+      "role": "evidence",
+      "title": "Motor Survey and Loss Assessment Report SR/VJA/26/3307",
+      "issued_on": "2026-08-26",
+      "issuer": "Krishna Valley Surveyors and Loss Assessors, Vijayawada",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Krishna Valley Surveyors and Loss Assessors - Final Survey Report (Own Damage)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Report ref. / date",
+                  "SR/VJA/26/3307 / 26/08/2026"
+                ],
+                [
+                  "Surveyor",
+                  "M. Ravi Shankar, IRDAI licence SLA/VJA/0368 (motor)"
+                ],
+                [
+                  "Appointed on",
+                  "16/08/2026, 10:15 hrs"
+                ],
+                [
+                  "Inspected",
+                  "17/08/2026 and 21/08/2026 (dismantled) at Sai Teja Auto Works, Benz Circle"
+                ],
+                [
+                  "Claim No. / Policy No.",
+                  "CLM/M/26/0198820 / PGIL/MOT/2608/1103552"
+                ],
+                [
+                  "Vehicle",
+                  "AP 39 TK 4410, 1197 cc, chassis MBJ11EZ8XS7012345, engine 2NR-X91283"
+                ],
+                [
+                  "Date of first registration / age on loss",
+                  "02/08/2024 / 2 years 13 days"
+                ],
+                [
+                  "Date of accident",
+                  "15/08/2026"
+                ],
+                [
+                  "Driver",
+                  "Naveen Prasad (insured), DL No. AP1620160049817"
+                ],
+                [
+                  "FIR / third party",
+                  "0611/2026, Police Station Gunadala East / lorry AP 16 TX 7721"
+                ],
+                [
+                  "Repairer's estimate",
+                  "STA/EST/26/0412 for Rs 88,000"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Cause of loss: Front-left impact by a turning lorry. Damage to the front bumper, LH headlamp, LH fender, bonnet and LH front suspension is consistent with the stated cause."
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Head",
+                "Assessed (Rs)",
+                "Depreciation",
+                "Net (Rs)"
+              ],
+              "rows": [
+                [
+                  "Metal parts",
+                  "42,000",
+                  "15% = 6,300",
+                  "35,700"
+                ],
+                [
+                  "Rubber, nylon and plastic parts",
+                  "14,000",
+                  "50% = 7,000",
+                  "7,000"
+                ],
+                [
+                  "Glass parts (headlamp lens)",
+                  "6,000",
+                  "Nil",
+                  "6,000"
+                ],
+                [
+                  "Labour",
+                  "16,000",
+                  "Nil",
+                  "16,000"
+                ],
+                [
+                  "Painting (consolidated; material 25% = 2,500)",
+                  "10,000",
+                  "50% on material = 1,250",
+                  "8,750"
+                ],
+                [
+                  "Total",
+                  "88,000",
+                  "14,550",
+                  "73,450"
+                ],
+                [
+                  "Less: compulsory deductible as per schedule",
+                  "",
+                  "",
+                  "1,000"
+                ],
+                [
+                  "Net loss assessed",
+                  "",
+                  "",
+                  "72,450"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Loss assessed subject to policy terms, conditions and admissibility. Driver's licence copy furnished by the insured forwarded to the claims office."
+            },
+            {
+              "kind": "signature",
+              "text": "M. Ravi Shankar\nLicensed Surveyor and Loss Assessor (SLA/VJA/0368), Krishna Valley Surveyors and Loss Assessors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C027-D09",
+      "type": "repair_estimate",
+      "role": "evidence",
+      "title": "Repair Estimate STA/EST/26/0412",
+      "issued_on": "2026-08-16",
+      "issuer": "Sai Teja Auto Works, Benz Circle, Vijayawada",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Sai Teja Auto Works - Estimate of Repairs"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Estimate No. / date",
+                  "STA/EST/26/0412 / 16/08/2026"
+                ],
+                [
+                  "Customer",
+                  "Naveen Prasad, Labbipet, Vijayawada"
+                ],
+                [
+                  "Vehicle",
+                  "AP 39 TK 4410, chassis MBJ11EZ8XS7012345, engine 2NR-X91283"
+                ],
+                [
+                  "Insurer / claim No. / policy No.",
+                  "Proviso General Insurance Ltd (fictional) / CLM/M/26/0198820 / PGIL/MOT/2608/1103552"
+                ],
+                [
+                  "Surveyor",
+                  "M. Ravi Shankar (SLA/VJA/0368)"
+                ]
+              ]
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Item",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Bonnet",
+                  "14,500"
+                ],
+                [
+                  "LH front fender",
+                  "7,500"
+                ],
+                [
+                  "LH lower control arm and strut",
+                  "12,000"
+                ],
+                [
+                  "Front cross member",
+                  "8,000"
+                ],
+                [
+                  "Front bumper",
+                  "9,000"
+                ],
+                [
+                  "LH headlamp housing",
+                  "5,000"
+                ],
+                [
+                  "LH headlamp lens",
+                  "6,000"
+                ],
+                [
+                  "Labour",
+                  "16,000"
+                ],
+                [
+                  "Painting (consolidated)",
+                  "10,000"
+                ],
+                [
+                  "Total estimate (incl. GST)",
+                  "88,000"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Estimate subject to change after dismantling."
+            },
+            {
+              "kind": "signature",
+              "text": "For Sai Teja Auto Works\nService Manager"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "doc_id": "C027-D02",
+      "page": 1,
+      "fact": "Policy period 02/08/2026 to 01/08/2027 under Section I(A); driver must hold an effective licence"
+    },
+    {
+      "doc_id": "C027-D05",
+      "page": 1,
+      "fact": "Accident on 15/08/2026 with the insured driving; FIR 0611/2026"
+    },
+    {
+      "doc_id": "C027-D06",
+      "page": 1,
+      "fact": "Scanned licence validity line reads '1?-08-2026'; the second digit of the day is illegible"
+    },
+    {
+      "doc_id": "C027-D04",
+      "page": 1,
+      "fact": "Decision of 01/09/2026 reads the licence as expiring 12/08/2026 and rejects under General Exception III(b) and the Driver's Clause"
+    },
+    {
+      "doc_id": "C027-D01",
+      "page": 1,
+      "fact": "Complaint of 14/09/2026 says the licence was valid to 18/08/2026 and renewed on 17/08/2026"
+    },
+    {
+      "doc_id": "C027-D08",
+      "page": 1,
+      "fact": "Survey of 26/08/2026 assessed the loss at Rs 72,450 net against the estimate of Rs 88,000"
+    }
+  ]
+}
