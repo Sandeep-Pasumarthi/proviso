@@ -1,0 +1,735 @@
+{
+  "case_id": "C016",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2512/0384417",
+    "claim_number": "CLM/M/26/0011873",
+    "registration_number": "MP 09 ZX 4471",
+    "fir_number": "0047/2026",
+    "chassis_number": "MBVZP11H8N5K40817",
+    "engine_number": "Z12E-4518832",
+    "investigation_ref": "INV/IDR/26/0119"
+  },
+  "realism": [
+    "emotional",
+    "hinglish"
+  ],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C016-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against repudiation of theft claim CLM/M/26/0011873",
+      "issued_on": "2026-05-06",
+      "issuer": "Ramesh Chauhan",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Ramesh Chauhan\n27, Shri Ram Nagar Colony\nIndore 452001, Madhya Pradesh\nMobile: 98XXXXXX63\n\nDate: 06/05/2026"
+            },
+            {
+              "kind": "paragraph",
+              "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nIndore Branch"
+            },
+            {
+              "kind": "heading",
+              "text": "Subject: Complaint against rejection of my car theft claim CLM/M/26/0011873, Policy No. PGIL/MOT/2512/0384417, vehicle MP 09 ZX 4471"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Respected Sir/Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Bahut dukh ke saath yeh letter likh raha hoon. My hatchback MP 09 ZX 4471 was stolen from right outside my house. On the night of 13/01/2026 I parked it at about 10:30 pm, locked it myself and went to sleep. Subah 6:30 baje on 14/01/2026 when I came out to go for my milk round, the car was simply not there. Only the broken glass of the driver window was lying on the road."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sir, us din se hum log ek minute nahi baithe. My brother, my son and I took two motorcycles and searched every dhaba, parking and scrap market in Dewas, Mhow, Pithampur and on the Ujjain road for six days, because the people in our colony said such cars are usually stripped within a week and police take months. Hum sochte the gaadi mil jayegi. When we could not find it, I lodged the FIR at Police Station Ratnapuri on 20/01/2026 (FIR No. 0047/2026) and informed your Company on 23/01/2026. I am a small shopkeeper, I did not know that the insurance company has to be told on the same day."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Your own investigator came to my house, met my neighbours, checked everything and took both the original keys and the original RC from me. He told me himself that the theft is genuine. Police have also given the untraced report on 10/04/2026. Then on 25/04/2026 I received your letter saying the claim is rejected because the FIR and the intimation were late under Condition 1. Kya yeh insaaf hai? The car was stolen, everyone agrees it was stolen, and still I get nothing?"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "I have paid premium on this car every year since I bought it in December 2022, without one claim. I bought this car with ten years of savings; now I am taking an auto every day to the shop and spending money I do not have. My wife has not slept properly since January. Hum ne aap par bharosa kiya tha."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The delay was only because we were searching for our own car, not because we were hiding anything. Your investigator has accepted this in front of me. I request you to kindly review the rejection and pay me the insured value of my car, Rs 4,80,000, as written on my policy schedule, at the earliest."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Enclosed: copy of rejection letter dated 25/04/2026, FIR No. 0047/2026, untraced report dated 10/04/2026, policy schedule, RC copy."
+            },
+            {
+              "kind": "signature",
+              "text": "Yours faithfully,\nRamesh Chauhan\nPolicy No. PGIL/MOT/2512/0384417"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C016-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Private Car Package Policy",
+      "issued_on": "2025-11-28",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional)"
+            },
+            {
+              "kind": "heading",
+              "text": "Schedule of Insurance - Private Car Package Policy"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2512/0384417"
+                ],
+                [
+                  "Previous policy No.",
+                  "PGIL/MOT/2412/0279156"
+                ],
+                [
+                  "Insured",
+                  "Ramesh Chauhan"
+                ],
+                [
+                  "Address",
+                  "27, Shri Ram Nagar Colony, Indore 452001, Madhya Pradesh"
+                ],
+                [
+                  "Period of insurance",
+                  "From 00:00 hrs on 01/12/2025 to midnight of 30/11/2026"
+                ],
+                [
+                  "Insured with the Company since",
+                  "01/12/2022"
+                ],
+                [
+                  "Cover",
+                  "Package: Section I - Own Damage; Section II - Liability to Third Parties; Section III - PA Owner-Driver"
+                ],
+                [
+                  "Registration No.",
+                  "MP 09 ZX 4471"
+                ],
+                [
+                  "Make / Model / Body",
+                  "Velora Motors Zippa VXi / Hatchback"
+                ],
+                [
+                  "Cubic capacity / Seating",
+                  "1197 cc / 5"
+                ],
+                [
+                  "Year of manufacture",
+                  "2022"
+                ],
+                [
+                  "Chassis No.",
+                  "MBVZP11H8N5K40817"
+                ],
+                [
+                  "Engine No.",
+                  "Z12E-4518832"
+                ],
+                [
+                  "Insured's Declared Value (IDV)",
+                  "Rs 4,80,000"
+                ],
+                [
+                  "Compulsory deductible (IMT 22)",
+                  "Rs 1,000"
+                ],
+                [
+                  "Voluntary deductible (IMT 22A)",
+                  "Nil"
+                ],
+                [
+                  "No Claim Bonus",
+                  "35%"
+                ],
+                [
+                  "Hypothecation",
+                  "None"
+                ],
+                [
+                  "Total premium (incl. GST)",
+                  "Rs 11,286"
+                ],
+                [
+                  "Issuing office",
+                  "Indore Branch"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Limitations as to use: use only for social, domestic and pleasure purposes and for the insured's business. Driver: any person including the insured, provided he holds an effective driving licence at the time of the accident. This schedule is to be read with the policy wording, conditions and endorsements."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory\nDate of issue: 28/11/2025"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C016-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Theft",
+      "issued_on": "2026-01-23",
+      "issuer": "Ramesh Chauhan",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Theft of Vehicle)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Claim No.",
+                  "CLM/M/26/0011873"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2512/0384417"
+                ],
+                [
+                  "Name of insured",
+                  "Ramesh Chauhan"
+                ],
+                [
+                  "Mobile",
+                  "98XXXXXX63"
+                ],
+                [
+                  "Registration No.",
+                  "MP 09 ZX 4471"
+                ],
+                [
+                  "Chassis No. / Engine No.",
+                  "MBVZP11H8N5K40817 / Z12E-4518832"
+                ],
+                [
+                  "Date and time vehicle last seen",
+                  "13/01/2026, about 22:30 hrs"
+                ],
+                [
+                  "Date and time theft noticed",
+                  "14/01/2026, about 06:30 hrs"
+                ],
+                [
+                  "Place of theft",
+                  "Public road outside 27, Shri Ram Nagar Colony, Indore"
+                ],
+                [
+                  "Was the vehicle locked?",
+                  "Yes, all doors locked by me"
+                ],
+                [
+                  "Where were the keys?",
+                  "Both keys inside my house"
+                ],
+                [
+                  "Number of keys available",
+                  "2 (two)"
+                ],
+                [
+                  "Police station / FIR No. / date",
+                  "Police Station Ratnapuri, Indore / 0047/2026 / 20/01/2026"
+                ],
+                [
+                  "Date of intimation to Company",
+                  "23/01/2026"
+                ],
+                [
+                  "Reason for delay in FIR and intimation",
+                  "Searched for the car with family in Dewas, Mhow, Pithampur and on Ujjain road from 14/01/2026 to 19/01/2026"
+                ],
+                [
+                  "Amount claimed",
+                  "Rs 4,80,000 (IDV)"
+                ],
+                [
+                  "Other insurance on the vehicle",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "I declare that the above particulars are true to the best of my knowledge and that I have not concealed any fact."
+            },
+            {
+              "kind": "signature",
+              "text": "Ramesh Chauhan\nPlace: Indore   Date: 23/01/2026\nReceived at Indore Branch on 23/01/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C016-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Repudiation of claim CLM/M/26/0011873",
+      "issued_on": "2026-04-25",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Bhopal",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Bhopal"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Ref.",
+                  "MCH/BPL/REP/26/0218"
+                ],
+                [
+                  "Date",
+                  "25/04/2026"
+                ],
+                [
+                  "To",
+                  "Mr Ramesh Chauhan, 27, Shri Ram Nagar Colony, Indore 452001"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2512/0384417"
+                ],
+                [
+                  "Claim No.",
+                  "CLM/M/26/0011873"
+                ],
+                [
+                  "Vehicle",
+                  "MP 09 ZX 4471"
+                ],
+                [
+                  "Reported date of loss",
+                  "14/01/2026"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Sir,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "We refer to your claim for theft of the above vehicle. We have examined the claim papers, the FIR No. 0047/2026 of Police Station Ratnapuri, Indore, and the report of our investigator (ref. INV/IDR/26/0119 dated 12/02/2026)."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Condition 1 of the policy requires that notice be given in writing to the Company immediately upon the occurrence of any accidental loss or damage, and that in case of theft or other criminal act which may be the subject of a claim, the insured shall give immediate notice to the police and co-operate with the Company in securing the conviction of the offender."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The theft was noticed by you at about 06:30 hrs on 14/01/2026. The FIR was lodged only on 20/01/2026, six days later, and the Company was informed only on 23/01/2026, nine days after the theft. The delay deprived both the police and the Company of the opportunity to trace the vehicle in the crucial first hours, when recovery is most likely. Your explanation that you were searching for the vehicle yourself does not justify the failure to inform the police and the Company immediately."
+            },
+            {
+              "kind": "paragraph",
+              "text": "As the conditions of the policy have not been complied with, the Company regrets its inability to entertain the claim, and the claim stands repudiated. Amount payable: Nil."
+            },
+            {
+              "kind": "paragraph",
+              "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer at the Indore Branch, or approach the Insurance Ombudsman or a consumer forum."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nS. K. Bhargava\nManager - Motor Claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C016-D05",
+      "type": "fir",
+      "role": "evidence",
+      "title": "First Information Report No. 0047/2026",
+      "issued_on": "2026-01-20",
+      "issuer": "Police Station Ratnapuri, District Indore",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Madhya Pradesh Police - First Information Report (under Section 173 BNSS)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "District / Police Station",
+                  "Indore / Ratnapuri"
+                ],
+                [
+                  "FIR No. / Date",
+                  "0047/2026 / 20/01/2026"
+                ],
+                [
+                  "Time of registration",
+                  "11:40 hrs"
+                ],
+                [
+                  "Act and section",
+                  "Bharatiya Nyaya Sanhita, 2023 - Section 303(2) (theft)"
+                ],
+                [
+                  "Date and time of occurrence",
+                  "Between 22:30 hrs on 13/01/2026 and 06:30 hrs on 14/01/2026"
+                ],
+                [
+                  "Place of occurrence",
+                  "Road outside House No. 27, Shri Ram Nagar Colony, Indore"
+                ],
+                [
+                  "Complainant",
+                  "Ramesh Chauhan, son of Late Mohanlal Chauhan, age 41, 27, Shri Ram Nagar Colony, Indore"
+                ],
+                [
+                  "Property stolen",
+                  "Hatchback car MP 09 ZX 4471, white, chassis MBVZP11H8N5K40817, engine Z12E-4518832, approx. value Rs 4,80,000"
+                ],
+                [
+                  "Accused",
+                  "Unknown"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Statement of complainant: I parked my car MP 09 ZX 4471 outside my house at about 10:30 pm on 13/01/2026 and locked it. At about 6:30 am on 14/01/2026 I found the car missing and pieces of glass of the driver side window on the road. I thought someone might have taken it for joyride or for parts, so I with my brother and son searched for the car in Dewas, Mhow, Pithampur and on Ujjain road for several days. The car was not found. Both keys of the car are with me. Unknown persons have stolen my car. Legal action may be taken."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Reason for delay in reporting: complainant was searching for the vehicle on his own. Case registered and investigation entrusted to SI P. L. Meena."
+            },
+            {
+              "kind": "signature",
+              "text": "Signature / thumb impression of informant: (signed) Ramesh Chauhan"
+            },
+            {
+              "kind": "signature",
+              "text": "Station House Officer\nPolice Station Ratnapuri, Indore\n(Seal)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C016-D06",
+      "type": "untraced_report",
+      "role": "evidence",
+      "title": "Final Report (Untraced) in FIR No. 0047/2026",
+      "issued_on": "2026-04-10",
+      "issuer": "Police Station Ratnapuri, District Indore",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Madhya Pradesh Police - Final Report under Section 193 BNSS (Untraced / Khatma)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Police Station",
+                  "Ratnapuri, District Indore"
+                ],
+                [
+                  "FIR No. / Date",
+                  "0047/2026 / 20/01/2026"
+                ],
+                [
+                  "Section",
+                  "303(2) Bharatiya Nyaya Sanhita, 2023"
+                ],
+                [
+                  "Complainant",
+                  "Ramesh Chauhan"
+                ],
+                [
+                  "Property",
+                  "Car MP 09 ZX 4471, chassis MBVZP11H8N5K40817, engine Z12E-4518832"
+                ],
+                [
+                  "Date of final report",
+                  "10/04/2026"
+                ],
+                [
+                  "Result",
+                  "Vehicle not traced; accused not traced"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "During investigation the spot was inspected, neighbours were examined and the vehicle details were circulated to all police stations of the district, neighbouring districts and the vehicle-theft cell. Scrap markets at Dewas Naka and Pithampur were checked. No CCTV covering the spot was available. Despite all efforts neither the vehicle nor the accused could be traced. The case is closed as true but untraced. If the vehicle is recovered in future, the complainant and the court will be informed."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Submitted to the Court of Judicial Magistrate First Class, Indore."
+            },
+            {
+              "kind": "signature",
+              "text": "SI P. L. Meena, Investigating Officer\nStation House Officer, Police Station Ratnapuri\n(Seal)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C016-D07",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - MP 09 ZX 4471",
+      "issued_on": "2022-12-01",
+      "issuer": "Regional Transport Office, Indore",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Government of Madhya Pradesh - Certificate of Registration (Form 23)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Registration No.",
+                  "MP 09 ZX 4471"
+                ],
+                [
+                  "Date of registration",
+                  "01/12/2022"
+                ],
+                [
+                  "Registration valid up to",
+                  "30/11/2037"
+                ],
+                [
+                  "Registered owner",
+                  "Ramesh Chauhan"
+                ],
+                [
+                  "Address",
+                  "27, Shri Ram Nagar Colony, Indore 452001"
+                ],
+                [
+                  "Vehicle class",
+                  "Motor Car (LMV), non-transport"
+                ],
+                [
+                  "Maker / Model",
+                  "Velora Motors / Zippa VXi"
+                ],
+                [
+                  "Body type / Colour",
+                  "Hatchback / White"
+                ],
+                [
+                  "Month and year of manufacture",
+                  "10/2022"
+                ],
+                [
+                  "Fuel",
+                  "Petrol"
+                ],
+                [
+                  "Cubic capacity",
+                  "1197 cc"
+                ],
+                [
+                  "Seating capacity",
+                  "5"
+                ],
+                [
+                  "Chassis No.",
+                  "MBVZP11H8N5K40817"
+                ],
+                [
+                  "Engine No.",
+                  "Z12E-4518832"
+                ],
+                [
+                  "Hypothecated to",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Registering Authority, RTO Indore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C016-D08",
+      "type": "survey_report",
+      "role": "evidence",
+      "title": "Theft Investigation and Assessment Report INV/IDR/26/0119",
+      "issued_on": "2026-02-12",
+      "issuer": "Narmada Surveyors and Loss Assessors, Indore",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Narmada Surveyors and Loss Assessors - Theft Investigation Report"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Report ref.",
+                  "INV/IDR/26/0119"
+                ],
+                [
+                  "Report date",
+                  "12/02/2026"
+                ],
+                [
+                  "Appointed by",
+                  "Proviso General Insurance Ltd (fictional), on 24/01/2026"
+                ],
+                [
+                  "Claim No. / Policy No.",
+                  "CLM/M/26/0011873 / PGIL/MOT/2512/0384417"
+                ],
+                [
+                  "Vehicle",
+                  "MP 09 ZX 4471, chassis MBVZP11H8N5K40817, engine Z12E-4518832"
+                ],
+                [
+                  "Date of theft",
+                  "Night of 13/01/2026, noticed 06:30 hrs on 14/01/2026"
+                ],
+                [
+                  "FIR",
+                  "0047/2026, Police Station Ratnapuri, lodged 20/01/2026"
+                ],
+                [
+                  "Intimation to insurer",
+                  "23/01/2026"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Findings: The spot was visited on 27/01/2026. Three neighbours confirmed that the insured's car was parked outside his house every night and was seen there on the evening of 13/01/2026 and missing on the morning of 14/01/2026; one neighbour saw glass pieces on the road. The insured's brother and a dhaba owner at Mhow confirmed the family's search between 14/01/2026 and 19/01/2026. No loan default, sale agreement or financial distress was found. Vahan records show no transfer of ownership."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Both original keys (2 nos.) and the original RC were collected from the insured and are held by the surveyor. The transfer forms (Forms 28, 29 and 30), an indemnity and a letter of subrogation have been signed by the insured. Delay of 6 days in lodging the FIR and 9 days in intimation is noted; the explanation is corroborated."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Opinion: The theft appears genuine. No evidence of collusion or misrepresentation was found."
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Assessment (subject to policy terms and the Company's admission of liability)",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Insured's Declared Value as per schedule",
+                  "4,80,000"
+                ],
+                [
+                  "Less: compulsory deductible (IMT 22) as per schedule",
+                  "1,000"
+                ],
+                [
+                  "Less: voluntary deductible",
+                  "Nil"
+                ],
+                [
+                  "Net assessed loss",
+                  "4,79,000"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "R. N. Joshi, Licensed Surveyor and Loss Assessor (IRDAI licence SLA/IDR/0228)\nNarmada Surveyors and Loss Assessors, Indore"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "doc_id": "C016-D02",
+      "page": 1,
+      "fact": "Policy period 01/12/2025 to 30/11/2026, Section I own damage cover, IDV Rs 4,80,000, compulsory deductible Rs 1,000, voluntary deductible nil"
+    },
+    {
+      "doc_id": "C016-D05",
+      "page": 1,
+      "fact": "Locked car stolen between 22:30 on 13/01/2026 and 06:30 on 14/01/2026; FIR 0047/2026 lodged 20/01/2026; both keys with complainant"
+    },
+    {
+      "doc_id": "C016-D03",
+      "page": 1,
+      "fact": "Claim intimated to the Company on 23/01/2026 for Rs 4,80,000; two keys available"
+    },
+    {
+      "doc_id": "C016-D08",
+      "page": 1,
+      "fact": "Investigation report of 12/02/2026: theft genuine, both keys and RC collected, net assessed loss Rs 4,79,000"
+    },
+    {
+      "doc_id": "C016-D06",
+      "page": 1,
+      "fact": "Police untraced final report dated 10/04/2026; vehicle not traced"
+    },
+    {
+      "doc_id": "C016-D04",
+      "page": 1,
+      "fact": "Decision of 25/04/2026 repudiated the claim only for delay in FIR and intimation under Condition 1; amount paid nil"
+    }
+  ]
+}

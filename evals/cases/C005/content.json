@@ -1,0 +1,268 @@
+{
+  "case_id": "C005",
+  "identifiers": {
+    "policy_number": "PGI/HLT/2024/207391",
+    "claim_number": "CLM-HL-24-03156",
+    "hospital_uhid": "SLN-UHID-24-0031874",
+    "ip_number": "SLN/IP/24/00842",
+    "bill_number": "SLN/BL/24/02217"
+  },
+  "realism": ["distractor_document"],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C005-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of health claim",
+      "issued_on": "2024-08-05",
+      "issuer": "Anjali Bose",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "fields", "rows": [
+              ["To", "The Grievance Redressal Officer, Proviso General Insurance Ltd (fictional), Camac Street, Kolkata"],
+              ["From", "Anjali Bose, Flat 3B, Sonar Tori Apartments, Lake Town, Kolkata 700089"],
+              ["Date", "05/08/2024"],
+              ["Policy No.", "PGI/HLT/2024/207391"],
+              ["Claim No.", "CLM-HL-24-03156"]
+            ]},
+            {"kind": "heading", "text": "Subject: Complaint against rejection of my claim no. CLM-HL-24-03156"},
+            {"kind": "paragraph", "text": "Dear Sir/Madam,"},
+            {"kind": "paragraph", "text": "I am writing to protest against your letter dated 22/07/2024 rejecting my claim no. CLM-HL-24-03156 for Rs 38,500 in full."},
+            {"kind": "paragraph", "text": "For about three months I had been suffering from repeated severe headaches which did not settle with the medicines given in the OPD. My neurologist at Salt Lake Neuro Care advised admission, and I was admitted on 18/06/2024 in the morning and discharged only on 20/06/2024. I was in a hospital bed for two full days, under the care of the neurologist and the nursing staff, and the hospital kept me there the whole time. I did not ask to be admitted; the doctor decided it."},
+            {"kind": "paragraph", "text": "Your own policy says that hospitalisation means admission for at least 24 hours. I was admitted for about 48 hours, which is double that. So this is clearly a valid hospitalisation and the claim must be paid. I do not understand how the Company can say that two days in hospital is not hospitalisation. The hospital bill of Rs 38,500 was paid by me in full, and I submitted the claim form with the original hospital bill and the discharge summary on 10/07/2024."},
+            {"kind": "paragraph", "text": "I have kept this policy continuously since 05/03/2022 and have never made a claim before. I request you to review the rejection and pay my claim of Rs 38,500. If the matter is not resolved, I will approach the Insurance Ombudsman."},
+            {"kind": "paragraph", "text": "Enclosures: copy of your letter dated 22/07/2024, copy of discharge summary."},
+            {"kind": "signature", "text": "Anjali Bose | Flat 3B, Sonar Tori Apartments, Lake Town, Kolkata 700089 | Mobile: 98XXXXXX31"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C005-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy",
+      "issued_on": "2024-03-01",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Policy Schedule"},
+            {"kind": "paragraph", "text": "Arogya Sanjeevani Policy - Individual. This schedule forms part of the policy and must be read together with the policy wording."},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGI/HLT/2024/207391"],
+              ["Policyholder", "Anjali Bose"],
+              ["Address", "Flat 3B, Sonar Tori Apartments, Lake Town, Kolkata 700089"],
+              ["Policy period", "From 00:00 hrs of 05/03/2024 to midnight of 04/03/2025"],
+              ["Continuous cover since", "05/03/2022"],
+              ["Sum insured", "Rs 2,00,000"],
+              ["Sum insured history", "Rs 2,00,000 since 05/03/2022 (no change)"],
+              ["Co-payment", "5% on every claim"],
+              ["Servicing office", "Kolkata Branch"],
+              ["Premium received", "Rs 7,940 on 28/02/2024"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Gender", "Age", "Sum insured", "Declared pre-existing conditions"], "rows": [
+              ["Anjali Bose", "Self", "Female", "38", "Rs 2,00,000", "None"]
+            ]},
+            {"kind": "note", "text": "Renewal of the previous policy without break. Claims are payable subject to the terms, conditions, limits and exclusions of the policy wording."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional) - Authorised Signatory, Kolkata, 01/03/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C005-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement (Part A)",
+      "issued_on": "2024-07-10",
+      "issuer": "Anjali Bose",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM-HL-24-03156"],
+              ["Policy No.", "PGI/HLT/2024/207391"],
+              ["Name of insured patient", "Anjali Bose, Female, 38 years"],
+              ["Claim intimated on", "19/06/2024"],
+              ["Hospital", "Salt Lake Neuro Care, Sector V, Salt Lake, Kolkata"],
+              ["UHID / IP No.", "SLN-UHID-24-0031874 / SLN/IP/24/00842"],
+              ["Date and time of admission", "18/06/2024, 09:40"],
+              ["Date and time of discharge", "20/06/2024, 10:15"],
+              ["Type of admission", "Planned"],
+              ["Ailment / diagnosis", "Recurrent headaches - tension-type headache (ICD-10 G44.2)"],
+              ["Cashless", "Not availed"],
+              ["Past history of chronic illness", "None"],
+              ["Previous claims in current policy year", "None"]
+            ]},
+            {"kind": "table", "columns": ["Expense", "Bill No.", "Amount"], "rows": [
+              ["Hospital main bill", "SLN/BL/24/02217", "Rs 38,500"],
+              ["Pre-hospitalisation expenses", "-", "Rs 0"],
+              ["Post-hospitalisation expenses", "-", "Rs 0"],
+              ["Total amount claimed", "", "Rs 38,500"]
+            ]},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given in this form is true and correct to the best of my knowledge and I authorise the Company and its representatives to obtain my medical records."},
+            {"kind": "signature", "text": "Anjali Bose, Kolkata, 10/07/2024"},
+            {"kind": "note", "text": "Office use: claim form with original final hospital bill and discharge summary received at Kolkata Branch on 10/07/2024."}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C005-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Repudiation of claim CLM-HL-24-03156",
+      "issued_on": "2024-07-22",
+      "issuer": "Proviso General Insurance Ltd (fictional) - Health Claims Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claims Department, Kolkata"},
+            {"kind": "fields", "rows": [
+              ["Date", "22/07/2024"],
+              ["To", "Ms Anjali Bose, Flat 3B, Sonar Tori Apartments, Lake Town, Kolkata 700089"],
+              ["Policy No.", "PGI/HLT/2024/207391"],
+              ["Claim No.", "CLM-HL-24-03156"],
+              ["Patient", "Anjali Bose"],
+              ["Hospital / period", "Salt Lake Neuro Care, 18/06/2024 to 20/06/2024"]
+            ]},
+            {"kind": "heading", "text": "Subject: Repudiation of your claim"},
+            {"kind": "paragraph", "text": "Dear Madam, we refer to your reimbursement claim for Rs 38,500 for your admission at Salt Lake Neuro Care from 18/06/2024 to 20/06/2024, received at our Kolkata Branch on 10/07/2024 with the hospital bill no. SLN/BL/24/02217 and the discharge summary."},
+            {"kind": "paragraph", "text": "The discharge summary records that you were admitted for evaluation of recurrent headaches. During the stay an MRI of the brain, an EEG and blood tests were carried out, and all of them were reported as normal. Apart from these investigations, the only treatment given was oral analgesics; no intravenous therapy, procedure or other active treatment requiring in-patient care was given. The admission was therefore made primarily for diagnostic and evaluation purposes."},
+            {"kind": "paragraph", "text": "Clause 7.1 - Investigation & Evaluation (Code-Excl04) of the policy wording excludes expenses related to any admission primarily for diagnostics and evaluation purposes. The claim is accordingly not admissible under the policy."},
+            {"kind": "paragraph", "text": "The claim was placed before the Claims Review Committee (CRC) on 18/07/2024, which approved its repudiation in full."},
+            {"kind": "table", "columns": ["Amount claimed", "Amount approved", "Amount paid"], "rows": [
+              ["Rs 38,500", "Rs 0", "Rs 0"]
+            ]},
+            {"kind": "paragraph", "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, Kolkata, quoting the claim number, and thereafter approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Manager - Health Claims, Proviso General Insurance Ltd (fictional), Kolkata"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C005-D05",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Discharge Summary",
+      "issued_on": "2024-06-20",
+      "issuer": "Salt Lake Neuro Care, Kolkata",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Salt Lake Neuro Care, Sector V, Salt Lake, Kolkata - Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Anjali Bose, Female, 38 years"],
+              ["UHID / IP No.", "SLN-UHID-24-0031874 / SLN/IP/24/00842"],
+              ["Date and time of admission", "18/06/2024, 09:40 (planned, on neurologist's advice)"],
+              ["Date and time of discharge", "20/06/2024, 10:15"],
+              ["Ward", "General ward (twin sharing), bed 214"],
+              ["Treating consultant", "Dr Sudipta Ghoshal, MD, DM (Neurology)"],
+              ["Reason for admission", "Evaluation of recurrent headaches"],
+              ["Final impression", "Tension-type headache (ICD-10 G44.2)"]
+            ]},
+            {"kind": "paragraph", "text": "Presenting complaints: recurrent bilateral frontal and occipital headaches for 3 months, pressing in character, 3 to 4 episodes a week, not adequately relieved by OPD analgesics. No vomiting, visual disturbance, weakness, seizures or fever."},
+            {"kind": "paragraph", "text": "Past history: no known chronic illness. No previous admission. No drug allergy."},
+            {"kind": "paragraph", "text": "Examination at admission: conscious, oriented. BP 122/78 mmHg, pulse 76/min, afebrile. Neurological examination normal; fundus normal on ophthalmology review."},
+            {"kind": "paragraph", "text": "Investigations: MRI brain (plain and contrast) - no abnormality detected. EEG (awake and sleep) - normal record. Blood tests - CBC, ESR, CRP, blood sugar, renal function, liver function, thyroid profile, serum B12 - all within normal limits."},
+            {"kind": "paragraph", "text": "Course in hospital: observed in the ward; vitals remained stable throughout. Headache managed with oral analgesics (Tab Paracetamol 650 mg SOS, Tab Naproxen 250 mg BD). No intravenous therapy given. No procedure performed."},
+            {"kind": "paragraph", "text": "Condition at discharge: stable, symptomatically better. Advice: Tab Naproxen 250 mg BD after food for 5 days, Tab Paracetamol 650 mg SOS; regular sleep, adequate hydration, headache diary; review in neurology OPD after 4 weeks."},
+            {"kind": "signature", "text": "Dr Sudipta Ghoshal, Consultant Neurologist, Salt Lake Neuro Care, 20/06/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C005-D06",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final Hospital Bill",
+      "issued_on": "2024-06-20",
+      "issuer": "Salt Lake Neuro Care, Kolkata",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Salt Lake Neuro Care, Sector V, Salt Lake, Kolkata - Final Bill (Inpatient)"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "SLN/BL/24/02217"],
+              ["Bill date", "20/06/2024"],
+              ["Patient", "Anjali Bose, Female, 38 years"],
+              ["UHID / IP No.", "SLN-UHID-24-0031874 / SLN/IP/24/00842"],
+              ["Admission / discharge", "18/06/2024 09:40 / 20/06/2024 10:15"],
+              ["Payer", "Self (reimbursement)"]
+            ]},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty / Days", "Rate (Rs)", "Amount (Rs)", "Category"], "rows": [
+              ["1", "General ward charges (bed, boarding, nursing)", "2 days", "3,500", "7,000", "Room"],
+              ["2", "Neurologist visits", "3", "1,500", "4,500", "Medical"],
+              ["3", "Resident medical officer charges", "2 days", "600", "1,200", "Medical"],
+              ["4", "Ophthalmology consultation (fundus examination)", "1", "800", "800", "Medical"],
+              ["5", "MRI brain (plain and contrast)", "1", "11,500", "11,500", "Investigation"],
+              ["6", "EEG (awake and sleep)", "1", "3,200", "3,200", "Investigation"],
+              ["7", "Laboratory investigations", "-", "-", "6,400", "Investigation"],
+              ["8", "Oral medicines (pharmacy)", "-", "-", "1,450", "Medical"],
+              ["9", "Admission / registration charges", "1", "500", "500", "Hospital"],
+              ["10", "Admission kit", "1", "650", "650", "Hospital"],
+              ["11", "Food charges other than patient's diet (attendant)", "-", "-", "900", "Hospital"],
+              ["12", "Documentation / administrative charges", "1", "400", "400", "Hospital"],
+              ["", "Total", "", "", "38,500", ""]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Amount received", "Rs 38,500 (paid by patient on 20/06/2024)"],
+              ["Balance due", "Rs 0"]
+            ]},
+            {"kind": "signature", "text": "Billing Executive, Salt Lake Neuro Care, 20/06/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C005-D07",
+      "type": "hospital_bill",
+      "role": "distractor",
+      "title": "Pharmacy Cash Memo",
+      "issued_on": "2023-02-14",
+      "issuer": "Maa Tara Medical Stores, Lake Town, Kolkata",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Maa Tara Medical Stores - Chemists and Druggists, Lake Town, Kolkata 700089"},
+            {"kind": "fields", "rows": [
+              ["Cash memo No.", "MT/1187"],
+              ["Drug Licence No.", "WB/KOL/RLF20B/2019/004417"],
+              ["Date", "14/02/2023"],
+              ["Customer", "Mr Debashis Bose"],
+              ["Prescribed by", "Dr A. K. Pal, MBBS (family physician)"]
+            ]},
+            {"kind": "table", "columns": ["Item", "Batch", "Qty", "Rate (Rs)", "Amount (Rs)"], "rows": [
+              ["Tab Telmisartan 40 mg", "TL2209", "30", "9.50", "285"],
+              ["Tab Amlodipine 5 mg", "AM2231", "30", "4.20", "126"],
+              ["Tab Atorvastatin 10 mg", "AT2214", "15", "11.40", "171"],
+              ["", "Total", "", "", "582"]
+            ]},
+            {"kind": "paragraph", "text": "Monthly refill. Goods once sold will not be taken back. Please check expiry dates at the counter."},
+            {"kind": "signature", "text": "For Maa Tara Medical Stores - Registered Pharmacist"}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C005-D02", "page": 1, "fact": "Policy period 05/03/2024 to 04/03/2025; continuous cover since 05/03/2022; sum insured Rs 2,00,000; co-payment 5%; declared conditions None"},
+    {"doc_id": "C005-D05", "page": 1, "fact": "Admitted 18/06/2024 09:40, discharged 20/06/2024 10:15, for evaluation of recurrent headaches; final impression tension-type headache G44.2"},
+    {"doc_id": "C005-D05", "page": 1, "fact": "MRI brain, EEG and blood tests all normal; only oral analgesics given; no intravenous therapy and no procedure"},
+    {"doc_id": "C005-D06", "page": 1, "fact": "Bill total Rs 38,500, made up of ward 2 days x Rs 3,500, consultations, MRI, EEG, laboratory tests, oral medicines, registration Rs 500, admission kit Rs 650, attendant food Rs 900 and documentation charges Rs 400"},
+    {"doc_id": "C005-D04", "page": 1, "fact": "Decision dated 22/07/2024 repudiates the Rs 38,500 claim under Clause 7.1 Investigation & Evaluation (Code-Excl04) with CRC approval of 18/07/2024; amount paid Rs 0"},
+    {"doc_id": "C005-D01", "page": 1, "fact": "Complaint dated 05/08/2024 argues the 48-hour stay of two full days is a valid hospitalisation and seeks payment of Rs 38,500"}
+  ]
+}

@@ -1,0 +1,3 @@
+# Rendered case PDFs are binary: Git must never convert their line endings,
+# or their bytes (and the hashes in evals/split.json) would differ between checkouts.
+*.pdf binary

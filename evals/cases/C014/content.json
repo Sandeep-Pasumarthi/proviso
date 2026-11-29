@@ -1,0 +1,264 @@
+{
+  "case_id": "C014",
+  "identifiers": {
+    "policy_number": "PGIL/HAS/2505/0661290",
+    "claim_number": "CLM/H/25/0143877",
+    "earlier_claim_number": "CLM/H/25/0129054",
+    "hospital_uhid": "KCH-551207",
+    "ip_number": "KCH/IPD/25/10382",
+    "bill_number": "KCH/IP/25/04417",
+    "intimation_reference": "INT/H/25/0287713",
+    "hospital_registration": "OCE/KHD/2016/00419",
+    "neft_utr": "PGIN25314006127",
+    "icd10_code": "A01.0"
+  },
+  "realism": [],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C014-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against room rent proportionate deduction",
+      "issued_on": "2025-11-28",
+      "issuer": "Prakash Mohanty",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "fields", "rows": [
+              ["To", "The Grievance Redressal Officer, Proviso General Insurance Ltd (fictional), Janpath, Bhubaneswar 751001"],
+              ["From", "Prakash Mohanty, Plot No. 218, Sahid Nagar, Bhubaneswar 751007"],
+              ["Date", "28/11/2025"],
+              ["Policy No.", "PGIL/HAS/2505/0661290 (Family Floater)"],
+              ["Claim No.", "CLM/H/25/0143877"],
+              ["Claim intimation ref.", "INT/H/25/0287713"],
+              ["Hospital UHID / IP No.", "KCH-551207 / KCH/IPD/25/10382"],
+              ["Hospital bill No.", "KCH/IP/25/04417"],
+              ["Diagnosis (ICD-10)", "Typhoid fever, A01.0"],
+              ["NEFT UTR of payment", "PGIN25314006127"]
+            ]},
+            {"kind": "heading", "text": "Subject: Unfair proportionate deduction in claim no. CLM/H/25/0143877"},
+            {"kind": "paragraph", "text": "Dear Sir/Madam,"},
+            {"kind": "paragraph", "text": "I was admitted to Kalinga Care Hospital, Bhubaneswar (Regn. No. OCE/KHD/2016/00419) on 06/10/2025 with high fever and was treated for typhoid fever (ICD-10 A01.0) under UHID KCH-551207, IP no. KCH/IPD/25/10382, till my discharge on 10/10/2025. I informed your call centre on 07/10/2025 (intimation ref. INT/H/25/0287713) and submitted my claim for the full bill no. KCH/IP/25/04417 of Rs 96,000 at your Bhubaneswar office on 28/10/2025."},
+            {"kind": "paragraph", "text": "By your letter dated 10/11/2025 you paid only Rs 71,250 (NEFT UTR PGIN25314006127). You allowed the room at Rs 5,000 per day instead of Rs 7,500 and then cut every other hospital charge, doctors' visits and tests, in the same ratio, reducing Rs 28,500 to Rs 19,000. I was admitted at night with 104 degree fever and the private room was the only bed the hospital had. Nobody asked me to choose a cheaper room. The doctors' fees and blood tests do not change because of the room I was in, so cutting them is not fair."},
+            {"kind": "paragraph", "text": "I accept the Rs 1,500 for food, laundry, water and telephone and the 5% co-payment. I request you to pay my claim on the full bill of Rs 96,000, less only those Rs 1,500 items and the co-payment, without any room rent or proportionate deduction, that is Rs 89,775, and release the balance of Rs 18,525 at the earliest. Otherwise I will be forced to approach the Insurance Ombudsman, Bhubaneswar."},
+            {"kind": "paragraph", "text": "Enclosures: copy of your settlement letter dated 10/11/2025; copy of hospital bill no. KCH/IP/25/04417."},
+            {"kind": "signature", "text": "Prakash Mohanty | Plot No. 218, Sahid Nagar, Bhubaneswar 751007 | Mobile: 94XXXXXX58"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C014-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy (Family Floater)",
+      "issued_on": "2025-04-26",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Policy Schedule"},
+            {"kind": "paragraph", "text": "Arogya Sanjeevani Policy - Family Floater. This schedule forms part of the policy and must be read together with the policy wording."},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGIL/HAS/2505/0661290"],
+              ["Policyholder / proposer", "Prakash Mohanty"],
+              ["Address", "Plot No. 218, Sahid Nagar, Bhubaneswar 751007"],
+              ["Policy period", "From 00:00 hrs of 01/05/2025 to midnight of 30/04/2026"],
+              ["Continuous cover since", "01/05/2023"],
+              ["Cover type", "Family Floater"],
+              ["Floater sum insured", "Rs 5,00,000"],
+              ["Sum insured history", "Rs 5,00,000 since 01/05/2023 (no change)"],
+              ["Cumulative bonus", "Nil"],
+              ["Co-payment", "5% on every claim"],
+              ["Servicing office", "Bhubaneswar Janpath Branch"],
+              ["Premium received", "Rs 21,640 on 26/04/2025"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Gender", "Age", "Declared pre-existing conditions"], "rows": [
+              ["Prakash Mohanty", "Self (proposer)", "Male", "45", "None"],
+              ["Smita Mohanty", "Spouse", "Female", "42", "None"]
+            ]},
+            {"kind": "note", "text": "The floater sum insured is available to all insured persons together in each policy year. Renewal of the previous policy without break. Claims are payable subject to the terms, conditions, limits and exclusions of the policy wording."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional) - Authorised Signatory, Bhubaneswar, 26/04/2025"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C014-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement (Part A)",
+      "issued_on": "2025-10-28",
+      "issuer": "Prakash Mohanty",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM/H/25/0143877"],
+              ["Policy No.", "PGIL/HAS/2505/0661290 (Family Floater)"],
+              ["Name of insured patient", "Prakash Mohanty, Male, 45 years (Self)"],
+              ["Claim intimated on", "07/10/2025 by telephone, ref. INT/H/25/0287713"],
+              ["Cashless", "Not utilised; final bill paid at discharge"],
+              ["Hospital", "Kalinga Care Hospital, Bhubaneswar (Regn. No. OCE/KHD/2016/00419)"],
+              ["UHID / IP No.", "KCH-551207 / KCH/IPD/25/10382"],
+              ["Date and time of admission", "06/10/2025, 21:40"],
+              ["Date and time of discharge", "10/10/2025, 11:15"],
+              ["Type of admission", "Emergency"],
+              ["Diagnosis", "Typhoid fever (ICD-10 A01.0)"],
+              ["Room category", "Private room"],
+              ["Previous claims in current policy year", "CLM/H/25/0129054 (Smita Mohanty, spouse, August 2025)"]
+            ]},
+            {"kind": "table", "columns": ["Expense", "Bill No.", "Amount"], "rows": [
+              ["Hospital final bill", "KCH/IP/25/04417", "Rs 96,000"],
+              ["Pre-hospitalisation expenses", "-", "Rs 0"],
+              ["Post-hospitalisation expenses", "-", "Rs 0"],
+              ["Total amount claimed", "", "Rs 96,000"]
+            ]},
+            {"kind": "paragraph", "text": "Documents enclosed: (1) this claim form; (2) final bill no. KCH/IP/25/04417 (scanned copy); (3) discharge summary."},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given in this form is true and correct to the best of my knowledge and I authorise the Company and its representatives to obtain my medical records from the hospital."},
+            {"kind": "signature", "text": "Prakash Mohanty, Bhubaneswar, 28/10/2025"},
+            {"kind": "note", "text": "Office use: claim form with the documents listed above received at Bhubaneswar Janpath Branch on 28/10/2025."}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C014-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Settlement of claim CLM/H/25/0143877",
+      "issued_on": "2025-11-10",
+      "issuer": "Proviso General Insurance Ltd (fictional) - Health Claims Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claims Department, Bhubaneswar"},
+            {"kind": "fields", "rows": [
+              ["Date", "10/11/2025"],
+              ["To", "Mr Prakash Mohanty, Plot No. 218, Sahid Nagar, Bhubaneswar 751007"],
+              ["Policy No.", "PGIL/HAS/2505/0661290 (Family Floater)"],
+              ["Claim No.", "CLM/H/25/0143877"],
+              ["Patient / hospital", "Prakash Mohanty, Kalinga Care Hospital, 06/10/2025 to 10/10/2025"],
+              ["UHID / Bill No.", "KCH-551207 / KCH/IP/25/04417"]
+            ]},
+            {"kind": "paragraph", "text": "Dear Sir, your claim for Rs 96,000 received on 28/10/2025 has been assessed. Room rent is payable up to 2% of the sum insured subject to a maximum of Rs 5,000 per day under Clause 4.1 (i); the private room at Rs 7,500 per day for 4 days is allowed at Rs 5,000 per day. As the room rate exceeded this limit, all other hospital expenses except medicines are paid in the proportion 5,000/7,500 under Note 2 to Clause 4.1. Items in List I of Annexure-A are not payable under Clause 4.7. A co-payment of 5% is deducted under Clause 9.3."},
+            {"kind": "table", "columns": ["Head", "Billed (Rs)", "Basis", "Allowed (Rs)"], "rows": [
+              ["Room rent", "30,000", "4 days x 5,000, Clause 4.1 (i)", "20,000"],
+              ["Other hospital charges", "28,500", "x 5,000/7,500, Note 2 to Clause 4.1", "19,000"],
+              ["Medicines", "36,000", "Exempt from proportionate deduction", "36,000"],
+              ["Non-payable items, List I", "1,500", "Clause 4.7", "0"],
+              ["Admissible amount", "96,000", "", "75,000"],
+              ["Less: co-payment 5%", "", "Clause 9.3", "3,750"],
+              ["Amount payable", "", "", "71,250"]
+            ]},
+            {"kind": "paragraph", "text": "Rs 71,250 has been credited to your registered bank account by NEFT on 10/11/2025, UTR PGIN25314006127, in full and final settlement of this claim."},
+            {"kind": "heading", "text": "Floater sum insured utilisation, policy year 01/05/2025-30/04/2026"},
+            {"kind": "table", "columns": ["Claim No.", "Insured", "Hospital / Bill No.", "Admission - discharge", "Billed (Rs)", "Paid (Rs)"], "rows": [
+              ["CLM/H/25/0129054", "Smita Mohanty", "Kalinga Care Hospital / KCH/IP/25/04417", "11/08/2025 - 15/08/2025", "96,000", "71,250"],
+              ["CLM/H/25/0143877", "Prakash Mohanty", "Kalinga Care Hospital / KCH/IP/25/04417", "06/10/2025 - 10/10/2025", "96,000", "71,250"],
+              ["Balance floater sum insured", "", "", "", "", "3,57,500"]
+            ]},
+            {"kind": "paragraph", "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, Bhubaneswar, quoting the claim number, and thereafter approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Manager - Health Claims, Proviso General Insurance Ltd (fictional), Bhubaneswar"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C014-D05",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Discharge Summary",
+      "issued_on": "2025-10-10",
+      "issuer": "Kalinga Care Hospital, Bhubaneswar",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Kalinga Care Hospital, Bhubaneswar (Clinical Establishment Regn. No. OCE/KHD/2016/00419) - Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Prakash Mohanty, Male, 45 years"],
+              ["UHID / IP No.", "KCH-551207 / KCH/IPD/25/10382"],
+              ["Date and time of admission", "06/10/2025, 21:40 (via Emergency)"],
+              ["Date and time of discharge", "10/10/2025, 11:15"],
+              ["Length of stay", "4 days"],
+              ["Accommodation", "Private room (tariff Rs 7,500 per day)"],
+              ["Treating consultant", "Dr Sasmita Pradhan, MD (Medicine)"],
+              ["Final diagnosis", "Typhoid fever (ICD-10 A01.0)"]
+            ]},
+            {"kind": "paragraph", "text": "Presenting complaints: high-grade fever with chills for 6 days, headache, abdominal discomfort and loss of appetite; not responding to oral antipyretics. On arrival: temperature 104 F, pulse 92/min (relative bradycardia), BP 104/68 mmHg, mild dehydration, soft tender abdomen with mild hepatosplenomegaly."},
+            {"kind": "paragraph", "text": "Past history: no known diabetes, hypertension or other chronic illness. No previous hospitalisation."},
+            {"kind": "paragraph", "text": "Investigations: blood culture grew Salmonella Typhi, sensitive to ceftriaxone. Widal test positive (TO 1:320). Total leucocyte count 3,800/cumm; platelets 1.4 lakh/cumm. SGPT 86 U/L. Malaria antigen and dengue NS1 negative. Ultrasound abdomen: mild hepatosplenomegaly. Chest X-ray normal."},
+            {"kind": "paragraph", "text": "Treatment and course: IV fluids, injection ceftriaxone 2 g twice daily, antipyretics and supportive care. Fever settled by the third day; tolerating oral diet and haemodynamically stable at discharge."},
+            {"kind": "paragraph", "text": "Condition at discharge: stable. Advice: Tab Azithromycin 500 mg OD for 7 days, Tab Paracetamol 650 mg SOS, soft diet, boiled water; review in medicine OPD after 1 week with CBC and LFT."},
+            {"kind": "signature", "text": "Dr Sasmita Pradhan, Consultant Physician, Kalinga Care Hospital, 10/10/2025"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C014-D06",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final Hospital Bill",
+      "issued_on": "2025-10-10",
+      "issuer": "Kalinga Care Hospital, Bhubaneswar",
+      "scanned": true,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Kalinga Care Hospital, Bhubaneswar (Regn. No. OCE/KHD/2016/00419) - Final Bill (Inpatient)"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "KCH/IP/25/04417"],
+              ["Bill date", "10/10/2025"],
+              ["Patient", "Prakash Mohanty, Male, 45 years"],
+              ["UHID / IP No.", "KCH-551207 / KCH/IPD/25/10382"],
+              ["Date of admission", "06/10/2025 [digits overwritten by hand]"],
+              ["Date of discharge", "10/10/2025 [digits overwritten by hand]"],
+              ["Room category", "Private room"],
+              ["Payer", "Self"]
+            ]},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty", "Rate (Rs)", "Amount (Rs)"], "rows": [
+              ["1", "Private room (bed, boarding, nursing)", "4 days", "7,500", "30,000"],
+              ["2", "Consultant physician visits", "8", "1,200", "9,600"],
+              ["3", "Infectious disease specialist consultation", "2", "1,000", "2,000"],
+              ["4", "Blood culture and sensitivity", "1", "2,800", "2,800"],
+              ["5", "Widal test / Typhidot", "-", "-", "1,400"],
+              ["6", "CBC, LFT, RFT, electrolytes (serial)", "-", "-", "6,200"],
+              ["7", "Malaria antigen, peripheral smear, dengue NS1", "-", "-", "2,100"],
+              ["8", "Urine routine and culture", "-", "-", "1,100"],
+              ["9", "Ultrasound abdomen", "1", "2,200", "2,200"],
+              ["10", "Chest X-ray", "1", "700", "700"],
+              ["11", "ECG", "1", "400", "400"],
+              ["12", "Pharmacy: injectable drugs and IV fluids", "-", "-", "27,400"],
+              ["13", "Pharmacy: oral medicines", "-", "-", "8,600"],
+              ["14", "Food charges other than patient's diet (attendant)", "-", "-", "700"],
+              ["15", "Laundry charges", "-", "-", "300"],
+              ["16", "Mineral water", "-", "-", "200"],
+              ["17", "Telephone charges", "-", "-", "300"],
+              ["", "Total", "", "", "96,000"]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Amount received / balance", "Rs 96,000 / Rs 0"]
+            ]},
+            {"kind": "signature", "text": "Billing Executive, Kalinga Care Hospital (seal)"}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C014-D02", "page": 1, "fact": "Family floater policy PGIL/HAS/2505/0661290, period 01/05/2025 to 30/04/2026, continuous cover since 01/05/2023; floater sum insured Rs 5,00,000; insured Prakash Mohanty (45, Self) and Smita Mohanty (42, spouse); co-payment 5%"},
+    {"doc_id": "C014-D06", "page": 1, "fact": "Scanned bill KCH/IP/25/04417 for Prakash Mohanty totals Rs 96,000; admission date 06/10/2025 and discharge date 10/10/2025 both show digits overwritten by hand"},
+    {"doc_id": "C014-D04", "page": 1, "fact": "Floater utilisation table lists earlier claim CLM/H/25/0129054 for Smita Mohanty, admission 11/08/2025-15/08/2025, on the same bill no. KCH/IP/25/04417 for the same Rs 96,000, and this claim CLM/H/25/0143877 for Prakash Mohanty; the letter records no investigation"},
+    {"doc_id": "C014-D04", "page": 1, "fact": "Decision 10/11/2025: room 4 x Rs 5,000 = 20,000; other charges 28,500 x 5,000/7,500 = 19,000; medicines 36,000; List I Rs 1,500 removed; admissible Rs 75,000; less 5% co-pay Rs 3,750; paid Rs 71,250"},
+    {"doc_id": "C014-D05", "page": 1, "fact": "Prakash Mohanty admitted 06/10/2025 21:40, discharged 10/10/2025 11:15 with typhoid fever A01.0; private room at Rs 7,500 per day"},
+    {"doc_id": "C014-D01", "page": 1, "fact": "Complaint dated 28/11/2025 disputes the room rent limit and proportionate deduction and asks for Rs 96,000 less the Rs 1,500 food, laundry, water and telephone items and 5% co-payment, i.e. Rs 89,775 (balance Rs 18,525)"}
+  ]
+}

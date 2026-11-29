@@ -1,0 +1,240 @@
+{
+  "case_id": "C010",
+  "identifiers": {
+    "policy_number": "PGI/HLT/2024/318264",
+    "claim_number": "CLM-HL-25-00942",
+    "hospital_uhid": "NBJH-UHID-24-0078153",
+    "ip_number": "NBJH/IP/25/00061",
+    "bill_number": "NBJH/BL/25/00388"
+  },
+  "realism": [],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C010-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of knee replacement claim",
+      "issued_on": "2025-02-28",
+      "issuer": "Mohan Lal Verma",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "fields", "rows": [
+              ["To", "The Grievance Redressal Officer, Proviso General Insurance Ltd (fictional), Napier Town, Jabalpur"],
+              ["From", "Mohan Lal Verma, 27 Shastri Nagar, Garha Road, Jabalpur 482003"],
+              ["Date", "28/02/2025"],
+              ["Policy No.", "PGI/HLT/2024/318264"],
+              ["Claim No.", "CLM-HL-25-00942"]
+            ]},
+            {"kind": "heading", "text": "Subject: Rejection of my claim no. CLM-HL-25-00942 for Rs 2,85,000 - request for review"},
+            {"kind": "paragraph", "text": "Dear Sir/Madam,"},
+            {"kind": "paragraph", "text": "I refer to your letter dated 14/02/2025 rejecting my claim of Rs 2,85,000 for the right total knee replacement done on 09/01/2025 at Narmada Bone and Joint Hospital, Jabalpur. Your letter says joint replacement is not covered for 48 months and treats my problem as osteoarthritis."},
+            {"kind": "paragraph", "text": "This is not correct. My right knee was ruined in an accident. In November 2024 I fell from my two-wheeler, and after that fall the knee became so bad that I could not walk properly. The doctors at Narmada Bone and Joint Hospital have written this history of the fall in my discharge summary. The operation was needed because of that accident, so the waiting period should not be used against me."},
+            {"kind": "paragraph", "text": "Secondly, I have been insured with your company without any break since 01/06/2021. Your company's new policy wording, effective from 01/10/2024, has only a 36-month waiting period for joint replacement, and my 36 months were completed on 01/06/2024. My operation was in January 2025, after the new wording came into force, so the 36-month rule should apply and not the old 48-month rule."},
+            {"kind": "paragraph", "text": "I have paid every premium on time and I am a senior person depending on this policy. I request you to review the rejection and pay my claim of Rs 2,85,000."},
+            {"kind": "paragraph", "text": "Enclosures: copy of your letter dated 14/02/2025; copy of discharge summary; copy of hospital bill no. NBJH/BL/25/00388."},
+            {"kind": "signature", "text": "Mohan Lal Verma | 27 Shastri Nagar, Garha Road, Jabalpur 482003 | Mobile: 94XXXXXX36"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C010-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy",
+      "issued_on": "2024-05-29",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Policy Schedule"},
+            {"kind": "paragraph", "text": "Arogya Sanjeevani Policy - Individual. This schedule forms part of the policy and must be read together with the policy wording."},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGI/HLT/2024/318264"],
+              ["Policyholder", "Mohan Lal Verma"],
+              ["Address", "27 Shastri Nagar, Garha Road, Jabalpur 482003"],
+              ["Policy period", "From 00:00 hrs of 01/06/2024 to midnight of 31/05/2025"],
+              ["Continuous cover since", "01/06/2021"],
+              ["Sum insured", "Rs 5,00,000"],
+              ["Sum insured history", "Rs 5,00,000 since 01/06/2021 (no change)"],
+              ["Co-payment", "5% on every claim"],
+              ["Servicing office", "Jabalpur Branch"],
+              ["Premium received", "Rs 24,380 on 27/05/2024"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Gender", "Age", "Sum insured", "Declared pre-existing conditions"], "rows": [
+              ["Mohan Lal Verma", "Self", "Male", "58", "Rs 5,00,000", "None"]
+            ]},
+            {"kind": "note", "text": "Renewal of the previous policy without break. Claims are payable subject to the terms, conditions, limits, waiting periods and exclusions of the policy wording."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional) - Authorised Signatory, Jabalpur, 29/05/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C010-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement (Part A)",
+      "issued_on": "2025-02-03",
+      "issuer": "Mohan Lal Verma",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM-HL-25-00942"],
+              ["Policy No.", "PGI/HLT/2024/318264"],
+              ["Name of insured patient", "Mohan Lal Verma, Male, 58 years"],
+              ["Claim intimated on", "08/01/2025"],
+              ["Hospital", "Narmada Bone and Joint Hospital, Wright Town, Jabalpur"],
+              ["UHID / IP No.", "NBJH-UHID-24-0078153 / NBJH/IP/25/00061"],
+              ["Date and time of admission", "08/01/2025, 16:30"],
+              ["Date and time of discharge", "13/01/2025, 11:00"],
+              ["Type of admission", "Planned, on advice of treating orthopaedic surgeon"],
+              ["Diagnosis", "Osteoarthritis of the right knee (ICD-10 M17.9)"],
+              ["Procedure", "Right total knee replacement on 09/01/2025"],
+              ["Cashless", "Not availed"],
+              ["Past history of chronic illness", "None"],
+              ["Previous claims in current policy year", "None"]
+            ]},
+            {"kind": "table", "columns": ["Expense", "Bill No.", "Amount"], "rows": [
+              ["Hospital main bill", "NBJH/BL/25/00388", "Rs 2,85,000"],
+              ["Pre-hospitalisation expenses", "-", "Rs 0"],
+              ["Post-hospitalisation expenses", "-", "Rs 0"],
+              ["Total amount claimed", "", "Rs 2,85,000"]
+            ]},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given in this form is true and correct to the best of my knowledge and I authorise the Company and its representatives to obtain my medical records."},
+            {"kind": "signature", "text": "Mohan Lal Verma, Jabalpur, 03/02/2025"},
+            {"kind": "note", "text": "Office use: claim form with original hospital bill and discharge summary received at Jabalpur Branch on 03/02/2025."}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C010-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Rejection of claim CLM-HL-25-00942",
+      "issued_on": "2025-02-14",
+      "issuer": "Proviso General Insurance Ltd (fictional) - Health Claims Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claims Department, Jabalpur"},
+            {"kind": "fields", "rows": [
+              ["Date", "14/02/2025"],
+              ["To", "Mr Mohan Lal Verma, 27 Shastri Nagar, Garha Road, Jabalpur 482003"],
+              ["Policy No.", "PGI/HLT/2024/318264"],
+              ["Claim No.", "CLM-HL-25-00942"],
+              ["Patient", "Mohan Lal Verma"],
+              ["Hospital / period", "Narmada Bone and Joint Hospital, 08/01/2025 to 13/01/2025"]
+            ]},
+            {"kind": "heading", "text": "Subject: Rejection of your claim"},
+            {"kind": "paragraph", "text": "Dear Sir, we refer to your reimbursement claim of Rs 2,85,000 for hospitalisation from 08/01/2025 to 13/01/2025, received at our Jabalpur Branch on 03/02/2025 with the hospital bill no. NBJH/BL/25/00388 and the discharge summary."},
+            {"kind": "paragraph", "text": "The discharge summary records a diagnosis of osteoarthritis of the right knee (ICD-10 M17.9), for which a right total knee replacement was performed on 09/01/2025. Joint replacement surgery and osteoarthritis are listed conditions under Clause 6.3, Specific Waiting Period (Code- Excl02), item ii, 48 Months waiting period, entry 1 (Treatment for joint replacement) and entry 2 (Age-related Osteoarthritis & Osteoporosis)."},
+            {"kind": "paragraph", "text": "Under Clause 6.3 (a), expenses for these conditions are excluded until the expiry of 48 months of continuous coverage after the date of inception of the first policy with the Company. Your first policy with us incepted on 01/06/2021, so the 48-month waiting period runs until 01/06/2025. Your admission on 08/01/2025 and surgery on 09/01/2025 fall within this waiting period. The claim is therefore not admissible and is rejected in full."},
+            {"kind": "paragraph", "text": "This repudiation has been approved by the Company's Claims Review Committee on 12/02/2025."},
+            {"kind": "table", "columns": ["Amount claimed", "Amount approved", "Amount paid"], "rows": [
+              ["Rs 2,85,000", "Rs 0", "Rs 0"]
+            ]},
+            {"kind": "paragraph", "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, Jabalpur, quoting the claim number, and thereafter approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Manager - Health Claims, Proviso General Insurance Ltd (fictional), Jabalpur"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C010-D05",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Discharge Summary",
+      "issued_on": "2025-01-13",
+      "issuer": "Narmada Bone and Joint Hospital, Jabalpur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Narmada Bone and Joint Hospital, Wright Town, Jabalpur - Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Mohan Lal Verma, Male, 58 years"],
+              ["UHID / IP No.", "NBJH-UHID-24-0078153 / NBJH/IP/25/00061"],
+              ["Date and time of admission", "08/01/2025, 16:30"],
+              ["Date and time of discharge", "13/01/2025, 11:00"],
+              ["Ward", "Private room, Orthopaedic ward (5 days)"],
+              ["Treating consultant", "Dr Rakesh Shrivastava, MS (Orthopaedics)"],
+              ["Final diagnosis", "Osteoarthritis of the right knee (ICD-10 M17.9)"],
+              ["Procedure", "Right total knee replacement (cemented) under spinal-epidural anaesthesia, 09/01/2025"]
+            ]},
+            {"kind": "paragraph", "text": "Presenting complaints and history: Complaints of pain right knee and difficulty in walking; history of fall from two-wheeler, November 2024. Advised total knee replacement after orthopaedic evaluation. No diabetes, no hypertension, no prior surgery."},
+            {"kind": "paragraph", "text": "Investigations: pre-anaesthetic evaluation, blood investigations and pre-operative radiographs done; patient found fit for surgery. Post-operative X-ray shows prosthesis in satisfactory position."},
+            {"kind": "paragraph", "text": "Course in hospital: admitted on 08/01/2025. Right total knee replacement (cemented) performed on 09/01/2025; procedure uneventful. Post-operative analgesia, IV antibiotics and thromboprophylaxis given. Mobilised with walker from post-operative day 1 with physiotherapy. Wound healthy at discharge; knee flexion 0-90 degrees."},
+            {"kind": "paragraph", "text": "Advice on discharge: Tab Paracetamol 650 mg TDS for 5 days, Tab Apixaban 2.5 mg BD for 14 days, Cap Pantoprazole 40 mg OD, continue home physiotherapy, walker support for 3 weeks, suture removal and review in orthopaedic OPD on 23/01/2025."},
+            {"kind": "signature", "text": "Dr Rakesh Shrivastava, Consultant Orthopaedic Surgeon, Narmada Bone and Joint Hospital, 13/01/2025"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C010-D06",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final Hospital Bill",
+      "issued_on": "2025-01-13",
+      "issuer": "Narmada Bone and Joint Hospital, Jabalpur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Narmada Bone and Joint Hospital, Wright Town, Jabalpur - Final Bill (Inpatient)"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "NBJH/BL/25/00388"],
+              ["Bill date", "13/01/2025"],
+              ["Patient", "Mohan Lal Verma, Male, 58 years"],
+              ["UHID / IP No.", "NBJH-UHID-24-0078153 / NBJH/IP/25/00061"],
+              ["Admission / discharge", "08/01/2025 16:30 / 13/01/2025 11:00"],
+              ["Payer", "Self (reimbursement)"]
+            ]},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty / Days", "Rate (Rs)", "Amount (Rs)", "Category"], "rows": [
+              ["1", "Private room charges (bed, boarding, nursing)", "5 days", "4,800", "24,000", "Room"],
+              ["2", "Knee implant (Narvexa PK-3 cemented primary knee system) - femoral component, oxidised zirconium, Lot NVX-FZ-2410-0873", "1", "47,700", "47,700", "Medical"],
+              ["3", "Knee implant (Narvexa PK-3) - tibial component/tray, oxidised zirconium, Lot NVX-TZ-2409-1146", "1", "29,800", "29,800", "Medical"],
+              ["4", "Knee implant (Narvexa PK-3) - tibial insert, polyethylene, Lot NVX-TI-2411-0592", "1", "11,700", "11,700", "Medical"],
+              ["5", "Knee implant (Narvexa PK-3) - patellar component, polyethylene, Lot NVX-PC-2410-0317", "1", "5,000", "5,000", "Medical"],
+              ["6", "Surgeon's fee - right total knee replacement", "1", "50,000", "50,000", "Medical"],
+              ["7", "Anaesthetist's fee (spinal-epidural anaesthesia)", "1", "12,000", "12,000", "Medical"],
+              ["8", "Operation theatre charges", "1", "50,800", "50,800", "Medical"],
+              ["9", "Consultant visits (orthopaedics / physician)", "5", "1,000", "5,000", "Medical"],
+              ["10", "Medicines and drugs (pharmacy)", "-", "-", "23,500", "Medical"],
+              ["11", "Bone cement and sutures", "-", "-", "9,500", "Medical"],
+              ["12", "Laboratory investigations", "-", "-", "6,500", "Medical"],
+              ["13", "Radiology - X-ray right knee (pre- and post-operative), chest X-ray", "-", "-", "2,000", "Medical"],
+              ["14", "Inpatient physiotherapy sessions", "4", "800", "3,200", "Medical"],
+              ["15", "Food charges other than patient's diet (attendant)", "-", "-", "1,800", "Services"],
+              ["16", "Walking aid (walker)", "1", "2,500", "2,500", "Services"],
+              ["", "Total", "", "", "2,85,000", ""]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Amount received", "Rs 2,85,000 (paid by patient on 13/01/2025)"],
+              ["Balance due", "Rs 0"]
+            ]},
+            {"kind": "signature", "text": "Billing Executive, Narmada Bone and Joint Hospital, 13/01/2025"}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C010-D02", "page": 1, "fact": "Policy period 01/06/2024 to 31/05/2025; continuous cover since 01/06/2021; sum insured Rs 5,00,000; co-payment 5%; declared conditions None"},
+    {"doc_id": "C010-D05", "page": 1, "fact": "Admitted 08/01/2025 16:30, discharged 13/01/2025 11:00; osteoarthritis of the right knee (M17.9); right total knee replacement on 09/01/2025; history notes 'fall from two-wheeler, November 2024' but the summary does not say whether the fall caused the knee condition"},
+    {"doc_id": "C010-D06", "page": 1, "fact": "Bill NBJH/BL/25/00388 total Rs 2,85,000; room 5 days x Rs 4,800"},
+    {"doc_id": "C010-D03", "page": 1, "fact": "Claim form and documents received at Jabalpur Branch on 03/02/2025; amount claimed Rs 2,85,000"},
+    {"doc_id": "C010-D04", "page": 1, "fact": "Decision dated 14/02/2025 rejects the whole Rs 2,85,000 under Clause 6.3 (Code- Excl02) item ii, 48-month wait from 01/06/2021 to 01/06/2025, treating the case as osteoarthritis; CRC approval 12/02/2025; amount paid Rs 0"},
+    {"doc_id": "C010-D01", "page": 1, "fact": "Complaint dated 28/02/2025 says the knee was ruined in the November 2024 two-wheeler fall and relies on the revised wording effective 01/10/2024 with a 36-month wait; seeks Rs 2,85,000"}
+  ]
+}

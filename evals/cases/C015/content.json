@@ -1,0 +1,283 @@
+{
+  "case_id": "C015",
+  "identifiers": {
+    "policy_number": "PGI/HLT/2024/507239",
+    "claim_number": "CLM-HL-25-02186",
+    "hospital_reg_no": "BNH/REG/25/00742",
+    "ip_number": "BNH/IP/25/0318",
+    "bill_number": "BNH/BL/25/1147"
+  },
+  "realism": [],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C015-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of health claim CLM-HL-25-02186",
+      "issued_on": "2025-05-02",
+      "issuer": "Dipankar Das",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "fields", "rows": [
+              ["To", "The Grievance Redressal Officer, Proviso General Insurance Ltd (fictional), G.S. Road, Guwahati"],
+              ["From", "Dipankar Das, House No. 14, Rukminigaon, G.S. Road, Guwahati 781022"],
+              ["Date", "02/05/2025"],
+              ["Policy No.", "PGI/HLT/2024/507239"],
+              ["Claim No.", "CLM-HL-25-02186"]
+            ]},
+            {"kind": "heading", "text": "Subject: Complaint against rejection of my claim no. CLM-HL-25-02186 for Rs 28,600"},
+            {"kind": "paragraph", "text": "Dear Sir/Madam,"},
+            {"kind": "paragraph", "text": "I am writing against your letter dated 10/04/2025, by which my claim of Rs 28,600 for treatment at Brahmaputra Nursing Home, Zoo Road, Guwahati was rejected on the ground that I was in hospital for less than 24 hours. This is not correct."},
+            {"kind": "paragraph", "text": "On the night of 03/03/2025 I had continuous loose motions and vomiting and became very weak. My wife took me to Brahmaputra Nursing Home in an auto-rickshaw and I was admitted there at about 9:30 pm on 03/03/2025. I was put on saline drips that night and all through the next day, and I was discharged on the afternoon of 05/03/2025. I spent two nights in the nursing home."},
+            {"kind": "paragraph", "text": "The final bill of the nursing home (Bill No. BNH/BL/25/1147) shows my admission as 03/03/2025 at 21:30, and the nursing chart also starts on 03/03/2025 at 21:30 with the saline being started. The nursing home charged me room rent for 2 days, which I paid. Your letter only looked at the discharge summary, which shows the admission date as 04/03/2025. I do not know why the discharge summary has that date, but I was certainly admitted on 03/03/2025, and the bill and the nursing chart, both under the nursing home's own seal, say so."},
+            {"kind": "paragraph", "text": "I wanted to get a letter from the nursing home correcting the date, but on 18/04/2025 there was a fire at Brahmaputra Nursing Home which destroyed its indoor records, and the nursing home has since closed down. I then approached the District Health Office. The District Health Office, Kamrup (Metro) has given me a letter dated 28/04/2025 which states: \"This is to certify that the indoor and admission records of Brahmaputra Nursing Home, Zoo Road, Guwahati were destroyed in the fire of 18/04/2025. No admission register of the said nursing home survives with this office or with the establishment.\""}
+          ]
+        },
+        {
+          "blocks": [
+            {"kind": "paragraph", "text": "I have no other paper about the admission. I did not use an ambulance, all medicines and saline were supplied by the nursing home itself and are included in its bill, so I have no separate pharmacy bills, and I had not visited any doctor before going there that night. Whatever I had, the discharge summary, the final bill and the nursing chart, I submitted to your office with the claim form on 27/03/2025. After the fire I also went to Dr Pranjal Baruah, who treated me, but he told me that he cannot give any certificate about my dates of admission now that all the nursing home's records have been burnt."},
+            {"kind": "paragraph", "text": "I have been insured with your company without any break since 25/09/2022 and this is my first claim. I request you to review the rejection and pay my claim of Rs 28,600 at the earliest. If I do not get a fair reply I will have to approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Dipankar Das | House No. 14, Rukminigaon, G.S. Road, Guwahati 781022 | Mobile: 98XXXXXX92"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C015-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy",
+      "issued_on": "2024-09-20",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Policy Schedule"},
+            {"kind": "paragraph", "text": "Arogya Sanjeevani Policy - Individual. This schedule forms part of the policy and must be read together with the policy wording."},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGI/HLT/2024/507239"],
+              ["Policyholder", "Dipankar Das"],
+              ["Address", "House No. 14, Rukminigaon, G.S. Road, Guwahati 781022"],
+              ["Policy period", "From 00:00 hrs of 25/09/2024 to midnight of 24/09/2025"],
+              ["Continuous cover since", "25/09/2022"],
+              ["Sum insured", "Rs 2,00,000"],
+              ["Sum insured history", "Rs 2,00,000 since 25/09/2022 (no change)"],
+              ["Co-payment", "5% on every claim"],
+              ["Servicing office", "Guwahati Branch"],
+              ["Premium received", "Rs 9,860 on 18/09/2024"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Gender", "Age", "Sum insured", "Declared pre-existing conditions"], "rows": [
+              ["Dipankar Das", "Self", "Male", "49", "Rs 2,00,000", "None"]
+            ]},
+            {"kind": "note", "text": "Renewal of the previous policy without break. Claims are payable subject to the terms, conditions, limits and exclusions of the policy wording."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional) - Authorised Signatory, Guwahati, 20/09/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C015-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement (Part A)",
+      "issued_on": "2025-03-27",
+      "issuer": "Dipankar Das",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM-HL-25-02186"],
+              ["Policy No.", "PGI/HLT/2024/507239"],
+              ["Name of insured patient", "Dipankar Das, Male, 49 years"],
+              ["Claim intimated on", "06/03/2025"],
+              ["Hospital", "Brahmaputra Nursing Home, Zoo Road, Guwahati"],
+              ["Hospital Reg. No. / IP No.", "BNH/REG/25/00742 / BNH/IP/25/0318"],
+              ["Date and time of admission", "03/03/2025, 21:30"],
+              ["Date and time of discharge", "05/03/2025, 16:00"],
+              ["Type of admission", "Emergency"],
+              ["Diagnosis", "Acute gastroenteritis with dehydration"],
+              ["Cashless", "Not availed"],
+              ["Past history of chronic illness", "None"],
+              ["Previous claims in current policy year", "None"]
+            ]},
+            {"kind": "table", "columns": ["Expense", "Bill No.", "Amount"], "rows": [
+              ["Hospital main bill", "BNH/BL/25/1147", "Rs 28,600"],
+              ["Pre-hospitalisation expenses", "-", "Rs 0"],
+              ["Post-hospitalisation expenses", "-", "Rs 0"],
+              ["Total amount claimed", "", "Rs 28,600"]
+            ]},
+            {"kind": "paragraph", "text": "Documents enclosed: original discharge summary, original final bill, copy of nursing chart issued by the hospital."},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given in this form is true and correct to the best of my knowledge and I authorise the Company and its representatives to obtain my medical records."},
+            {"kind": "signature", "text": "Dipankar Das, Guwahati, 27/03/2025"},
+            {"kind": "note", "text": "Office use: claim form with enclosures as listed received at Guwahati Branch on 27/03/2025."}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C015-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Repudiation of claim CLM-HL-25-02186",
+      "issued_on": "2025-04-10",
+      "issuer": "Proviso General Insurance Ltd (fictional) - Health Claims Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claims Department, Guwahati"},
+            {"kind": "fields", "rows": [
+              ["Date", "10/04/2025"],
+              ["To", "Mr Dipankar Das, House No. 14, Rukminigaon, G.S. Road, Guwahati 781022"],
+              ["Policy No.", "PGI/HLT/2024/507239"],
+              ["Claim No.", "CLM-HL-25-02186"],
+              ["Patient", "Dipankar Das"],
+              ["Hospital", "Brahmaputra Nursing Home, Guwahati (IP No. BNH/IP/25/0318)"]
+            ]},
+            {"kind": "heading", "text": "Subject: Repudiation of your claim"},
+            {"kind": "paragraph", "text": "Dear Sir, we refer to your reimbursement claim for Rs 28,600 received at our Guwahati Branch on 27/03/2025 for treatment of acute gastroenteritis with dehydration at Brahmaputra Nursing Home."},
+            {"kind": "paragraph", "text": "The discharge summary issued by the treating hospital records your admission at 21:30 on 04/03/2025 and your discharge at 16:00 on 05/03/2025. The in-patient stay was therefore 18 hours 30 minutes (18.5 hours). The discharge summary is the treating doctor's clinical record of the admission and has been relied upon for the period of hospitalisation."},
+            {"kind": "paragraph", "text": "Under Clause 4.1 Note 1 of the policy, expenses of hospitalisation for a minimum period of 24 consecutive hours only are admissible, and under Clause 3.21 Hospitalisation means admission in a hospital for a minimum period of twenty-four consecutive in-patient care hours. The treatment given, intravenous fluids and oral medication for gastroenteritis, is not a day care treatment as defined in Clause 3.14, as no procedure under anaesthesia was performed, so the exception for day care treatment does not apply. As the hospitalisation lasted less than 24 hours, the claim is not admissible."},
+            {"kind": "paragraph", "text": "The claim was placed before the Claims Review Committee (CRC) on 08/04/2025, which approved its repudiation in full."},
+            {"kind": "table", "columns": ["Amount claimed", "Amount approved", "Amount paid"], "rows": [
+              ["Rs 28,600", "Rs 0", "Rs 0"]
+            ]},
+            {"kind": "paragraph", "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, Guwahati, quoting the claim number, and thereafter approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Manager - Health Claims, Proviso General Insurance Ltd (fictional), Guwahati"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C015-D05",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Discharge Summary",
+      "issued_on": "2025-03-05",
+      "issuer": "Brahmaputra Nursing Home, Guwahati",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Brahmaputra Nursing Home, Zoo Road, Guwahati - Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Dipankar Das, Male, 49 years"],
+              ["Reg. No. / IP No.", "BNH/REG/25/00742 / BNH/IP/25/0318"],
+              ["Date and time of admission", "04/03/2025, 21:30 (via Casualty)"],
+              ["Date and time of discharge", "05/03/2025, 16:00"],
+              ["Ward", "General ward, bed 7"],
+              ["Treating consultant", "Dr Pranjal Baruah, MD (Medicine)"],
+              ["Final diagnosis", "Acute gastroenteritis (ICD-10 A09.9) with dehydration (ICD-10 E86)"]
+            ]},
+            {"kind": "paragraph", "text": "Presenting complaints: frequent watery loose stools (about 10 episodes) and vomiting with generalised weakness and giddiness since the morning of the day of admission. No blood in stools. No significant past illness."},
+            {"kind": "paragraph", "text": "Findings at admission: pulse 112/min, BP 96/60 mmHg, temperature 99.4 F, dry tongue, reduced skin turgor. Moderate dehydration."},
+            {"kind": "paragraph", "text": "Investigations: haemoglobin 14.8 g/dL, TLC 11,200/cu mm; serum sodium 132 mmol/L, potassium 3.3 mmol/L; serum creatinine 1.3 mg/dL; stool routine - pus cells 6-8/hpf, no ova or cysts; stool culture - no pathogen isolated. USG abdomen - fluid-filled bowel loops, no other abnormality."},
+            {"kind": "paragraph", "text": "Course and treatment: managed with intravenous fluids (Ringer's lactate, normal saline, dextrose saline with potassium), IV antiemetic, IV pantoprazole and oral probiotics. Stool frequency and vomiting settled, oral intake resumed and IV fluids were discontinued. No procedure performed."},
+            {"kind": "paragraph", "text": "Condition at discharge: stable, pulse 84/min, BP 118/76 mmHg, tolerating soft diet. Advice: ORS as required, Cap Racecadotril 100 mg TDS for 3 days, Sachet probiotic BD for 5 days, light diet, review in OPD after 1 week or earlier if symptoms recur."},
+            {"kind": "signature", "text": "Dr Pranjal Baruah, Consultant Physician, Brahmaputra Nursing Home, 05/03/2025"},
+            {"kind": "note", "text": "[Seal: Brahmaputra Nursing Home, Zoo Road, Guwahati]"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C015-D06",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final Hospital Bill",
+      "issued_on": "2025-03-05",
+      "issuer": "Brahmaputra Nursing Home, Guwahati",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Brahmaputra Nursing Home, Zoo Road, Guwahati - Final Bill (Inpatient)"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "BNH/BL/25/1147"],
+              ["Bill date", "05/03/2025"],
+              ["Patient", "Dipankar Das, Male, 49 years"],
+              ["Reg. No. / IP No.", "BNH/REG/25/00742 / BNH/IP/25/0318"],
+              ["Date and time of admission", "03/03/2025, 21:30"],
+              ["Date and time of discharge", "05/03/2025, 16:00"],
+              ["Ward", "General ward, bed 7"],
+              ["Payer", "Self (reimbursement)"]
+            ]},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty / Days", "Rate (Rs)", "Amount (Rs)", "Category"], "rows": [
+              ["1", "Room rent - general ward (bed, boarding, nursing)", "2 days", "3,000", "6,000", "Room"],
+              ["2", "Casualty medical officer consultation", "1", "1,200", "1,200", "Medical"],
+              ["3", "Consultant physician visits (Dr Pranjal Baruah)", "4", "800", "3,200", "Medical"],
+              ["4", "Medicines and drugs (pharmacy)", "-", "-", "7,800", "Medical"],
+              ["5", "IV fluids (Ringer's lactate, normal saline, dextrose saline)", "-", "-", "3,600", "Medical"],
+              ["6", "Laboratory investigations (CBC, electrolytes, creatinine, stool routine and culture)", "-", "-", "4,800", "Medical"],
+              ["7", "USG abdomen", "1", "1,400", "1,400", "Medical"],
+              ["8", "Food charges other than patient's diet (attendant)", "-", "-", "450", "Services"],
+              ["9", "Mineral water", "-", "-", "150", "Services"],
+              ["", "Total", "", "", "28,600", ""]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Amount received", "Rs 28,600 (cash, Receipt No. BNH/RC/25/0961, 05/03/2025)"],
+              ["Balance due", "Rs 0"]
+            ]},
+            {"kind": "signature", "text": "Accounts Section, Brahmaputra Nursing Home, 05/03/2025"},
+            {"kind": "note", "text": "[Seal: Brahmaputra Nursing Home, Zoo Road, Guwahati]"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C015-D07",
+      "type": "medical_records",
+      "role": "evidence",
+      "title": "Nursing Chart (copy issued by hospital)",
+      "issued_on": "2025-03-24",
+      "issuer": "Brahmaputra Nursing Home, Guwahati",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Brahmaputra Nursing Home, Zoo Road, Guwahati - Nursing Chart"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Dipankar Das, Male, 49 years"],
+              ["Reg. No. / IP No.", "BNH/REG/25/00742 / BNH/IP/25/0318"],
+              ["Ward", "General ward, bed 7"],
+              ["Consultant", "Dr Pranjal Baruah, MD (Medicine)"]
+            ]},
+            {"kind": "table", "columns": ["Date / time", "Pulse", "BP (mmHg)", "Nursing notes"], "rows": [
+              ["03/03/2025 21:30", "112", "96/60", "Admitted from Casualty with loose stools and vomiting. Weak, dry tongue. IV line secured. IV Ringer's lactate 1000 ml started as per Dr Baruah's order."],
+              ["03/03/2025 22:30", "110", "96/62", "Seen by Dr Baruah. IV antiemetic ordered. IV fluids to continue."],
+              ["03/03/2025 23:30", "108", "98/62", "2 loose stools, vomited once. IV antiemetic given. IV normal saline 500 ml started after RL."],
+              ["04/03/2025 02:30", "104", "100/66", "1 loose stool. Resting. IV fluids running."],
+              ["04/03/2025 06:00", "100", "104/68", "Blood sample sent for CBC, electrolytes, creatinine. Stool sample sent for routine and culture. Urine passed."],
+              ["04/03/2025 10:30", "96", "108/70", "Seen by Dr Baruah. IV RL 1000 ml continued. USG abdomen done."],
+              ["04/03/2025 15:00", "94", "110/70", "2 loose stools since morning. ORS sips allowed."],
+              ["04/03/2025 20:00", "90", "112/72", "Seen by Dr Baruah. Dextrose saline 500 ml with KCl started. No vomiting."],
+              ["05/03/2025 02:00", "88", "114/74", "Sleeping. No fresh stools."],
+              ["05/03/2025 08:00", "86", "116/76", "Tolerating soft diet."],
+              ["05/03/2025 08:30", "86", "116/76", "IV fluids stopped as per order."],
+              ["05/03/2025 12:00", "84", "118/76", "Seen by Dr Baruah. Fit for discharge."],
+              ["05/03/2025 16:00", "84", "118/76", "Discharged with advice. Accompanied by wife."]
+            ]},
+            {"kind": "signature", "text": "Sr. Rupjyoti Kalita, Ward Sister, General Ward"},
+            {"kind": "note", "text": "Copy issued to the patient on request on 24/03/2025. [Seal: Brahmaputra Nursing Home, Zoo Road, Guwahati]"}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C015-D02", "page": 1, "fact": "Policy period 25/09/2024 to 24/09/2025; continuous cover since 25/09/2022; sum insured Rs 2,00,000; co-payment 5% on every claim; declared conditions None"},
+    {"doc_id": "C015-D05", "page": 1, "fact": "Discharge summary: admitted 04/03/2025 21:30, discharged 05/03/2025 16:00; acute gastroenteritis A09.9 with dehydration E86, treated with IV fluids; no procedure performed; hospital seal"},
+    {"doc_id": "C015-D06", "page": 1, "fact": "Final bill BNH/BL/25/1147: admitted 03/03/2025 21:30, discharged 05/03/2025 16:00; room rent 2 days x Rs 3,000; total Rs 28,600; hospital seal"},
+    {"doc_id": "C015-D07", "page": 1, "fact": "Nursing chart entries run from 03/03/2025 21:30 (admission, IV Ringer's lactate started) to 05/03/2025 16:00 (discharge); hospital seal"},
+    {"doc_id": "C015-D03", "page": 1, "fact": "Claim for Rs 28,600 received at Guwahati Branch on 27/03/2025 with discharge summary, bill and nursing chart"},
+    {"doc_id": "C015-D04", "page": 1, "fact": "Decision dated 10/04/2025 rejects the whole claim as hospitalisation of 18.5 hours under Clause 4.1 Note 1 and Clause 3.21, relying only on the discharge summary; CRC approval 08/04/2025; amount paid Rs 0"},
+    {"doc_id": "C015-D01", "page": 1, "fact": "Complaint dated 02/05/2025: admitted night of 03/03/2025 per bill and nursing chart; fire on 18/04/2025 destroyed the nursing home's indoor records and it closed; District Health Office, Kamrup (Metro) letter dated 28/04/2025 confirms no admission register survives"},
+    {"doc_id": "C015-D01", "page": 2, "fact": "Customer has no other record of the admission (no ambulance, no separate pharmacy bills, no prior doctor visit); treating doctor Dr Pranjal Baruah cannot certify the admission date after the records were burnt; asks for payment of Rs 28,600"}
+  ]
+}

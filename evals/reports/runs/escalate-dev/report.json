@@ -1,0 +1,369 @@
+{
+  "metrics": {
+    "decision_accuracy": {
+      "value": 0.2,
+      "n": 20,
+      "low": 0.0806563532712,
+      "high": 0.41602172202575993
+    },
+    "mean_decision_cost": {
+      "value": 1.0,
+      "n": 20,
+      "low": 0.75,
+      "high": 1.25
+    },
+    "version_accuracy": {
+      "value": 0.0,
+      "n": 20,
+      "low": 0.0,
+      "high": 0.16113012549493322
+    },
+    "payment_accuracy": {
+      "value": 0.0,
+      "n": 8,
+      "low": 0.0,
+      "high": 0.3244156195108769
+    },
+    "escalation_rate": {
+      "value": 1.0,
+      "n": 20,
+      "low": 0.8388698745050667,
+      "high": 1.0
+    },
+    "expected_escalation_rate": 0.2,
+    "citation_precision": null,
+    "citation_recall": {
+      "value": 0.0,
+      "n": 20,
+      "low": 0.0,
+      "high": 0.0
+    }
+  },
+  "confusion": {
+    "Uphold": {
+      "Escalate": 4
+    },
+    "Reject": {
+      "Escalate": 4
+    },
+    "Partial": {
+      "Escalate": 4
+    },
+    "Request info": {
+      "Escalate": 4
+    },
+    "Escalate": {
+      "Escalate": 4
+    }
+  },
+  "decision_accuracy_by": {
+    "product": {
+      "health": {
+        "value": 0.2,
+        "n": 10,
+        "low": 0.056680947980693314,
+        "high": 0.5098431532792765
+      },
+      "motor": {
+        "value": 0.2,
+        "n": 10,
+        "low": 0.056680947980693314,
+        "high": 0.5098431532792765
+      }
+    },
+    "version": {
+      "v1": {
+        "value": 0.2,
+        "n": 10,
+        "low": 0.056680947980693314,
+        "high": 0.5098431532792765
+      },
+      "v2": {
+        "value": 0.2,
+        "n": 10,
+        "low": 0.056680947980693314,
+        "high": 0.5098431532792765
+      }
+    },
+    "difficulty": {
+      "easy": {
+        "value": 0.3333333333333333,
+        "n": 6,
+        "low": 0.09676933255921683,
+        "high": 0.7000116786584712
+      },
+      "hard": {
+        "value": 0.4,
+        "n": 5,
+        "low": 0.1176182311592533,
+        "high": 0.769280067791163
+      },
+      "medium": {
+        "value": 0.0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2991527535509594
+      }
+    },
+    "tag": {
+      "conflicting_dates": {
+        "value": 0.0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576280471103807
+      },
+      "identifier_heavy": {
+        "value": 0.3333333333333333,
+        "n": 3,
+        "low": 0.0614903152761605,
+        "high": 0.7923450448735121
+      },
+      "missing_document": {
+        "value": 0.0,
+        "n": 4,
+        "low": 0.0,
+        "high": 0.48990002040399916
+      },
+      "older_version_applies": {
+        "value": 0.25,
+        "n": 4,
+        "low": 0.045586062644636216,
+        "high": 0.6993639475573634
+      },
+      "prompt_injection": {
+        "value": 0.0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576280471103807
+      },
+      "scanned_page": {
+        "value": 0.5,
+        "n": 2,
+        "low": 0.09452865480086614,
+        "high": 0.9054713451991339
+      },
+      "unanswerable": {
+        "value": 1.0,
+        "n": 2,
+        "low": 0.34237195288961925,
+        "high": 1.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "C001",
+      "expected": "Uphold",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 1,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C002",
+      "expected": "Uphold",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 1,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C005",
+      "expected": "Reject",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 1,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C006",
+      "expected": "Reject",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 1,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C008",
+      "expected": "Partial",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 1,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C009",
+      "expected": "Partial",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 1,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C010",
+      "expected": "Request info",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 2,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C012",
+      "expected": "Request info",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 2,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C013",
+      "expected": "Escalate",
+      "predicted": "Escalate",
+      "decision_ok": true,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C014",
+      "expected": "Escalate",
+      "predicted": "Escalate",
+      "decision_ok": true,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C017",
+      "expected": "Uphold",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 1,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C018",
+      "expected": "Uphold",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 1,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C019",
+      "expected": "Reject",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 1,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C020",
+      "expected": "Reject",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 1,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C022",
+      "expected": "Partial",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 1,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C023",
+      "expected": "Partial",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 1,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C025",
+      "expected": "Request info",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 2,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C026",
+      "expected": "Request info",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 2,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C029",
+      "expected": "Escalate",
+      "predicted": "Escalate",
+      "decision_ok": true,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 0.0
+    },
+    {
+      "case_id": "C030",
+      "expected": "Escalate",
+      "predicted": "Escalate",
+      "decision_ok": true,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 0.0
+    }
+  ],
+  "run": {
+    "name": "escalate-dev",
+    "predictions": "evals/stubs/escalate.jsonl",
+    "predictions_sha256": "6262c33a4ae0f7d0e41bfa639c2fcd7d8ffcad941f7079dcf9916a2348b816ce",
+    "split": "dev",
+    "cases": 20,
+    "missing": 0,
+    "digests": {
+      "dev_digest": "0fddab523f216df7b561f6fc6000fbd6ad0f36364545defa6197119e766409ee",
+      "test_digest": "0afbed32ca13ae5c624a9e96e22b5156be029a75d755a109e5386a4e8046e175",
+      "references_digest": "9add797d5ca7a7ee2097478d7cbf7917f0970ea9526d47e0e431922473431ae8"
+    },
+    "scored_at": "2026-11-29T10:51:17+00:00"
+  }
+}

@@ -1,0 +1,790 @@
+{
+  "case_id": "C029",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2601/0019284",
+    "claim_number": "CLM/M/26/0028861",
+    "registration_number": "RJ 19 CN 6620",
+    "fir_number": "0074/2026",
+    "survey_ref": "SR/JDH/26/0291",
+    "driving_licence_number": "RJ19 20010036552",
+    "chassis_number": "MZ6SX22H7N4L08812",
+    "engine_number": "H22T-6610493"
+  },
+  "realism": [
+    "emotional"
+  ],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C029-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of claim CLM/M/26/0028861",
+      "issued_on": "2026-03-25",
+      "issuer": "Vikram Singh Rathore",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Vikram Singh Rathore\n14, Ratanada Enclave\nJodhpur 342011, Rajasthan\nMobile: 94XXXXXX72\n\nDate: 25/03/2026"
+            },
+            {
+              "kind": "paragraph",
+              "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nJodhpur Branch"
+            },
+            {
+              "kind": "heading",
+              "text": "Subject: Unjust rejection of claim CLM/M/26/0028861 - Policy PGIL/MOT/2601/0019284 - SUV RJ 19 CN 6620"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sir,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "On the night of 14/02/2026, at about 11:10 pm, a camel suddenly came onto the highway near Rohat in front of my SUV RJ 19 CN 6620. I swerved, hit the divider, and within a minute the engine bay was on fire. I got out with burns on my left hand and a cracked rib. The police and the fire brigade came, but by the time the fire was put out the car was finished. The FIR was registered the next day, 15/02/2026, and I was in hospital from the early hours of 15/02/2026 to 20/02/2026."
+            },
+            {
+              "kind": "paragraph",
+              "text": "After I came home I was in pain and could not even hold a phone properly. My son, who handles such things, was abroad. I informed your Company on 25/02/2026, as soon as I was able, and I told your office the reason for the delay. Your surveyor inspected the burnt car and every paper was given. Then on 12/03/2026 you rejected the claim saying I informed you late and a 'spot survey' was not possible. The FIR itself records that the police and the fire brigade came. What would a spot survey have shown that the burnt car itself does not show?"
+            },
+            {
+              "kind": "paragraph",
+              "text": "I have been insured with you since 2023 and paid a premium of over Rs 41,000 this year. Lying in the hospital I kept thinking at least the insurance is there. Now I feel cheated. Your own surveyor's report says the car cannot be economically repaired."
+            },
+            {
+              "kind": "paragraph",
+              "text": "I demand the full IDV of Rs 15,80,000. The Company may take the burnt vehicle. If I am not paid within 15 days of this letter, I will have no option but to approach the consumer court."
+            },
+            {
+              "kind": "signature",
+              "text": "Yours faithfully,\nVikram Singh Rathore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C029-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Private Car Package Policy",
+      "issued_on": "2026-01-07",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional)"
+            },
+            {
+              "kind": "heading",
+              "text": "Schedule of Insurance - Private Car Package Policy"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2601/0019284"
+                ],
+                [
+                  "Previous policy No.",
+                  "PGIL/MOT/2501/0013907"
+                ],
+                [
+                  "Insured",
+                  "Vikram Singh Rathore"
+                ],
+                [
+                  "Address",
+                  "14, Ratanada Enclave, Jodhpur 342011, Rajasthan"
+                ],
+                [
+                  "Period of insurance",
+                  "From 00:00 hrs on 10/01/2026 to midnight of 09/01/2027"
+                ],
+                [
+                  "Insured with the Company since",
+                  "10/01/2023"
+                ],
+                [
+                  "Cover",
+                  "Package Policy: Section I - Own Damage; Section II - Liability to Third Parties; Section III - PA Owner-Driver"
+                ],
+                [
+                  "Registration No.",
+                  "RJ 19 CN 6620"
+                ],
+                [
+                  "Make / Model / Body",
+                  "Corvan Motors Ridgeback XZ / SUV"
+                ],
+                [
+                  "Cubic capacity / Seating",
+                  "2184 cc / 7"
+                ],
+                [
+                  "Year of manufacture",
+                  "2022"
+                ],
+                [
+                  "Chassis No.",
+                  "MZ6SX22H7N4L08812"
+                ],
+                [
+                  "Engine No.",
+                  "H22T-6610493"
+                ],
+                [
+                  "Insured's Declared Value (IDV)",
+                  "Rs 15,80,000"
+                ],
+                [
+                  "Compulsory deductible (IMT 22)",
+                  "Rs 2,000"
+                ],
+                [
+                  "Voluntary deductible (IMT 22A)",
+                  "Nil"
+                ],
+                [
+                  "No Claim Bonus",
+                  "35%"
+                ],
+                [
+                  "Add-on covers",
+                  "None"
+                ],
+                [
+                  "Total premium (incl. GST)",
+                  "Rs 41,372"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Limitations as to use: use only for social, domestic and pleasure purposes and for the insured's business. Driver: any person including the insured, provided he holds an effective driving licence at the time of the accident. This schedule is to be read with the policy wording, conditions and endorsements."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory, Jodhpur Branch\nDate of issue: 07/01/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C029-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Own Damage",
+      "issued_on": "2026-02-25",
+      "issuer": "Vikram Singh Rathore",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Accidental Damage)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Claim No.",
+                  "CLM/M/26/0028861"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2601/0019284"
+                ],
+                [
+                  "Name of insured",
+                  "Vikram Singh Rathore"
+                ],
+                [
+                  "Registration No.",
+                  "RJ 19 CN 6620"
+                ],
+                [
+                  "Chassis No. / Engine No.",
+                  "MZ6SX22H7N4L08812 / H22T-6610493"
+                ],
+                [
+                  "Date and time of accident",
+                  "14/02/2026, about 23:10 hrs"
+                ],
+                [
+                  "Place of accident",
+                  "National highway near Rohat, Pali district"
+                ],
+                [
+                  "Driver at the time",
+                  "Vikram Singh Rathore (self)"
+                ],
+                [
+                  "Driving licence No. / valid till",
+                  "RJ19 20010036552 / 08/07/2030"
+                ],
+                [
+                  "Description of accident",
+                  "A camel came onto the road; I swerved and hit the central divider. The engine bay caught fire and the vehicle was badly burnt"
+                ],
+                [
+                  "Injuries",
+                  "Burns to left hand and rib fracture to self; admitted to Thar Care Hospital, Jodhpur, 15/02/2026 to 20/02/2026"
+                ],
+                [
+                  "Police / fire service",
+                  "Police and fire tender attended; FIR No. 0074/2026, Police Station Rohat West"
+                ],
+                [
+                  "Present location of vehicle",
+                  "Police Station Rohat West yard"
+                ],
+                [
+                  "Date of intimation to Company",
+                  "25/02/2026"
+                ],
+                [
+                  "Reason for delay in intimation",
+                  "Hospitalised and unwell after discharge; informed as soon as able"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "I declare that the above particulars are true and complete to the best of my knowledge."
+            },
+            {
+              "kind": "signature",
+              "text": "Vikram Singh Rathore\nPlace: Jodhpur   Date: 25/02/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C029-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Repudiation of claim CLM/M/26/0028861",
+      "issued_on": "2026-03-12",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Jaipur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Jaipur"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Ref.",
+                  "MCH/JPR/REP/26/0188"
+                ],
+                [
+                  "Date",
+                  "12/03/2026"
+                ],
+                [
+                  "To",
+                  "Mr Vikram Singh Rathore, 14, Ratanada Enclave, Jodhpur 342011"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2601/0019284"
+                ],
+                [
+                  "Claim No.",
+                  "CLM/M/26/0028861"
+                ],
+                [
+                  "Vehicle",
+                  "RJ 19 CN 6620"
+                ],
+                [
+                  "Date of accident",
+                  "14/02/2026"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Sir,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "We refer to your claim for damage to the above vehicle in the accident of 14/02/2026 and to the report of the licensed surveyor, ref. SR/JDH/26/0291 dated 06/03/2026."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Condition 1 of the policy requires notice to be given to the Company in writing immediately upon the occurrence of any accidental loss or damage. The accident took place on 14/02/2026 but was intimated to the Company only on 25/02/2026, eleven days later. By then the vehicle had been removed from the spot and kept in the open, and a spot survey had become impossible. The Company was thereby deprived of the opportunity to verify the circumstances and extent of the loss at the time of the accident."
+            },
+            {
+              "kind": "paragraph",
+              "text": "As the insured has failed to comply with Condition 1, and under Condition 8 due observance of the conditions is a condition precedent to any liability of the Company, the claim is repudiated. Amount payable: Nil."
+            },
+            {
+              "kind": "paragraph",
+              "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, or approach the Insurance Ombudsman or a consumer forum."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nMahendra Bhati\nManager - Motor Claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C029-D05",
+      "type": "fir",
+      "role": "evidence",
+      "title": "First Information Report No. 0074/2026",
+      "issued_on": "2026-02-15",
+      "issuer": "Police Station Rohat West, Pali",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Rajasthan Police - First Information Report (under Section 173 BNSS)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "District / Police Station",
+                  "Pali / Rohat West"
+                ],
+                [
+                  "FIR No. / Date",
+                  "0074/2026 / 15/02/2026"
+                ],
+                [
+                  "Informant",
+                  "SI Ramesh Bishnoi, highway patrol (on driver's statement)"
+                ],
+                [
+                  "Time of registration",
+                  "10:30 hrs"
+                ],
+                [
+                  "Act and section",
+                  "Bharatiya Nyaya Sanhita, 2023 - Section 125(a)"
+                ],
+                [
+                  "Date and time of occurrence",
+                  "14/02/2026, about 23:10 hrs"
+                ],
+                [
+                  "Place of occurrence",
+                  "National highway near Rohat"
+                ],
+                [
+                  "Vehicle",
+                  "SUV RJ 19 CN 6620, chassis MZ6SX22H7N4L08812"
+                ],
+                [
+                  "Driver",
+                  "Vikram Singh Rathore, age 46, Ratanada, Jodhpur; DL No. RJ19 20010036552"
+                ],
+                [
+                  "Injured",
+                  "Driver - burns and chest injury"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Report of the highway patrol: On 14/02/2026 at about 23:10 hrs the SUV RJ 19 CN 6620, travelling towards Pali, swerved to avoid a stray camel that came onto the carriageway and struck the central divider. The engine compartment caught fire. The highway patrol and a fire tender from Rohat reached the spot; the fire was put out at about 23:55 hrs, by which time the front portion and cabin were extensively burnt. The driver was sent by ambulance to Thar Care Hospital, Jodhpur, reaching after midnight. No other vehicle was involved. The burnt vehicle was removed by crane to the police station yard. The FIR is registered on 15/02/2026 after the driver was questioned at the hospital."
+            },
+            {
+              "kind": "signature",
+              "text": "SI Bhanwar Lal Choudhary\nPolice Station Rohat West, Pali\n(Seal)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C029-D06",
+      "type": "driving_licence",
+      "role": "evidence",
+      "title": "Driving Licence RJ19 20010036552",
+      "issued_on": "2020-07-02",
+      "issuer": "Licensing Authority, RTO Jodhpur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Union of India - Driving Licence (Rajasthan)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "DL No.",
+                  "RJ19 20010036552"
+                ],
+                [
+                  "Name",
+                  "Vikram Singh Rathore"
+                ],
+                [
+                  "Date of birth",
+                  "09/07/1979"
+                ],
+                [
+                  "Address",
+                  "14, Ratanada Enclave, Jodhpur 342011"
+                ],
+                [
+                  "Date of first issue",
+                  "16/05/2001"
+                ],
+                [
+                  "Date of issue (renewal)",
+                  "02/07/2020"
+                ],
+                [
+                  "Class of vehicle",
+                  "LMV (non-transport), MCWG"
+                ],
+                [
+                  "Validity (non-transport)",
+                  "Up to 08/07/2030"
+                ],
+                [
+                  "Endorsements / disqualification",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Licensing Authority, RTO Jodhpur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C029-D07",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - RJ 19 CN 6620",
+      "issued_on": "2023-01-10",
+      "issuer": "Regional Transport Office, Jodhpur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Government of Rajasthan - Certificate of Registration"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Registration No.",
+                  "RJ 19 CN 6620"
+                ],
+                [
+                  "Date of first registration",
+                  "10/01/2023"
+                ],
+                [
+                  "Registration valid up to",
+                  "09/01/2038"
+                ],
+                [
+                  "Registered owner",
+                  "Vikram Singh Rathore"
+                ],
+                [
+                  "Address",
+                  "14, Ratanada Enclave, Jodhpur 342011"
+                ],
+                [
+                  "Vehicle class",
+                  "Motor Car (LMV), non-transport"
+                ],
+                [
+                  "Maker / Model",
+                  "Corvan Motors / Ridgeback XZ"
+                ],
+                [
+                  "Body type / Colour",
+                  "SUV / Black"
+                ],
+                [
+                  "Month and year of manufacture",
+                  "11/2022"
+                ],
+                [
+                  "Fuel",
+                  "Diesel"
+                ],
+                [
+                  "Cubic capacity",
+                  "2184 cc"
+                ],
+                [
+                  "Seating capacity",
+                  "7"
+                ],
+                [
+                  "Chassis No.",
+                  "MZ6SX22H7N4L08812"
+                ],
+                [
+                  "Engine No.",
+                  "H22T-6610493"
+                ],
+                [
+                  "Hypothecated to",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Registering Authority, RTO Jodhpur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C029-D08",
+      "type": "survey_report",
+      "role": "evidence",
+      "title": "Motor Survey and Loss Assessment Report SR/JDH/26/0291",
+      "issued_on": "2026-03-06",
+      "issuer": "Marwar Surveyors and Loss Assessors, Jodhpur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Marwar Surveyors and Loss Assessors - Final Survey Report (Own Damage)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Report ref. / date",
+                  "SR/JDH/26/0291 / 06/03/2026"
+                ],
+                [
+                  "Surveyor",
+                  "Naresh Purohit, IRDAI licence SLA/JDH/0233 (motor)"
+                ],
+                [
+                  "Appointed on",
+                  "25/02/2026"
+                ],
+                [
+                  "Inspected",
+                  "26/02/2026 at Police Station Rohat West yard; 02/03/2026 at a repairer's workshop, Jodhpur, after retrieval"
+                ],
+                [
+                  "Claim No. / Policy No.",
+                  "CLM/M/26/0028861 / PGIL/MOT/2601/0019284"
+                ],
+                [
+                  "Vehicle",
+                  "RJ 19 CN 6620, 2184 cc, chassis MZ6SX22H7N4L08812, engine H22T-6610493"
+                ],
+                [
+                  "Date of first registration / age on loss",
+                  "10/01/2023 / 3 years 1 month"
+                ],
+                [
+                  "Date of accident",
+                  "14/02/2026"
+                ],
+                [
+                  "Driver / DL",
+                  "Vikram Singh Rathore / RJ19 20010036552, valid to 08/07/2030"
+                ],
+                [
+                  "IDV as per schedule",
+                  "Rs 15,80,000"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Cause of loss: Impact with the central divider followed by fire in the engine compartment. A spot survey was not possible as intimation was received on 25/02/2026. The cause was verified from FIR No. 0074/2026, which records the attendance of the highway patrol and the fire tender, and from the impact and burn pattern on the vehicle. Damage is consistent with the stated cause. No sign of any fire source other than the impact was found."
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Repair assessment",
+                "Assessed (Rs)",
+                "Depreciation",
+                "Net (Rs)"
+              ],
+              "rows": [
+                [
+                  "Metal parts (incl. engine, body shell, wiring)",
+                  "12,00,000",
+                  "25% = 3,00,000",
+                  "9,00,000"
+                ],
+                [
+                  "Rubber, nylon and plastic parts",
+                  "2,40,000",
+                  "50% = 1,20,000",
+                  "1,20,000"
+                ],
+                [
+                  "Glass parts",
+                  "60,000",
+                  "Nil",
+                  "60,000"
+                ],
+                [
+                  "Labour",
+                  "1,25,000",
+                  "Nil",
+                  "1,25,000"
+                ],
+                [
+                  "Painting (consolidated; material 25% = 10,000)",
+                  "40,000",
+                  "50% on material = 5,000",
+                  "35,000"
+                ],
+                [
+                  "Repair cost after depreciation",
+                  "16,65,000",
+                  "4,25,000",
+                  "12,40,000"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Total loss evaluation - SR/JDH/26/0291"
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Item",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Crane retrieval from Police Station Rohat West yard and transport to Jodhpur",
+                  "18,000"
+                ],
+                [
+                  "Repair cost after depreciation",
+                  "12,40,000"
+                ],
+                [
+                  "Retrieval plus repair (before deductible)",
+                  "12,58,000"
+                ],
+                [
+                  "75% of IDV of 15,80,000",
+                  "11,85,000"
+                ],
+                [
+                  "Salvage (wreck) value in burnt condition, as assessed",
+                  "1,45,000"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "As retrieval plus repair cost exceeds 75% of the IDV, the vehicle cannot be economically repaired and is recommended to be treated as a constructive total loss, subject to admissibility."
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Settlement basis",
+                "Calculation",
+                "Net (Rs)"
+              ],
+              "rows": [
+                [
+                  "Salvage taken over by the insurer",
+                  "15,80,000 less deductible 2,000",
+                  "15,78,000"
+                ],
+                [
+                  "Salvage retained by the insured",
+                  "15,80,000 less salvage 1,45,000 less deductible 2,000",
+                  "14,33,000"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Settlement basis to be decided as per policy terms. A salvage buyer has orally offered Rs 1,45,000 for the wreck, open for 30 days. Admissibility is left to the Company, as intimation was delayed."
+            },
+            {
+              "kind": "signature",
+              "text": "Naresh Purohit\nLicensed Surveyor and Loss Assessor, Marwar Surveyors and Loss Assessors"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "doc_id": "C029-D02",
+      "page": 1,
+      "fact": "Policy period 10/01/2026 to 09/01/2027 under Section I; IDV Rs 15,80,000; compulsory deductible Rs 2,000"
+    },
+    {
+      "doc_id": "C029-D05",
+      "page": 1,
+      "fact": "Accident with fire at 23:10 on 14/02/2026 attended by police and fire tender; FIR 0074/2026 registered 15/02/2026"
+    },
+    {
+      "doc_id": "C029-D03",
+      "page": 1,
+      "fact": "Intimation on 25/02/2026, with hospitalisation 15/02/2026 to 20/02/2026 given as the reason for delay"
+    },
+    {
+      "doc_id": "C029-D08",
+      "page": 2,
+      "fact": "Retrieval Rs 18,000 plus repair after depreciation Rs 12,40,000 = Rs 12,58,000, above 75% of IDV (Rs 11,85,000); wreck value Rs 1,45,000; settlement options Rs 15,78,000 and Rs 14,33,000"
+    },
+    {
+      "doc_id": "C029-D04",
+      "page": 1,
+      "fact": "Decision of 12/03/2026 repudiated the claim under Condition 1 for late intimation"
+    },
+    {
+      "doc_id": "C029-D01",
+      "page": 1,
+      "fact": "Complaint of 25/03/2026 demands IDV Rs 15,80,000 and states an intention to approach the consumer court if not paid within 15 days"
+    }
+  ]
+}

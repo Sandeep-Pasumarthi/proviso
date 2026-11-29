@@ -1,0 +1,257 @@
+{
+  "case_id": "C012",
+  "identifiers": {
+    "policy_number": "PGIL/HAS/2401/0457812",
+    "claim_number": "CLM/H/24/0098341",
+    "hospital_uhid": "ACI-00783215",
+    "ip_number": "24/IP/11902",
+    "bill_number": "ACI/B/24/05518",
+    "preauth_reference": "ACI/PA/24/03317",
+    "hospital_registration": "TNCE/CHN/2018/01164",
+    "neft_utr": "PGIN24124003682",
+    "stent_lot": "DES-L7731-0925",
+    "icd10_code": "I21.0",
+    "procedure_code": "36.07"
+  },
+  "realism": [],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C012-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against deduction of stent cost",
+      "issued_on": "2024-05-15",
+      "issuer": "Venkatesh Iyer",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "fields", "rows": [
+              ["To", "The Grievance Redressal Officer, Proviso General Insurance Ltd (fictional), Anna Salai, Chennai 600002"],
+              ["From", "Venkatesh Iyer, 14/7, 2nd Main Road, Gandhi Nagar, Adyar, Chennai 600020"],
+              ["Date", "15/05/2024"],
+              ["Policy No.", "PGIL/HAS/2401/0457812"],
+              ["Claim No.", "CLM/H/24/0098341"],
+              ["Hospital UHID / IP No.", "ACI-00783215 / 24/IP/11902"],
+              ["Hospital bill No.", "ACI/B/24/05518"]
+            ]},
+            {"kind": "heading", "text": "Subject: Wrongful deduction of Rs 68,000 (stent cost) from claim no. CLM/H/24/0098341"},
+            {"kind": "paragraph", "text": "Dear Sir/Madam,"},
+            {"kind": "paragraph", "text": "In the early hours of 02/04/2024 I suffered a heart attack and was rushed to Adyar Cardiac Institute, Chennai, where I was admitted under UHID ACI-00783215, IP no. 24/IP/11902. The doctors diagnosed an acute anterior-wall myocardial infarction (ICD-10 I21.0) and did an emergency angioplasty the same morning, putting one drug-eluting stent in my LAD artery (procedure code 36.07). The cath lab staff told my son the stent lot number was DES-L7731-0925. I was discharged on 06/04/2024. I have never had any heart problem before this."},
+            {"kind": "paragraph", "text": "The total hospital bill no. ACI/B/24/05518 was Rs 2,40,000, which my family paid at discharge. I submitted my claim for Rs 2,40,000 at your Chennai office on 22/04/2024. By your letter dated 03/05/2024 you paid only Rs 1,60,550, credited by NEFT (UTR PGIN24124003682), and disallowed Rs 68,000 \"for want of implant invoice and sticker\"."},
+            {"kind": "paragraph", "text": "I do not dispute the Rs 3,000 cut for food, laundry and such items, or the 5% co-payment. But the stent is the very treatment that saved my life. The hospital bill clearly shows the implant inside the line \"Cath lab consumables and implant\" of Rs 1,42,000, and the hospital's estimate sent to you with the pre-authorisation request (ref. ACI/PA/24/03317) priced the stent at Rs 68,000. Nobody from your office told me before the settlement that any paper was short. A sticker is a hospital formality; I cannot be punished for it."},
+            {"kind": "paragraph", "text": "I therefore request you to pay the stent cost of Rs 68,000 that was disallowed. If I do not get a proper reply, I will approach the Insurance Ombudsman, Chennai."},
+            {"kind": "paragraph", "text": "Enclosures: copy of your settlement letter dated 03/05/2024; copy of hospital bill no. ACI/B/24/05518."},
+            {"kind": "signature", "text": "Venkatesh Iyer | 14/7, 2nd Main Road, Gandhi Nagar, Adyar, Chennai 600020 | Mobile: 98XXXXXX15"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C012-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy",
+      "issued_on": "2024-01-11",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Policy Schedule"},
+            {"kind": "paragraph", "text": "Arogya Sanjeevani Policy - Individual. This schedule forms part of the policy and must be read together with the policy wording."},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGIL/HAS/2401/0457812"],
+              ["Policyholder", "Venkatesh Iyer"],
+              ["Address", "14/7, 2nd Main Road, Gandhi Nagar, Adyar, Chennai 600020"],
+              ["Policy period", "From 00:00 hrs of 15/01/2024 to midnight of 14/01/2025"],
+              ["Continuous cover since", "15/01/2021"],
+              ["Sum insured", "Rs 5,00,000"],
+              ["Sum insured history", "Rs 5,00,000 since 15/01/2021 (no change)"],
+              ["Cumulative bonus", "Nil"],
+              ["Co-payment", "5% on every claim"],
+              ["Servicing office", "Chennai Anna Salai Branch"],
+              ["Premium received", "Rs 24,380 on 11/01/2024"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Gender", "Age", "Sum insured", "Declared pre-existing conditions"], "rows": [
+              ["Venkatesh Iyer", "Self", "Male", "63", "Rs 5,00,000", "None"]
+            ]},
+            {"kind": "note", "text": "Renewal of the previous policy without break. Claims are payable subject to the terms, conditions, limits and exclusions of the policy wording."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional) - Authorised Signatory, Chennai, 11/01/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C012-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement (Part A)",
+      "issued_on": "2024-04-22",
+      "issuer": "Venkatesh Iyer",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM/H/24/0098341"],
+              ["Policy No.", "PGIL/HAS/2401/0457812"],
+              ["Name of insured patient", "Venkatesh Iyer, Male, 63 years"],
+              ["Claim intimated on", "02/04/2024 (by hospital, with pre-authorisation request ACI/PA/24/03317)"],
+              ["Cashless", "Not utilised; final bill paid by family at discharge"],
+              ["Hospital", "Adyar Cardiac Institute, Chennai (Regn. No. TNCE/CHN/2018/01164)"],
+              ["UHID / IP No.", "ACI-00783215 / 24/IP/11902"],
+              ["Date and time of admission", "02/04/2024, 03:40"],
+              ["Date and time of discharge", "06/04/2024, 11:30"],
+              ["Type of admission", "Emergency"],
+              ["Diagnosis", "Acute anterior-wall STEMI (ICD-10 I21.0)"],
+              ["Procedure", "Primary PTCA with one drug-eluting stent to LAD (ICD-9-CM 36.07); stent lot DES-L7731-0925 (as informed by cath lab)"],
+              ["Previous claims in current policy year", "None"]
+            ]},
+            {"kind": "table", "columns": ["Expense", "Bill No.", "Amount"], "rows": [
+              ["Hospital final bill", "ACI/B/24/05518", "Rs 2,40,000"],
+              ["Pre-hospitalisation expenses", "-", "Rs 0"],
+              ["Post-hospitalisation expenses", "-", "Rs 0"],
+              ["Total amount claimed", "", "Rs 2,40,000"]
+            ]},
+            {"kind": "paragraph", "text": "Documents enclosed: (1) this claim form; (2) final bill no. ACI/B/24/05518 (scanned copy); (3) discharge summary."},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given in this form is true and correct to the best of my knowledge and I authorise the Company and its representatives to obtain my medical records from the hospital."},
+            {"kind": "signature", "text": "Venkatesh Iyer, Chennai, 22/04/2024"},
+            {"kind": "note", "text": "Office use: claim form with the documents listed above received at Chennai Anna Salai Branch on 22/04/2024."}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C012-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Settlement of claim CLM/H/24/0098341",
+      "issued_on": "2024-05-03",
+      "issuer": "Proviso General Insurance Ltd (fictional) - Health Claims Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claims Department, Chennai"},
+            {"kind": "fields", "rows": [
+              ["Date", "03/05/2024"],
+              ["To", "Mr Venkatesh Iyer, 14/7, 2nd Main Road, Gandhi Nagar, Adyar, Chennai 600020"],
+              ["Policy No.", "PGIL/HAS/2401/0457812"],
+              ["Claim No.", "CLM/H/24/0098341"],
+              ["Hospital / period", "Adyar Cardiac Institute, 02/04/2024 to 06/04/2024"],
+              ["UHID / IP No.", "ACI-00783215 / 24/IP/11902"],
+              ["Bill No.", "ACI/B/24/05518"]
+            ]},
+            {"kind": "heading", "text": "Subject: Settlement of your reimbursement claim"},
+            {"kind": "paragraph", "text": "Dear Sir, your claim for Rs 2,40,000 received on 22/04/2024 has been assessed. Items listed in List I of Annexure-A, amounting to Rs 3,000, are not payable under Clause 4.7."},
+            {"kind": "paragraph", "text": "Bill no. ACI/B/24/05518 shows a single line \"Cath lab consumables and implant\" of Rs 1,42,000. Clause 9.2 (ix) requires the Sticker/Invoice of the Implants to support the claim, and neither was submitted. The estimate sent by the hospital with pre-authorisation request ACI/PA/24/03317 dated 02/04/2024 priced the drug-eluting stent at Rs 68,000. That amount is therefore disallowed for want of implant invoice and sticker, and the rest of the line, Rs 74,000, is allowed. A co-payment of 5% has been deducted under Clause 9.3."},
+            {"kind": "table", "columns": ["Particulars", "Amount (Rs)"], "rows": [
+              ["Amount claimed", "2,40,000"],
+              ["Less: non-payable items, List I of Annexure-A (Clause 4.7)", "3,000"],
+              ["Less: implant cost disallowed for want of implant invoice and sticker (Clause 9.2 (ix))", "68,000"],
+              ["Admissible amount", "1,69,000"],
+              ["Less: co-payment 5% (Clause 9.3)", "8,450"],
+              ["Amount payable", "1,60,550"]
+            ]},
+            {"kind": "paragraph", "text": "Rs 1,60,550 has been credited to your registered bank account by NEFT on 03/05/2024, UTR PGIN24124003682, in full and final settlement of this claim."},
+            {"kind": "paragraph", "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, Chennai, quoting the claim number, and thereafter approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Manager - Health Claims, Proviso General Insurance Ltd (fictional), Chennai"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C012-D05",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Discharge Summary",
+      "issued_on": "2024-04-06",
+      "issuer": "Adyar Cardiac Institute, Chennai",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Adyar Cardiac Institute, Chennai (Clinical Establishment Regn. No. TNCE/CHN/2018/01164) - Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Venkatesh Iyer, Male, 63 years"],
+              ["UHID / IP No.", "ACI-00783215 / 24/IP/11902"],
+              ["Date and time of admission", "02/04/2024, 03:40 (via Emergency)"],
+              ["Date and time of discharge", "06/04/2024, 11:30"],
+              ["Unit", "Coronary Care Unit 02/04/2024 to 04/04/2024; single room ward 04/04/2024 to 06/04/2024"],
+              ["Treating consultant", "Dr R. Srinivasan, DM (Cardiology), Interventional Cardiologist"],
+              ["Final diagnosis", "Acute anterior-wall ST-elevation myocardial infarction (ICD-10 I21.0)"],
+              ["Procedure", "Primary PTCA to proximal LAD with one drug-eluting stent (ICD-9-CM 36.07) on 02/04/2024"]
+            ]},
+            {"kind": "paragraph", "text": "Presenting complaints: sudden central chest pain radiating to the left arm with sweating since 01:30 on 02/04/2024. On arrival: pulse 104/min, BP 110/70 mmHg, SpO2 95% on room air. ECG: ST elevation in V1-V5."},
+            {"kind": "paragraph", "text": "Past history: no known diabetes or hypertension. No previous cardiac illness, chest pain or cardiac evaluation. No previous hospitalisation. Non-smoker."},
+            {"kind": "paragraph", "text": "Investigations: Troponin I 18.6 ng/mL (elevated). Lipid profile: LDL 148 mg/dL. HbA1c 5.6%. Renal and liver function normal. 2D Echo: regional wall motion abnormality of LAD territory, LVEF 45%."},
+            {"kind": "paragraph", "text": "Procedure: emergency coronary angiography via right radial route showed a 99% thrombotic occlusion of the proximal LAD; other vessels without significant disease. Primary PTCA performed and one drug-eluting stent implanted to proximal LAD with TIMI III flow. No complications."},
+            {"kind": "paragraph", "text": "Course: monitored in CCU for 48 hours on dual antiplatelets, anticoagulation and statin. Pain-free and haemodynamically stable; shifted to ward on 04/04/2024 and mobilised."},
+            {"kind": "paragraph", "text": "Condition at discharge: stable. Advice: Tab Aspirin 75 mg OD, Tab Ticagrelor 90 mg BD, Tab Atorvastatin 80 mg HS, Tab Metoprolol 25 mg BD, Tab Ramipril 2.5 mg OD; low-fat diet; review in cardiology OPD after 1 week."},
+            {"kind": "signature", "text": "Dr R. Srinivasan, Consultant Interventional Cardiologist, Adyar Cardiac Institute, 06/04/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C012-D06",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final Hospital Bill",
+      "issued_on": "2024-04-06",
+      "issuer": "Adyar Cardiac Institute, Chennai",
+      "scanned": true,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Adyar Cardiac Institute, Chennai (Regn. No. TNCE/CHN/2018/01164) - Final Bill (Inpatient)"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "ACI/B/24/05518"],
+              ["Bill date", "06/04/2024"],
+              ["Patient", "Venkatesh Iyer, Male, 63 years"],
+              ["UHID / IP No.", "ACI-00783215 / 24/IP/11902"],
+              ["Admission / discharge", "02/04/2024 03:40 / 06/04/2024 11:30"],
+              ["Payer", "Self (pre-auth ref. ACI/PA/24/03317, cashless not utilised)"]
+            ]},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty", "Rate (Rs)", "Amount (Rs)"], "rows": [
+              ["1", "Coronary Care Unit (bed, nursing, monitoring) 02/04/2024-04/04/2024", "2 days", "9,500", "19,000"],
+              ["2", "Single room (bed, boarding, nursing) 04/04/2024-06/04/2024", "2 days", "4,500", "9,000"],
+              ["3", "Interventional cardiologist - primary PTCA professional fee", "1", "12,000", "12,000"],
+              ["4", "Consultant cardiologist visits", "6", "1,000", "6,000"],
+              ["5", "Cath lab charges - coronary angiography and PTCA", "1", "15,000", "15,000"],
+              ["6", "Cath lab consumables and implant", "1", "-", "1,42,000"],
+              ["7", "Cardiac markers (Troponin I, CK-MB), serial", "-", "-", "4,800"],
+              ["8", "CBC, RFT, LFT, lipid profile, HbA1c, electrolytes", "-", "-", "5,200"],
+              ["9", "2D Echocardiography", "1", "2,500", "2,500"],
+              ["10", "ECG (serial)", "8", "250", "2,000"],
+              ["11", "Chest X-ray", "1", "600", "600"],
+              ["12", "Pharmacy: injectable drugs", "-", "-", "13,400"],
+              ["13", "Pharmacy: oral medicines", "-", "-", "5,500"],
+              ["14", "Food charges other than patient's diet (attendant)", "-", "-", "1,400"],
+              ["15", "Laundry charges", "-", "-", "600"],
+              ["16", "Mineral water", "-", "-", "400"],
+              ["17", "Telephone charges", "-", "-", "300"],
+              ["18", "Certificate charges", "1", "300", "300"],
+              ["", "Total", "", "", "2,40,000"]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Amount received / balance", "Rs 2,40,000 on 06/04/2024 / Rs 0"]
+            ]},
+            {"kind": "signature", "text": "Billing Executive, Adyar Cardiac Institute, 06/04/2024"}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C012-D02", "page": 1, "fact": "Policy period 15/01/2024 to 14/01/2025; continuous cover since 15/01/2021; sum insured Rs 5,00,000; co-payment 5% on every claim; declared conditions None"},
+    {"doc_id": "C012-D05", "page": 1, "fact": "Admitted 02/04/2024 03:40, discharged 06/04/2024 11:30; acute anterior-wall STEMI I21.0; primary PTCA with one drug-eluting stent to LAD (36.07); no earlier cardiac history; stent identity and price not stated"},
+    {"doc_id": "C012-D06", "page": 1, "fact": "Scanned bill ACI/B/24/05518 totals Rs 2,40,000; CCU 2 days x Rs 9,500 and room 2 days x Rs 4,500; one lumped line 'Cath lab consumables and implant' Rs 1,42,000 with no break-up; also bills attendant food Rs 1,400, laundry Rs 600, mineral water Rs 400, telephone Rs 300 and certificate charges Rs 300 (Rs 3,000 in all)"},
+    {"doc_id": "C012-D03", "page": 1, "fact": "Claim for Rs 2,40,000 received 22/04/2024; documents enclosed list has no implant invoice or sticker"},
+    {"doc_id": "C012-D04", "page": 1, "fact": "Decision 03/05/2024: Rs 2,40,000 less Rs 3,000 non-payables less Rs 68,000 disallowed for want of implant invoice and sticker (pre-auth estimate ACI/PA/24/03317) = Rs 1,69,000; less 5% co-pay Rs 8,450; paid Rs 1,60,550"},
+    {"doc_id": "C012-D01", "page": 1, "fact": "Complaint dated 15/05/2024 accepts the non-payables and co-payment and demands the disallowed stent cost of Rs 68,000"}
+  ]
+}

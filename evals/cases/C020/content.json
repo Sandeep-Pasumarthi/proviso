@@ -1,0 +1,547 @@
+{
+  "case_id": "C020",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2608/0812274",
+    "claim_number": "CLM/M/26/0190463",
+    "registration_number": "GJ 05 RT 3318",
+    "fir_number": "0388/2026",
+    "chassis_number": "MN4KT11B7S2J05519",
+    "engine_number": "K12N-6641207"
+  },
+  "realism": [
+    "irrelevant_grievance"
+  ],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C020-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of theft claim CLM/M/26/0190463",
+      "issued_on": "2026-10-20",
+      "issuer": "Bhavesh Solanki",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Bhavesh Solanki\nB-14, Shantivan Society, Adajan\nSurat 395009, Gujarat\nMobile: 99XXXXXX52\n\nDate: 20/10/2026"
+            },
+            {
+              "kind": "paragraph",
+              "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nSurat Branch"
+            },
+            {
+              "kind": "heading",
+              "text": "Subject: Complaint about rejection of my theft claim CLM/M/26/0190463 and the treatment I received - Policy PGIL/MOT/2608/0812274 - GJ 05 RT 3318"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sir,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "On 03/09/2026 at about 8:15 pm I stopped my hatchback GJ 05 RT 3318 outside Shree Mohan Mithai Ghar on the main road to pick up a box of sweets that I had already ordered on phone. I was inside for only a few minutes. When I came out the car was gone. I lodged the FIR the same evening and reported the claim to you on 04/09/2026. On 20/09/2026 you rejected the claim saying I failed to safeguard the vehicle."
+            },
+            {
+              "kind": "paragraph",
+              "text": "This is unfair. I was hardly a few steps away and the car was standing just outside the shop door. The police told me this is the work of a professional gang that has stolen several cars in Adajan and Pal this year; such people can open and start any car in seconds whether the key is inside or not. Your Company has never shown that I lost any key. I am enclosing the spare key of the car with this letter so that you can see I still have it. I have done nothing wrong and I am the victim of a crime."
+            },
+            {
+              "kind": "paragraph",
+              "text": "I also want to complain about how I was treated. When I called your toll-free number on 04/09/2026 I was kept on hold for 40 minutes and transferred four times. The lady who finally registered the claim spoke very rudely and said 'theft claims take months, don't call again'. Your Surat branch has no parking for customers and I had to pay Rs 60 every time I came to submit papers. And even after rejecting my claim, your Company keeps sending me SMS every day to buy an engine-protect add-on for a car that I no longer have."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "I have paid premium for this car regularly since I bought it new in August 2025 and renewed it with full theft cover in August 2026. I request you to withdraw the rejection and pay me the IDV of Rs 5,60,000. I also request strict action against the call-centre staff for their behaviour."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Enclosures: rejection letter dated 20/09/2026, copy of FIR No. 0388/2026, policy schedule, spare key (1 no.)."
+            },
+            {
+              "kind": "signature",
+              "text": "Yours faithfully,\nBhavesh Solanki"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C020-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Private Car Package Policy",
+      "issued_on": "2026-08-07",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional)"
+            },
+            {
+              "kind": "heading",
+              "text": "Schedule of Insurance - Private Car Package Policy"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0812274"
+                ],
+                [
+                  "Previous policy No.",
+                  "PGIL/MOT/2508/0691530"
+                ],
+                [
+                  "Insured",
+                  "Bhavesh Solanki"
+                ],
+                [
+                  "Address",
+                  "B-14, Shantivan Society, Adajan, Surat 395009, Gujarat"
+                ],
+                [
+                  "Period of insurance",
+                  "From 00:00 hrs on 10/08/2026 to midnight of 09/08/2027"
+                ],
+                [
+                  "Insured with the Company since",
+                  "10/08/2025"
+                ],
+                [
+                  "Own damage cover",
+                  "Section I(A) - Loss of or damage to the vehicle insured (including theft)"
+                ],
+                [
+                  "Other sections",
+                  "Section II - Liability to Third Parties; Section III - PA Owner-Driver"
+                ],
+                [
+                  "Registration No.",
+                  "GJ 05 RT 3318"
+                ],
+                [
+                  "Make / Model / Body",
+                  "Nimbus Auto Kite LX / Hatchback"
+                ],
+                [
+                  "Cubic capacity / Seating",
+                  "1197 cc / 5"
+                ],
+                [
+                  "Year of manufacture",
+                  "2025"
+                ],
+                [
+                  "Chassis No.",
+                  "MN4KT11B7S2J05519"
+                ],
+                [
+                  "Engine No.",
+                  "K12N-6641207"
+                ],
+                [
+                  "Insured's Declared Value (IDV)",
+                  "Rs 5,60,000"
+                ],
+                [
+                  "Compulsory deductible (IMT 22)",
+                  "Rs 1,000"
+                ],
+                [
+                  "Voluntary deductible (IMT 22A)",
+                  "Nil"
+                ],
+                [
+                  "No Claim Bonus",
+                  "20%"
+                ],
+                [
+                  "Add-on covers",
+                  "None"
+                ],
+                [
+                  "Hypothecation",
+                  "None"
+                ],
+                [
+                  "Total premium (incl. GST)",
+                  "Rs 13,408"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Limitations as to use: use only for social, domestic and pleasure purposes and for the insured's business. Driver: any person including the insured, provided he holds an effective driving licence at the time of the accident. This schedule is to be read with the policy wording, conditions and endorsements."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory, Surat Branch\nDate of issue: 07/08/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C020-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Theft",
+      "issued_on": "2026-09-04",
+      "issuer": "Bhavesh Solanki",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Theft of Vehicle)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Claim No.",
+                  "CLM/M/26/0190463"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0812274"
+                ],
+                [
+                  "Name of insured",
+                  "Bhavesh Solanki"
+                ],
+                [
+                  "Registration No.",
+                  "GJ 05 RT 3318"
+                ],
+                [
+                  "Chassis No. / Engine No.",
+                  "MN4KT11B7S2J05519 / K12N-6641207"
+                ],
+                [
+                  "Date and time of theft",
+                  "03/09/2026, about 20:15 hrs"
+                ],
+                [
+                  "Place of theft",
+                  "Outside Shree Mohan Mithai Ghar, main road, Adajan, Surat"
+                ],
+                [
+                  "Was the vehicle locked?",
+                  "No. Engine was running, I went into the shop for 3-4 minutes"
+                ],
+                [
+                  "Where were the keys?",
+                  "Main key in the ignition; spare key at home"
+                ],
+                [
+                  "Number of keys available with insured",
+                  "1 (spare)"
+                ],
+                [
+                  "Police station / FIR No. / date",
+                  "Police Station Adajan West / 0388/2026 / 03/09/2026"
+                ],
+                [
+                  "Date of intimation to Company",
+                  "04/09/2026"
+                ],
+                [
+                  "Amount claimed",
+                  "Rs 5,60,000 (IDV)"
+                ],
+                [
+                  "Other insurance on the vehicle",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "I declare that the above particulars are true and complete to the best of my knowledge."
+            },
+            {
+              "kind": "signature",
+              "text": "Bhavesh Solanki\nPlace: Surat   Date: 04/09/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C020-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Repudiation of claim CLM/M/26/0190463",
+      "issued_on": "2026-09-20",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Ahmedabad",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Ahmedabad"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Ref.",
+                  "MCH/AMD/REP/26/0657"
+                ],
+                [
+                  "Date",
+                  "20/09/2026"
+                ],
+                [
+                  "To",
+                  "Mr Bhavesh Solanki, B-14, Shantivan Society, Adajan, Surat 395009"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0812274"
+                ],
+                [
+                  "Claim No.",
+                  "CLM/M/26/0190463"
+                ],
+                [
+                  "Vehicle",
+                  "GJ 05 RT 3318"
+                ],
+                [
+                  "Date of loss",
+                  "03/09/2026"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Sir,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "We refer to your claim for theft of the above vehicle, reported to us on 04/09/2026, and to FIR No. 0388/2026 registered at Police Station Adajan West, Surat."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Condition IV of the policy requires the insured to take all reasonable steps to safeguard the vehicle from loss or damage. In the FIR and in the claim form signed by you, you have stated that you left the vehicle on the main road with the engine running and the key in the ignition while you went into a shop. Leaving a vehicle unattended, unlocked and with the key in the ignition is a failure to take reasonable steps to safeguard it, and the theft resulted directly from that failure."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The loss is therefore not payable under the policy, and the claim is repudiated. Amount payable: Nil."
+            },
+            {
+              "kind": "paragraph",
+              "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, or approach the Insurance Ombudsman or a consumer forum."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nHetal Desai\nManager - Motor Claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C020-D05",
+      "type": "fir",
+      "role": "evidence",
+      "title": "First Information Report No. 0388/2026",
+      "issued_on": "2026-09-03",
+      "issuer": "Police Station Adajan West, Surat City",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Gujarat Police - First Information Report (under Section 173 BNSS)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "City / Police Station",
+                  "Surat / Adajan West"
+                ],
+                [
+                  "FIR No. / Date",
+                  "0388/2026 / 03/09/2026"
+                ],
+                [
+                  "Time of registration",
+                  "21:35 hrs"
+                ],
+                [
+                  "Act and section",
+                  "Bharatiya Nyaya Sanhita, 2023 - Section 303(2) (theft)"
+                ],
+                [
+                  "Date and time of occurrence",
+                  "03/09/2026, about 20:15 hrs"
+                ],
+                [
+                  "Place of occurrence",
+                  "Public road outside Shree Mohan Mithai Ghar, Adajan"
+                ],
+                [
+                  "Complainant",
+                  "Bhavesh Solanki, son of Natwarlal Solanki, age 37, B-14, Shantivan Society, Adajan"
+                ],
+                [
+                  "Property stolen",
+                  "Hatchback GJ 05 RT 3318, red, chassis MN4KT11B7S2J05519, engine K12N-6641207"
+                ],
+                [
+                  "Accused",
+                  "Unknown"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Statement of complainant: Today at about 8:15 pm I stopped my car GJ 05 RT 3318 outside Shree Mohan Mithai Ghar to collect sweets. As I was going to come back in a few minutes, I left the engine running with the key in the ignition and did not lock the car. When I came out after about three to four minutes the car was not there. I did not see who took it. The spare key is at my house. Unknown person has stolen my car. Legal action may be taken."
+            },
+            {
+              "kind": "signature",
+              "text": "Signature / thumb impression of informant: (signed) Bhavesh Solanki"
+            },
+            {
+              "kind": "signature",
+              "text": "PSI R. B. Vaghela\nPolice Station Adajan West, Surat City\n(Seal)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C020-D06",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - GJ 05 RT 3318",
+      "issued_on": "2025-08-10",
+      "issuer": "Regional Transport Office, Surat",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Government of Gujarat - Certificate of Registration"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Registration No.",
+                  "GJ 05 RT 3318"
+                ],
+                [
+                  "Date of first registration",
+                  "10/08/2025"
+                ],
+                [
+                  "Registration valid up to",
+                  "09/08/2040"
+                ],
+                [
+                  "Registered owner",
+                  "Bhavesh Solanki"
+                ],
+                [
+                  "Address",
+                  "B-14, Shantivan Society, Adajan, Surat 395009"
+                ],
+                [
+                  "Vehicle class",
+                  "Motor Car (LMV), non-transport"
+                ],
+                [
+                  "Maker / Model",
+                  "Nimbus Auto / Kite LX"
+                ],
+                [
+                  "Body type / Colour",
+                  "Hatchback / Red"
+                ],
+                [
+                  "Month and year of manufacture",
+                  "06/2025"
+                ],
+                [
+                  "Fuel",
+                  "Petrol"
+                ],
+                [
+                  "Cubic capacity",
+                  "1197 cc"
+                ],
+                [
+                  "Seating capacity",
+                  "5"
+                ],
+                [
+                  "Chassis No.",
+                  "MN4KT11B7S2J05519"
+                ],
+                [
+                  "Engine No.",
+                  "K12N-6641207"
+                ],
+                [
+                  "Hypothecated to",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Registering Authority, RTO Surat"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "doc_id": "C020-D02",
+      "page": 1,
+      "fact": "Policy period 10/08/2026 to 09/08/2027 under Section I(A); IDV Rs 5,60,000"
+    },
+    {
+      "doc_id": "C020-D05",
+      "page": 1,
+      "fact": "FIR records the complainant's own statement that he left the engine running with the key in the ignition and the car unlocked on 03/09/2026"
+    },
+    {
+      "doc_id": "C020-D03",
+      "page": 1,
+      "fact": "Claim form repeats that the main key was in the ignition and the car was unlocked; claim intimated 04/09/2026 for Rs 5,60,000"
+    },
+    {
+      "doc_id": "C020-D04",
+      "page": 1,
+      "fact": "Decision of 20/09/2026 repudiated the claim under Condition IV for failure to safeguard the vehicle"
+    },
+    {
+      "doc_id": "C020-D01",
+      "page": 1,
+      "fact": "Complaint argues he was a few steps away, professional thieves were involved and the Company never showed a key was lost; encloses spare key"
+    }
+  ]
+}

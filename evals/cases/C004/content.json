@@ -1,0 +1,285 @@
+{
+  "case_id": "C004",
+  "identifiers": {
+    "policy_number": "PGI/HLT/2024/507318",
+    "claim_number": "CLM-HL-25-00276",
+    "hospital_uhid": "SMH-UHID-19-0031487",
+    "ip_number": "SMH/IP/25/00214",
+    "bill_number": "SMH/BL/25/01562"
+  },
+  "realism": ["misquoted_clause"],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C004-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of health claim",
+      "issued_on": "2025-03-05",
+      "issuer": "Harpreet Kaur Gill",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "fields", "rows": [
+              ["To", "The Grievance Redressal Officer, Proviso General Insurance Ltd (fictional), Feroze Gandhi Market, Ludhiana"],
+              ["From", "Harpreet Kaur Gill, 114-B Sarabha Nagar, Ludhiana 141001"],
+              ["Date", "05/03/2025"],
+              ["Policy No.", "PGI/HLT/2024/507318"],
+              ["Claim No.", "CLM-HL-25-00276"]
+            ]},
+            {"kind": "heading", "text": "Subject: Wrongful rejection of my claim no. CLM-HL-25-00276 for Rs 92,000"},
+            {"kind": "paragraph", "text": "Dear Sir/Madam,"},
+            {"kind": "paragraph", "text": "I am writing about your letter dated 20/02/2025 rejecting my claim of Rs 92,000 for my admission at Satluj Multispeciality Hospital, Ludhiana from 14/01/2025 to 19/01/2025, where I underwent debridement of an ulcer on my left foot."},
+            {"kind": "paragraph", "text": "I have been insured with your company since 01/08/2021 without any break. When I first took the policy I honestly declared that I have Type 2 diabetes since April 2019, and your company accepted it without putting any exclusion. This is clearly written in my policy schedule."},
+            {"kind": "paragraph", "text": "Your letter says that pre-existing diseases are covered only after 48 months. But your own revised policy wording, effective from 01/10/2024, reduced this waiting period. As per Clause 6.2 of the revised wording, pre-existing diseases are covered after 36 months of continuous coverage. My 36 months were completed on 01/08/2024. My hospitalisation was on 14/01/2025, which is after the revised wording came into force, so the revised clause must apply to my claim. I read the revised wording on your website myself."},
+            {"kind": "paragraph", "text": "I disclosed my diabetes honestly and paid my premium every year. It is very unfair that the company is using the old 48-month rule when its own new wording gives 36 months. I request you to review your decision and pay my claim of Rs 92,000 as per the policy terms."},
+            {"kind": "paragraph", "text": "Enclosures: copy of your rejection letter dated 20/02/2025, copy of policy schedule, copy of hospital bill no. SMH/BL/25/01562."},
+            {"kind": "signature", "text": "Harpreet Kaur Gill | 114-B Sarabha Nagar, Ludhiana 141001 | Mobile: 98XXXXXX54"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C004-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy",
+      "issued_on": "2024-07-26",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Policy Schedule"},
+            {"kind": "paragraph", "text": "Arogya Sanjeevani Policy - Individual. This schedule forms part of the policy and must be read together with the policy wording."},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGI/HLT/2024/507318"],
+              ["Policyholder", "Harpreet Kaur Gill"],
+              ["Address", "114-B Sarabha Nagar, Ludhiana 141001"],
+              ["Policy period", "From 00:00 hrs of 01/08/2024 to midnight of 31/07/2025"],
+              ["Continuous cover since", "01/08/2021"],
+              ["Sum insured", "Rs 3,00,000"],
+              ["Sum insured history", "Rs 3,00,000 since 01/08/2021 (no change)"],
+              ["Co-payment", "5% on every claim"],
+              ["Servicing office", "Ludhiana Branch"],
+              ["Premium received", "Rs 14,960 on 24/07/2024"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Gender", "Age", "Sum insured", "Declared pre-existing conditions"], "rows": [
+              ["Harpreet Kaur Gill", "Self", "Female", "54", "Rs 3,00,000", "Type 2 diabetes mellitus (diagnosed April 2019) - declared and accepted, no exclusion endorsed"]
+            ]},
+            {"kind": "note", "text": "Renewal of the previous policy without break. Claims are payable subject to the terms, conditions, limits, waiting periods and exclusions of the policy wording."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional) - Authorised Signatory, Ludhiana, 26/07/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C004-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement (Part A)",
+      "issued_on": "2025-02-06",
+      "issuer": "Harpreet Kaur Gill",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM-HL-25-00276"],
+              ["Policy No.", "PGI/HLT/2024/507318"],
+              ["Name of insured patient", "Harpreet Kaur Gill, Female, 54 years"],
+              ["Claim intimated on", "14/01/2025"],
+              ["Hospital", "Satluj Multispeciality Hospital, Ferozepur Road, Ludhiana"],
+              ["UHID / IP No.", "SMH-UHID-19-0031487 / SMH/IP/25/00214"],
+              ["Date and time of admission", "14/01/2025, 10:20"],
+              ["Date and time of discharge", "19/01/2025, 12:15"],
+              ["Type of admission", "Planned, on advice of treating surgeon"],
+              ["Diagnosis", "Diabetic foot ulcer, left foot, with Type 2 diabetes mellitus (ICD-10 E11.5, L97)"],
+              ["Procedure", "Surgical debridement of left foot ulcer on 15/01/2025"],
+              ["Cashless", "Not availed"],
+              ["Past history of chronic illness", "Type 2 diabetes mellitus since April 2019"],
+              ["Previous claims in current policy year", "None"]
+            ]},
+            {"kind": "table", "columns": ["Expense", "Bill No.", "Amount"], "rows": [
+              ["Hospital main bill", "SMH/BL/25/01562", "Rs 92,000"],
+              ["Pre-hospitalisation expenses", "-", "Rs 0"],
+              ["Post-hospitalisation expenses", "-", "Rs 0"],
+              ["Total amount claimed", "", "Rs 92,000"]
+            ]},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given in this form is true and correct to the best of my knowledge and I authorise the Company and its representatives to obtain my medical records."},
+            {"kind": "signature", "text": "Harpreet Kaur Gill, Ludhiana, 06/02/2025"},
+            {"kind": "note", "text": "Office use: claim form with original final hospital bill, discharge summary and certified medical records received at Ludhiana Branch on 06/02/2025."}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C004-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Rejection of claim CLM-HL-25-00276",
+      "issued_on": "2025-02-20",
+      "issuer": "Proviso General Insurance Ltd (fictional) - Health Claims Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claims Department, Ludhiana"},
+            {"kind": "fields", "rows": [
+              ["Date", "20/02/2025"],
+              ["To", "Ms Harpreet Kaur Gill, 114-B Sarabha Nagar, Ludhiana 141001"],
+              ["Policy No.", "PGI/HLT/2024/507318"],
+              ["Claim No.", "CLM-HL-25-00276"],
+              ["Patient", "Harpreet Kaur Gill"],
+              ["Hospital / period", "Satluj Multispeciality Hospital, 14/01/2025 to 19/01/2025"]
+            ]},
+            {"kind": "heading", "text": "Subject: Rejection of your claim"},
+            {"kind": "paragraph", "text": "Dear Madam, we refer to your reimbursement claim for hospitalisation from 14/01/2025 to 19/01/2025 for surgical debridement of a diabetic foot ulcer of the left foot, received at our Ludhiana Branch on 06/02/2025."},
+            {"kind": "paragraph", "text": "The discharge summary and hospital records show that you are a known case of Type 2 diabetes mellitus diagnosed in April 2019, which is before the inception of your first policy with us on 01/08/2021. This condition was declared in your proposal and is recorded in the policy schedule. It is a pre-existing disease as defined in Definition 3.37 (Pre-Existing Disease), and the foot ulcer treated during this admission is a direct complication of it."},
+            {"kind": "paragraph", "text": "Under Clause 6.1 (a), Pre-Existing Diseases (Code- Excl01), expenses related to the treatment of a pre-existing disease and its direct complications are excluded until the expiry of 48 months of continuous coverage after the date of inception of the first policy with us. Your continuous coverage began on 01/08/2021, and the 48-month waiting period is not complete on the date of admission, 14/01/2025. The claim is therefore not admissible and is rejected in full."},
+            {"kind": "table", "columns": ["Amount claimed", "Amount approved", "Amount paid"], "rows": [
+              ["Rs 92,000", "Rs 0", "Rs 0"]
+            ]},
+            {"kind": "paragraph", "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, Ludhiana, quoting the claim number, and thereafter approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Manager - Health Claims, Proviso General Insurance Ltd (fictional), Ludhiana"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C004-D05",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Discharge Summary",
+      "issued_on": "2025-01-19",
+      "issuer": "Satluj Multispeciality Hospital, Ludhiana",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Satluj Multispeciality Hospital, Ferozepur Road, Ludhiana - Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Harpreet Kaur Gill, Female, 54 years"],
+              ["UHID / IP No.", "SMH-UHID-19-0031487 / SMH/IP/25/00214"],
+              ["Date and time of admission", "14/01/2025, 10:20"],
+              ["Date and time of discharge", "19/01/2025, 12:15"],
+              ["Ward", "Semi-private room, Surgical ward (5 days)"],
+              ["Treating consultant", "Dr Manpreet Singh Bains, MS (General Surgery)"],
+              ["Final diagnosis", "Type 2 diabetes mellitus with peripheral circulatory complications (ICD-10 E11.5); chronic ulcer of left foot, plantar aspect of first metatarsal head, Wagner grade 2 (ICD-10 L97)"],
+              ["Procedure", "Surgical debridement of left foot ulcer under spinal anaesthesia, 15/01/2025"]
+            ]},
+            {"kind": "paragraph", "text": "Presenting complaints: non-healing ulcer on the sole of the left foot for 5 weeks with foul-smelling discharge and swelling for 1 week. No fever. Admitted for wound debridement and glycaemic control."},
+            {"kind": "paragraph", "text": "Past history: known case of Type 2 diabetes mellitus since April 2019, followed up in this hospital's diabetes OPD, on Tab Metformin 1000 mg BD and Tab Glimepiride 2 mg OD. Diabetic peripheral neuropathy noted since 2023. No hypertension, no prior surgery."},
+            {"kind": "paragraph", "text": "Investigations: HbA1c 9.4%. RBS at admission 286 mg/dL. TLC 13,800/cumm. Serum creatinine 0.9 mg/dL. X-ray left foot - soft tissue swelling, no osteomyelitis. Arterial Doppler left lower limb - mild tibial artery disease, adequate flow. Wound culture - Staphylococcus aureus, sensitive to linezolid."},
+            {"kind": "paragraph", "text": "Course and treatment: surgical debridement of necrotic tissue on 15/01/2025, followed by daily dressings. IV antibiotics (Piperacillin-Tazobactam, then Linezolid as per culture). Insulin sliding scale and basal insulin for glycaemic control; sugars controlled by 18/01/2025. Wound clean with healthy granulation at discharge."},
+            {"kind": "paragraph", "text": "Advice: Inj Insulin Glargine 14 units at bedtime, Tab Metformin 1000 mg BD, Tab Linezolid 600 mg BD for 7 days, off-loading footwear, alternate-day dressing, review in surgery and diabetes OPD after 7 days."},
+            {"kind": "signature", "text": "Dr Manpreet Singh Bains, Consultant Surgeon, Satluj Multispeciality Hospital, 19/01/2025"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C004-D06",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final Hospital Bill",
+      "issued_on": "2025-01-19",
+      "issuer": "Satluj Multispeciality Hospital, Ludhiana",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Satluj Multispeciality Hospital, Ferozepur Road, Ludhiana - Final Bill (Inpatient)"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "SMH/BL/25/01562"],
+              ["Bill date", "19/01/2025"],
+              ["Patient", "Harpreet Kaur Gill, Female, 54 years"],
+              ["UHID / IP No.", "SMH-UHID-19-0031487 / SMH/IP/25/00214"],
+              ["Admission / discharge", "14/01/2025 10:20 / 19/01/2025 12:15"],
+              ["Payer", "Self (reimbursement)"]
+            ]},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty / Days", "Rate (Rs)", "Amount (Rs)", "Category"], "rows": [
+              ["1", "Semi-private room charges (bed, boarding, nursing)", "5 days", "4,500", "22,500", "Room"],
+              ["2", "Surgeon's fee - debridement of left foot ulcer", "1", "15,000", "15,000", "Medical"],
+              ["3", "Anaesthetist's fee (spinal anaesthesia)", "1", "4,500", "4,500", "Medical"],
+              ["4", "Operation theatre charges", "1", "9,000", "9,000", "Medical"],
+              ["5", "Consultant visits (surgeon / diabetologist)", "5", "1,200", "6,000", "Medical"],
+              ["6", "Medicines and drugs (pharmacy)", "-", "-", "17,800", "Medical"],
+              ["7", "Surgical consumables and dressing materials", "-", "-", "6,400", "Medical"],
+              ["8", "Laboratory investigations (incl. HbA1c, wound culture)", "-", "-", "5,800", "Medical"],
+              ["9", "X-ray left foot", "2", "600", "1,200", "Medical"],
+              ["10", "Arterial Doppler, left lower limb", "1", "2,500", "2,500", "Medical"],
+              ["11", "Admission / registration charges", "1", "500", "500", "Hospital"],
+              ["12", "Food charges other than patient's diet (attendant)", "-", "-", "800", "Hospital"],
+              ["", "Total", "", "", "92,000", ""]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Amount received", "Rs 92,000 (paid by patient on 19/01/2025)"],
+              ["Balance due", "Rs 0"]
+            ]},
+            {"kind": "signature", "text": "Billing Executive, Satluj Multispeciality Hospital, 19/01/2025"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C004-D07",
+      "type": "medical_records",
+      "role": "evidence",
+      "title": "Medical Records - Diabetes OPD Card and Ward Notes (certified copy)",
+      "issued_on": "2025-01-24",
+      "issuer": "Satluj Multispeciality Hospital, Medical Records Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Satluj Multispeciality Hospital - OPD Card, Diabetes and Endocrine Clinic"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Harpreet Kaur Gill, Female, 48 years"],
+              ["UHID", "SMH-UHID-19-0031487"],
+              ["Registered on", "09/04/2019"]
+            ]},
+            {"kind": "table", "columns": ["Date", "Findings / reports", "Impression / advice"], "rows": [
+              ["09/04/2019", "Increased thirst and frequent urination for 2 months. FBS 182 mg/dL, PPBS 264 mg/dL, HbA1c 8.2%.", "Type 2 diabetes mellitus, newly diagnosed (E11.9). Tab Metformin 500 mg BD. Diet advice. Review in 4 weeks."],
+              ["14/05/2019", "FBS 138 mg/dL.", "Type 2 DM. Metformin increased to 1000 mg BD."],
+              ["18/11/2020", "HbA1c 7.6%.", "Type 2 DM, fair control. Tab Glimepiride 1 mg OD added."],
+              ["06/03/2023", "HbA1c 8.4%. Tingling in both feet; monofilament sensation reduced.", "Type 2 DM with peripheral neuropathy. Glimepiride 2 mg OD. Foot care advice."],
+              ["10/01/2025", "Ulcer under left first metatarsal head, 3 x 2 cm, slough, discharge. RBS 291 mg/dL.", "Diabetic foot ulcer, left. Referred to surgery for admission and debridement."]
+            ]},
+            {"kind": "signature", "text": "Dr Navjot Kaur Randhawa, MD (Medicine), DM (Endocrinology), Consultant Diabetologist"},
+            {"kind": "note", "text": "Certified true copy issued by the Medical Records Department on 24/01/2025."}
+          ]
+        },
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Ward Progress Notes - IP No. SMH/IP/25/00214"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Harpreet Kaur Gill, Female, 54 years, UHID SMH-UHID-19-0031487"],
+              ["Unit", "Surgical ward, semi-private room 212"]
+            ]},
+            {"kind": "table", "columns": ["Date / time", "RBS (mg/dL)", "Temp", "Notes"], "rows": [
+              ["14/01/2025 11:00", "286", "98.8 F", "Admitted. Known T2DM since April 2019. Foul-smelling ulcer left sole. IV antibiotics and insulin sliding scale started."],
+              ["15/01/2025 09:30", "214", "98.6 F", "Taken to OT. Debridement of left foot ulcer under spinal anaesthesia. Procedure uneventful."],
+              ["16/01/2025 08:00", "198", "98.4 F", "Dressing done. Minimal discharge. Culture: S. aureus; switched to Linezolid."],
+              ["17/01/2025 08:00", "176", "98.4 F", "Basal insulin started. Wound granulating."],
+              ["18/01/2025 08:00", "152", "98.2 F", "Sugars controlled. Healthy granulation. Off-loading footwear fitted."],
+              ["19/01/2025 10:30", "144", "98.2 F", "Fit for discharge. Dressing instructions explained."]
+            ]},
+            {"kind": "signature", "text": "Dr Amanpreet Dhillon, Resident Medical Officer, Surgery"},
+            {"kind": "note", "text": "Certified true copy issued by the Medical Records Department on 24/01/2025."}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C004-D02", "page": 1, "fact": "Policy period 01/08/2024 to 31/07/2025; continuous cover since 01/08/2021; sum insured Rs 3,00,000; co-payment 5%; Type 2 diabetes (diagnosed April 2019) declared and accepted, no exclusion endorsed"},
+    {"doc_id": "C004-D05", "page": 1, "fact": "Admitted 14/01/2025 10:20, discharged 19/01/2025 12:15; diabetic foot ulcer E11.5 / L97; debridement on 15/01/2025; known Type 2 diabetes since April 2019"},
+    {"doc_id": "C004-D07", "page": 1, "fact": "Diabetes OPD card records Type 2 diabetes newly diagnosed on 09/04/2019 (HbA1c 8.2%), with follow-up through 2023 and referral for the left foot ulcer on 10/01/2025"},
+    {"doc_id": "C004-D06", "page": 1, "fact": "Bill SMH/BL/25/01562 total Rs 92,000, room 5 days x Rs 4,500"},
+    {"doc_id": "C004-D04", "page": 1, "fact": "Decision dated 20/02/2025 rejects the whole Rs 92,000 claim under Clause 6.1 (a) (Code- Excl01) and Definition 3.37, 48-month wait from 01/08/2021; amount paid Rs 0; no Claims Review Committee approval mentioned"},
+    {"doc_id": "C004-D01", "page": 1, "fact": "Complaint dated 05/03/2025 relies on the revised wording effective 01/10/2024 (cited as 'Clause 6.2') with a 36-month PED wait and seeks Rs 92,000"}
+  ]
+}

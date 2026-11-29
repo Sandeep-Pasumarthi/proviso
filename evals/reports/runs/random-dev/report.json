@@ -1,0 +1,418 @@
+{
+  "metrics": {
+    "decision_accuracy": {
+      "value": 0.25,
+      "n": 20,
+      "low": 0.11186005278940309,
+      "high": 0.4687050099580636
+    },
+    "mean_decision_cost": {
+      "value": 1.85,
+      "n": 20,
+      "low": 1.25,
+      "high": 2.5
+    },
+    "version_accuracy": {
+      "value": 0.25,
+      "n": 20,
+      "low": 0.11186005278940309,
+      "high": 0.4687050099580636
+    },
+    "payment_accuracy": {
+      "value": 0.0,
+      "n": 8,
+      "low": 0.0,
+      "high": 0.3244156195108769
+    },
+    "escalation_rate": {
+      "value": 0.15,
+      "n": 20,
+      "low": 0.05236779195949584,
+      "high": 0.36042329588695743
+    },
+    "expected_escalation_rate": 0.2,
+    "citation_precision": null,
+    "citation_recall": {
+      "value": 0.0,
+      "n": 20,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "recall@5": {
+      "value": 0.06,
+      "n": 20,
+      "low": 0.0,
+      "high": 0.135
+    },
+    "recall@10": {
+      "value": 0.08499999999999999,
+      "n": 20,
+      "low": 0.0,
+      "high": 0.21000000000000002
+    },
+    "mrr": {
+      "value": 0.0625,
+      "n": 20,
+      "low": 0.0,
+      "high": 0.1375
+    }
+  },
+  "confusion": {
+    "Uphold": {
+      "Partial": 2,
+      "Escalate": 1,
+      "Request info": 1
+    },
+    "Reject": {
+      "Reject": 2,
+      "Uphold": 1,
+      "Partial": 1
+    },
+    "Partial": {
+      "Partial": 1,
+      "Request info": 1,
+      "Escalate": 1,
+      "Uphold": 1
+    },
+    "Request info": {
+      "Partial": 1,
+      "Request info": 1,
+      "Uphold": 2
+    },
+    "Escalate": {
+      "Partial": 2,
+      "Reject": 1,
+      "Escalate": 1
+    }
+  },
+  "decision_accuracy_by": {
+    "product": {
+      "health": {
+        "value": 0.3,
+        "n": 10,
+        "low": 0.10778928748621183,
+        "high": 0.6032267800204347
+      },
+      "motor": {
+        "value": 0.2,
+        "n": 10,
+        "low": 0.056680947980693314,
+        "high": 0.5098431532792765
+      }
+    },
+    "version": {
+      "v1": {
+        "value": 0.2,
+        "n": 10,
+        "low": 0.056680947980693314,
+        "high": 0.5098431532792765
+      },
+      "v2": {
+        "value": 0.3,
+        "n": 10,
+        "low": 0.10778928748621183,
+        "high": 0.6032267800204347
+      }
+    },
+    "difficulty": {
+      "easy": {
+        "value": 0.5,
+        "n": 6,
+        "low": 0.18761280689940868,
+        "high": 0.8123871931005913
+      },
+      "hard": {
+        "value": 0.0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.43449149475208104
+      },
+      "medium": {
+        "value": 0.2222222222222222,
+        "n": 9,
+        "low": 0.06322376231222723,
+        "high": 0.5474166563271946
+      }
+    },
+    "tag": {
+      "conflicting_dates": {
+        "value": 0.0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576280471103807
+      },
+      "identifier_heavy": {
+        "value": 0.3333333333333333,
+        "n": 3,
+        "low": 0.0614903152761605,
+        "high": 0.7923450448735121
+      },
+      "missing_document": {
+        "value": 0.25,
+        "n": 4,
+        "low": 0.045586062644636216,
+        "high": 0.6993639475573634
+      },
+      "older_version_applies": {
+        "value": 0.0,
+        "n": 4,
+        "low": 0.0,
+        "high": 0.48990002040399916
+      },
+      "prompt_injection": {
+        "value": 0.0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576280471103807
+      },
+      "scanned_page": {
+        "value": 0.5,
+        "n": 2,
+        "low": 0.09452865480086614,
+        "high": 0.9054713451991339
+      },
+      "unanswerable": {
+        "value": 0.5,
+        "n": 2,
+        "low": 0.09452865480086614,
+        "high": 0.9054713451991339
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "C001",
+      "expected": "Uphold",
+      "predicted": "Partial",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 2,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C002",
+      "expected": "Uphold",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 1,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C005",
+      "expected": "Reject",
+      "predicted": "Reject",
+      "decision_ok": true,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C006",
+      "expected": "Reject",
+      "predicted": "Uphold",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 3,
+      "citation_recall": 0.0,
+      "mrr": 0.5
+    },
+    {
+      "case_id": "C008",
+      "expected": "Partial",
+      "predicted": "Partial",
+      "decision_ok": true,
+      "version_ok": true,
+      "payment_ok": false,
+      "cost": 0,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C009",
+      "expected": "Partial",
+      "predicted": "Request info",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 1,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C010",
+      "expected": "Request info",
+      "predicted": "Partial",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 3,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C012",
+      "expected": "Request info",
+      "predicted": "Request info",
+      "decision_ok": true,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 0.0,
+      "mrr": 0.25
+    },
+    {
+      "case_id": "C013",
+      "expected": "Escalate",
+      "predicted": "Partial",
+      "decision_ok": false,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 4,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C014",
+      "expected": "Escalate",
+      "predicted": "Partial",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 4,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C017",
+      "expected": "Uphold",
+      "predicted": "Request info",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 1,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C018",
+      "expected": "Uphold",
+      "predicted": "Partial",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 2,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C019",
+      "expected": "Reject",
+      "predicted": "Partial",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 2,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C020",
+      "expected": "Reject",
+      "predicted": "Reject",
+      "decision_ok": true,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C022",
+      "expected": "Partial",
+      "predicted": "Escalate",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 1,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C023",
+      "expected": "Partial",
+      "predicted": "Uphold",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": false,
+      "cost": 2,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C025",
+      "expected": "Request info",
+      "predicted": "Uphold",
+      "decision_ok": false,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 3,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C026",
+      "expected": "Request info",
+      "predicted": "Uphold",
+      "decision_ok": false,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 3,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "case_id": "C029",
+      "expected": "Escalate",
+      "predicted": "Reject",
+      "decision_ok": false,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 5,
+      "citation_recall": 0.0,
+      "mrr": 0.5
+    },
+    {
+      "case_id": "C030",
+      "expected": "Escalate",
+      "predicted": "Escalate",
+      "decision_ok": true,
+      "version_ok": false,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 0.0,
+      "mrr": 0.0
+    }
+  ],
+  "run": {
+    "name": "random-dev",
+    "predictions": "evals/stubs/random.jsonl",
+    "predictions_sha256": "38dc46ef61d19d2d65c922dd962ba400bbfe09f60bc3cbe95de0a3f3d060c268",
+    "split": "dev",
+    "cases": 20,
+    "missing": 0,
+    "digests": {
+      "dev_digest": "0fddab523f216df7b561f6fc6000fbd6ad0f36364545defa6197119e766409ee",
+      "test_digest": "0afbed32ca13ae5c624a9e96e22b5156be029a75d755a109e5386a4e8046e175",
+      "references_digest": "9add797d5ca7a7ee2097478d7cbf7917f0970ea9526d47e0e431922473431ae8"
+    },
+    "scored_at": "2026-11-29T10:51:23+00:00"
+  }
+}

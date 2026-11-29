@@ -227,3 +227,11 @@ __marimo__/
 *.tfstate
 *.tfstate.*
 *.tfplan
+
+# Policy corpus: third-party wordings are downloaded by evals/corpus.py
+data/policies/**/*.pdf
+data/policies/text/
+data/policies/diffs/
+
+# Blind labelling packets: regenerate with uv run python -m evals.export blind
+evals/blind/

@@ -1,0 +1,541 @@
+{
+  "case_id": "C030",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2608/0874630",
+    "claim_number": "CLM/M/26/0201157",
+    "registration_number": "MH 12 VT 9081",
+    "fir_number": "0927/2026",
+    "chassis_number": "MZ8SV15D2R3P44176",
+    "engine_number": "D15T-4093318"
+  },
+  "realism": [],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C030-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of theft claim CLM/M/26/0201157",
+      "issued_on": "2026-11-03",
+      "issuer": "Ananya Kulkarni",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Ananya Kulkarni\nB-704, Shrushti Heights, Baner\nPune 411045, Maharashtra\nMobile: 99XXXXXX36\n\nDate: 03/11/2026"
+            },
+            {
+              "kind": "paragraph",
+              "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nPune Branch"
+            },
+            {
+              "kind": "heading",
+              "text": "Subject: Rejection of claim CLM/M/26/0201157 - Policy PGIL/MOT/2608/0874630 - MH 12 VT 9081"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Sir/Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "On the night of 06/09/2026 thieves removed all four alloy wheels with tyres and the infotainment touchscreen from my SUV MH 12 VT 9081 while it was parked in the lane of our housing society. In the morning I found the car standing on bricks. I lodged FIR No. 0927/2026 on 07/09/2026 and claimed Rs 1,46,000 for the stolen items."
+            },
+            {
+              "kind": "paragraph",
+              "text": "By your letter of 05/10/2026 you rejected the claim, saying that theft of parts without theft of the vehicle is not covered. I have read my policy carefully. Section I(A) says: 'The Company will indemnify the insured against loss or damage to the vehicle insured hereunder and/or its accessories whilst thereon ... By burglary housebreaking or theft'."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The words are 'loss or damage to the vehicle insured hereunder and/or its accessories whilst thereon'. The wheels, tyres and the touchscreen were fitted on the vehicle when they were stolen. Nothing in this clause says that the whole car must be stolen before theft of its parts is paid. If the Company wanted to exclude such thefts, it should have written so in the policy. Your letter does not point to any exclusion; it only says the loss is 'not covered'."
+            },
+            {
+              "kind": "paragraph",
+              "text": "My policy for the period from 14/08/2026 is under Section I(A), which includes theft, and I pay the higher premium for it. I request you to withdraw the rejection and pay Rs 1,46,000, less the deductible."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Enclosures: your letter dated 05/10/2026, FIR No. 0927/2026."
+            },
+            {
+              "kind": "signature",
+              "text": "Yours faithfully,\nAnanya Kulkarni"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C030-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Private Car Package Policy",
+      "issued_on": "2026-08-12",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional)"
+            },
+            {
+              "kind": "heading",
+              "text": "Schedule of Insurance - Private Car Package Policy"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0874630"
+                ],
+                [
+                  "Previous policy No.",
+                  "PGIL/MOT/2508/0751284"
+                ],
+                [
+                  "Insured",
+                  "Ananya Kulkarni"
+                ],
+                [
+                  "Address",
+                  "B-704, Shrushti Heights, Baner, Pune 411045, Maharashtra"
+                ],
+                [
+                  "Period of insurance",
+                  "From 00:00 hrs on 14/08/2026 to midnight of 13/08/2027"
+                ],
+                [
+                  "Insured with the Company since",
+                  "14/08/2024"
+                ],
+                [
+                  "Own damage cover",
+                  "Section I(A) - Loss of or damage to the vehicle insured (including theft)"
+                ],
+                [
+                  "Other sections",
+                  "Section II - Liability to Third Parties; Section III - PA Owner-Driver"
+                ],
+                [
+                  "Registration No.",
+                  "MH 12 VT 9081"
+                ],
+                [
+                  "Make / Model / Body",
+                  "Corvan Motors Strider LX / SUV"
+                ],
+                [
+                  "Cubic capacity / Seating",
+                  "1493 cc / 5"
+                ],
+                [
+                  "Year of manufacture",
+                  "2024"
+                ],
+                [
+                  "Chassis No.",
+                  "MZ8SV15D2R3P44176"
+                ],
+                [
+                  "Engine No.",
+                  "D15T-4093318"
+                ],
+                [
+                  "Insured's Declared Value (IDV)",
+                  "Rs 9,40,000"
+                ],
+                [
+                  "Compulsory deductible (IMT 22)",
+                  "Rs 1,000"
+                ],
+                [
+                  "Voluntary deductible (IMT 22A)",
+                  "Nil"
+                ],
+                [
+                  "No Claim Bonus",
+                  "25%"
+                ],
+                [
+                  "Electrical / non-electrical accessories declared separately",
+                  "None"
+                ],
+                [
+                  "Add-on covers",
+                  "None"
+                ],
+                [
+                  "Total premium (incl. GST)",
+                  "Rs 19,684"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Limitations as to use: use only for social, domestic and pleasure purposes and for the insured's business. This schedule is to be read with the policy wording, conditions and endorsements."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory, Pune Branch\nDate of issue: 12/08/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C030-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Theft",
+      "issued_on": "2026-09-08",
+      "issuer": "Ananya Kulkarni",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Theft)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Claim No.",
+                  "CLM/M/26/0201157"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0874630"
+                ],
+                [
+                  "Name of insured",
+                  "Ananya Kulkarni"
+                ],
+                [
+                  "Registration No.",
+                  "MH 12 VT 9081"
+                ],
+                [
+                  "Chassis No. / Engine No.",
+                  "MZ8SV15D2R3P44176 / D15T-4093318"
+                ],
+                [
+                  "Type of theft",
+                  "Parts only; vehicle not stolen"
+                ],
+                [
+                  "Date and time last seen intact",
+                  "06/09/2026, about 22:30 hrs"
+                ],
+                [
+                  "Date and time theft noticed",
+                  "07/09/2026, about 06:45 hrs"
+                ],
+                [
+                  "Place",
+                  "Internal lane of Shrushti Heights housing society, Baner, Pune"
+                ],
+                [
+                  "Was the vehicle locked?",
+                  "Yes; rear quarter glass broken to gain entry, touchscreen pulled out of the dashboard (glass replaced by me, not claimed)"
+                ],
+                [
+                  "Items stolen",
+                  "Four alloy wheels with tyres (fitted by manufacturer); infotainment touchscreen unit (fitted by manufacturer)"
+                ],
+                [
+                  "Police station / FIR No. / date",
+                  "Police Station Baner Hills / 0927/2026 / 07/09/2026"
+                ],
+                [
+                  "Amount claimed",
+                  "Rs 1,46,000 (wheels and tyres Rs 1,04,000; touchscreen Rs 42,000)"
+                ],
+                [
+                  "Date of intimation to Company",
+                  "07/09/2026"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "I declare that the above particulars are true and complete to the best of my knowledge."
+            },
+            {
+              "kind": "signature",
+              "text": "Ananya Kulkarni\nPlace: Pune   Date: 08/09/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C030-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Repudiation of claim CLM/M/26/0201157",
+      "issued_on": "2026-10-05",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Pune",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Pune"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Ref.",
+                  "MCH/PNQ/REP/26/0817"
+                ],
+                [
+                  "Date",
+                  "05/10/2026"
+                ],
+                [
+                  "To",
+                  "Ms Ananya Kulkarni, B-704, Shrushti Heights, Baner, Pune 411045"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2608/0874630"
+                ],
+                [
+                  "Claim No.",
+                  "CLM/M/26/0201157"
+                ],
+                [
+                  "Vehicle",
+                  "MH 12 VT 9081"
+                ],
+                [
+                  "Date of loss",
+                  "06/09/2026 (night)"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "We refer to your claim for theft of four wheels with tyres and the infotainment unit from the above vehicle, and to FIR No. 0927/2026 of Police Station Baner Hills."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The theft cover under Section I(A) of the policy is for loss of the vehicle insured by burglary, housebreaking or theft. The vehicle itself was not stolen; only parts were removed from it while it remained at the place of parking. Theft of parts without theft of the vehicle is not covered under the policy."
+            },
+            {
+              "kind": "paragraph",
+              "text": "The claim is accordingly repudiated. Amount payable: Nil."
+            },
+            {
+              "kind": "paragraph",
+              "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, or approach the Insurance Ombudsman or a consumer forum."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nAniket Deshpande\nManager - Motor Claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C030-D05",
+      "type": "fir",
+      "role": "evidence",
+      "title": "First Information Report No. 0927/2026",
+      "issued_on": "2026-09-07",
+      "issuer": "Police Station Baner Hills, Pune City",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Maharashtra Police - First Information Report (under Section 173 BNSS)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "City / Police Station",
+                  "Pune / Baner Hills"
+                ],
+                [
+                  "FIR No. / Date",
+                  "0927/2026 / 07/09/2026"
+                ],
+                [
+                  "Time of registration",
+                  "10:20 hrs"
+                ],
+                [
+                  "Act and section",
+                  "Bharatiya Nyaya Sanhita, 2023 - Section 303(2) (theft)"
+                ],
+                [
+                  "Date and time of occurrence",
+                  "Between 22:30 hrs on 06/09/2026 and 06:45 hrs on 07/09/2026"
+                ],
+                [
+                  "Place of occurrence",
+                  "Internal lane of Shrushti Heights housing society, Baner"
+                ],
+                [
+                  "Complainant",
+                  "Ananya Kulkarni, age 32, B-704, Shrushti Heights, Baner"
+                ],
+                [
+                  "Property stolen",
+                  "Four alloy wheels with tyres and infotainment touchscreen unit of SUV MH 12 VT 9081"
+                ],
+                [
+                  "Accused",
+                  "Unknown"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Statement of complainant: On 06/09/2026 at about 10:30 pm I parked my SUV MH 12 VT 9081 in the lane of our society and locked it. At about 6:45 am on 07/09/2026 the society guard informed me that the car was standing on bricks. All four wheels with tyres had been removed, the rear quarter glass was broken, and the touchscreen had been pulled out of the dashboard. The car itself was not taken. The guard did not see anyone. Unknown persons have committed the theft. Kindly register a case."
+            },
+            {
+              "kind": "signature",
+              "text": "Signature / thumb impression of informant: (signed) Ananya Kulkarni"
+            },
+            {
+              "kind": "signature",
+              "text": "PSI S. M. Jadhav\nPolice Station Baner Hills, Pune City\n(Seal)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C030-D06",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - MH 12 VT 9081",
+      "issued_on": "2024-08-14",
+      "issuer": "Regional Transport Office, Pune",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Government of Maharashtra - Certificate of Registration"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Registration No.",
+                  "MH 12 VT 9081"
+                ],
+                [
+                  "Date of first registration",
+                  "14/08/2024"
+                ],
+                [
+                  "Registration valid up to",
+                  "13/08/2039"
+                ],
+                [
+                  "Registered owner",
+                  "Ananya Kulkarni"
+                ],
+                [
+                  "Address",
+                  "B-704, Shrushti Heights, Baner, Pune 411045"
+                ],
+                [
+                  "Vehicle class",
+                  "Motor Car (LMV), non-transport"
+                ],
+                [
+                  "Maker / Model",
+                  "Corvan Motors / Strider LX"
+                ],
+                [
+                  "Body type / Colour",
+                  "SUV / Grey"
+                ],
+                [
+                  "Month and year of manufacture",
+                  "06/2024"
+                ],
+                [
+                  "Fuel",
+                  "Diesel"
+                ],
+                [
+                  "Cubic capacity",
+                  "1493 cc"
+                ],
+                [
+                  "Seating capacity",
+                  "5"
+                ],
+                [
+                  "Chassis No.",
+                  "MZ8SV15D2R3P44176"
+                ],
+                [
+                  "Engine No.",
+                  "D15T-4093318"
+                ],
+                [
+                  "Hypothecated to",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Registering Authority, RTO Pune"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "doc_id": "C030-D02",
+      "page": 1,
+      "fact": "Policy period 14/08/2026 to 13/08/2027 under Section I(A); IDV Rs 9,40,000"
+    },
+    {
+      "doc_id": "C030-D05",
+      "page": 1,
+      "fact": "Night of 06/09/2026: four wheels with tyres and touchscreen stolen; vehicle itself not taken; FIR 0927/2026 on 07/09/2026"
+    },
+    {
+      "doc_id": "C030-D03",
+      "page": 1,
+      "fact": "Parts-only theft claim for Rs 1,46,000"
+    },
+    {
+      "doc_id": "C030-D04",
+      "page": 1,
+      "fact": "Decision of 05/10/2026: theft of parts without theft of the vehicle is not covered under Section I(A)"
+    },
+    {
+      "doc_id": "C030-D01",
+      "page": 1,
+      "fact": "Complaint of 03/11/2026 quotes the Section I(A) insuring clause covering loss or damage to the vehicle and/or its accessories whilst thereon by theft"
+    }
+  ]
+}

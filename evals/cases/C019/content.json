@@ -1,0 +1,802 @@
+{
+  "case_id": "C019",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2606/0703318",
+    "claim_number": "CLM/M/26/0181290",
+    "registration_number": "KA 19 MR 5530",
+    "fir_number": "0211/2026",
+    "survey_ref": "SR/MNG/26/1149",
+    "driving_licence_number": "KA19 19960008734",
+    "chassis_number": "MC7CS20D9P4H18326",
+    "engine_number": "D20T-3307815"
+  },
+  "realism": [
+    "misquoted_clause"
+  ],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C019-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint regarding total loss settlement of claim CLM/M/26/0181290",
+      "issued_on": "2026-10-14",
+      "issuer": "Elizabeth D'Souza",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Elizabeth D'Souza\n'Rose Villa', 3rd Cross, Bendur\nMangaluru 575002, Karnataka\nMobile: 94XXXXXX08\n\nDate: 14/10/2026"
+            },
+            {
+              "kind": "paragraph",
+              "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nMangaluru Branch"
+            },
+            {
+              "kind": "heading",
+              "text": "Subject: Claim CLM/M/26/0181290 - Policy PGIL/MOT/2606/0703318 - KA 19 MR 5530 - request to retain the vehicle and settle on cash-loss basis"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Sir/Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "On 22/08/2026 my MUV KA 19 MR 5530 went off the road on a hairpin bend of the ghat road while I was making way for a bus, and rolled down into the ravine. By God's grace I escaped with minor injuries. I reported the claim on 23/08/2026 and your surveyor has since assessed the car as a constructive total loss."
+            },
+            {
+              "kind": "paragraph",
+              "text": "By your letter of 10/09/2026 you offered Rs 7,38,000 on condition that I hand over the wreck, the original RC and the keys to the Company. I have not accepted this offer and have not handed over the wreck, the RC or the keys, so nothing has been paid to me so far. This vehicle was the last thing my late husband chose for our family, and I want to keep it and have it rebuilt by a mechanic I know, at my own cost and risk."
+            },
+            {
+              "kind": "paragraph",
+              "text": "I have read the revised Private Car Package Policy wording that your Company brought into force from 01/08/2026. Under General Exception 3 of that wording, the insured has the right to retain the salvage and to be paid the IDV less the value of the wreck. My accident happened on 22/08/2026, three weeks after the revised wording came into force, so this right should apply to me. Your own surveyor has valued the wreck at Rs 1,20,000."
+            },
+            {
+              "kind": "paragraph",
+              "text": "I therefore request that I be allowed to keep the wreck and be paid on a cash-loss basis: IDV Rs 7,40,000 less wreck value Rs 1,20,000 less the deductible of Rs 2,000, that is Rs 6,18,000. I am ready to sign whatever papers are required for this."
+            },
+            {
+              "kind": "signature",
+              "text": "Yours faithfully,\nElizabeth D'Souza"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C019-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Private Car Package Policy",
+      "issued_on": "2026-06-12",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional)"
+            },
+            {
+              "kind": "heading",
+              "text": "Schedule of Insurance - Private Car Package Policy"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2606/0703318"
+                ],
+                [
+                  "Previous policy No.",
+                  "PGIL/MOT/2506/0588207"
+                ],
+                [
+                  "Insured",
+                  "Elizabeth D'Souza"
+                ],
+                [
+                  "Address",
+                  "'Rose Villa', 3rd Cross, Bendur, Mangaluru 575002, Karnataka"
+                ],
+                [
+                  "Period of insurance",
+                  "From 00:00 hrs on 15/06/2026 to midnight of 14/06/2027"
+                ],
+                [
+                  "Insured with the Company since",
+                  "15/06/2023"
+                ],
+                [
+                  "Cover",
+                  "Package Policy: Section I - Own Damage; Section II - Liability to Third Parties; Section III - PA Owner-Driver"
+                ],
+                [
+                  "Registration No.",
+                  "KA 19 MR 5530"
+                ],
+                [
+                  "Make / Model / Body",
+                  "Corvan Motors Strider XT / MUV"
+                ],
+                [
+                  "Cubic capacity / Seating",
+                  "1956 cc / 7"
+                ],
+                [
+                  "Year of manufacture",
+                  "2023"
+                ],
+                [
+                  "Chassis No.",
+                  "MC7CS20D9P4H18326"
+                ],
+                [
+                  "Engine No.",
+                  "D20T-3307815"
+                ],
+                [
+                  "Insured's Declared Value (IDV)",
+                  "Rs 7,40,000"
+                ],
+                [
+                  "Compulsory deductible (IMT 22)",
+                  "Rs 2,000"
+                ],
+                [
+                  "Voluntary deductible (IMT 22A)",
+                  "Nil"
+                ],
+                [
+                  "No Claim Bonus",
+                  "35%"
+                ],
+                [
+                  "Hypothecation",
+                  "None"
+                ],
+                [
+                  "Total premium (incl. GST)",
+                  "Rs 21,618"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Limitations as to use: use only for social, domestic and pleasure purposes and for the insured's business. Driver: any person including the insured, provided he holds an effective driving licence at the time of the accident. This schedule is to be read with the policy wording, conditions and endorsements."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory, Mangaluru Branch\nDate of issue: 12/06/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C019-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Own Damage",
+      "issued_on": "2026-08-23",
+      "issuer": "Elizabeth D'Souza",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Accidental Damage)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Claim No.",
+                  "CLM/M/26/0181290"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2606/0703318"
+                ],
+                [
+                  "Name of insured",
+                  "Elizabeth D'Souza"
+                ],
+                [
+                  "Registration No.",
+                  "KA 19 MR 5530"
+                ],
+                [
+                  "Date and time of accident",
+                  "22/08/2026, about 16:30 hrs"
+                ],
+                [
+                  "Place of accident",
+                  "Hairpin bend No. 7, the NH 73 ghat road near Charmadi, Dakshina Kannada"
+                ],
+                [
+                  "Driver at the time",
+                  "Elizabeth D'Souza (self)"
+                ],
+                [
+                  "Driving licence No. / valid till",
+                  "KA19 19960008734 / 03/02/2034"
+                ],
+                [
+                  "Description of accident",
+                  "While giving way to a state transport bus on a hairpin bend in rain, the left wheels went off the edge and the vehicle rolled down into the ravine about 40 feet below the road"
+                ],
+                [
+                  "Injuries",
+                  "Minor injuries to self; treated as out-patient"
+                ],
+                [
+                  "Police report",
+                  "FIR No. 0211/2026, Police Station Ujire East (information received at Charmadi Ghat Outpost)"
+                ],
+                [
+                  "Present location of vehicle",
+                  "Lying in ravine below hairpin bend No. 7; retrieval required"
+                ],
+                [
+                  "Date of intimation to Company",
+                  "23/08/2026"
+                ],
+                [
+                  "Estimated loss",
+                  "Vehicle extensively damaged; total loss expected"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "I declare that the above particulars are true and complete to the best of my knowledge."
+            },
+            {
+              "kind": "signature",
+              "text": "Elizabeth D'Souza\nPlace: Mangaluru   Date: 23/08/2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C019-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Settlement of claim CLM/M/26/0181290 on total loss basis",
+      "issued_on": "2026-09-10",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Mangaluru",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Mangaluru"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Ref.",
+                  "MCH/MNG/TL/26/0412"
+                ],
+                [
+                  "Date",
+                  "10/09/2026"
+                ],
+                [
+                  "To",
+                  "Mrs Elizabeth D'Souza, 'Rose Villa', 3rd Cross, Bendur, Mangaluru 575002"
+                ],
+                [
+                  "Policy No.",
+                  "PGIL/MOT/2606/0703318"
+                ],
+                [
+                  "Claim No.",
+                  "CLM/M/26/0181290"
+                ],
+                [
+                  "Vehicle",
+                  "KA 19 MR 5530"
+                ],
+                [
+                  "Date of accident",
+                  "22/08/2026"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dear Madam,"
+            },
+            {
+              "kind": "paragraph",
+              "text": "We refer to the above claim and to the report of the licensed surveyor, ref. SR/MNG/26/1149 dated 05/09/2026. The surveyor has assessed the cost of retrieval at Rs 15,000 and the cost of repair after depreciation at Rs 5,95,000, together Rs 6,10,000, which exceeds 75% of the Insured's Declared Value of Rs 7,40,000. The vehicle is therefore treated as a constructive total loss."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Under Condition 3 of the policy, the Company may at its own option repair, reinstate or replace the vehicle or pay in cash the amount of the loss. The Company has decided to settle the claim in cash on a total loss basis, with the salvage (wreck) to vest in the Company."
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Settlement",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Insured's Declared Value",
+                  "7,40,000"
+                ],
+                [
+                  "Less: compulsory deductible (IMT 22) as per schedule",
+                  "2,000"
+                ],
+                [
+                  "Amount payable, salvage to be taken over by the Company",
+                  "7,38,000"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "The amount will be released on receipt of your consent, the original RC, all keys, signed Forms 28, 29 and 30, an indemnity, and handover of the wreck to the Company's salvage buyer at its present location. The Company does not agree to the salvage being retained by you."
+            },
+            {
+              "kind": "signature",
+              "text": "For Proviso General Insurance Ltd (fictional)\nRaghavendra Shenoy\nManager - Motor Claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C019-D05",
+      "type": "fir",
+      "role": "evidence",
+      "title": "First Information Report No. 0211/2026",
+      "issued_on": "2026-08-22",
+      "issuer": "Police Station Ujire East, Dakshina Kannada",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Karnataka State Police - First Information Report (under Section 173 BNSS)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "District / Police Station",
+                  "Dakshina Kannada / Ujire East"
+                ],
+                [
+                  "Information received at",
+                  "Charmadi Ghat Outpost (under Police Station Ujire East)"
+                ],
+                [
+                  "FIR No. / Date",
+                  "0211/2026 / 22/08/2026"
+                ],
+                [
+                  "Time of registration",
+                  "20:10 hrs"
+                ],
+                [
+                  "Act and section",
+                  "Bharatiya Nyaya Sanhita, 2023 - Section 125(a)"
+                ],
+                [
+                  "Date and time of occurrence",
+                  "22/08/2026, about 16:30 hrs"
+                ],
+                [
+                  "Place of occurrence",
+                  "Hairpin bend No. 7, NH 73 ghat road near Charmadi"
+                ],
+                [
+                  "Vehicle",
+                  "MUV KA 19 MR 5530"
+                ],
+                [
+                  "Driver",
+                  "Elizabeth D'Souza, age 52, Bendur, Mangaluru; DL No. KA19 19960008734"
+                ],
+                [
+                  "Injured",
+                  "Driver, minor injuries"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Information received at Charmadi Ghat Outpost from Harish Shetty, conductor of a state transport bus, and forwarded to Police Station Ujire East for registration. On a hairpin bend, while the MUV KA 19 MR 5530 was moving to the edge to give way to the downhill bus in rain, its left wheels went off the unprotected edge and the vehicle rolled down into the ravine and came to rest about 40 feet below the road on its roof. The driver was helped out by passers-by and taken to the primary health centre, where she was treated for minor injuries and discharged. The vehicle is badly damaged and lies in the ravine."
+            },
+            {
+              "kind": "signature",
+              "text": "Signature / thumb impression of informant: (signed) Harish Shetty"
+            },
+            {
+              "kind": "signature",
+              "text": "ASI K. Poovappa, Charmadi Ghat Outpost (information received)\nSI R. Nayak, Police Station Ujire East (FIR registered)\n(Seal)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C019-D06",
+      "type": "driving_licence",
+      "role": "evidence",
+      "title": "Driving Licence KA19 19960008734",
+      "issued_on": "2024-01-29",
+      "issuer": "Licensing Authority, RTO Mangaluru",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Union of India - Driving Licence (Karnataka)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "DL No.",
+                  "KA19 19960008734"
+                ],
+                [
+                  "Name",
+                  "Elizabeth D'Souza"
+                ],
+                [
+                  "Date of birth",
+                  "04/02/1974"
+                ],
+                [
+                  "Address",
+                  "'Rose Villa', 3rd Cross, Bendur, Mangaluru 575002"
+                ],
+                [
+                  "Date of first issue",
+                  "11/03/1996"
+                ],
+                [
+                  "Class of vehicle",
+                  "LMV (non-transport)"
+                ],
+                [
+                  "Validity (non-transport)",
+                  "04/02/2024 to 03/02/2034 (renewed on 29/01/2024)"
+                ],
+                [
+                  "Endorsements / disqualification",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Licensing Authority, RTO Mangaluru"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C019-D07",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - KA 19 MR 5530",
+      "issued_on": "2023-06-15",
+      "issuer": "Regional Transport Office, Mangaluru",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Government of Karnataka - Certificate of Registration"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Registration No.",
+                  "KA 19 MR 5530"
+                ],
+                [
+                  "Date of first registration",
+                  "15/06/2023"
+                ],
+                [
+                  "Registration valid up to",
+                  "14/06/2038"
+                ],
+                [
+                  "Registered owner",
+                  "Elizabeth D'Souza"
+                ],
+                [
+                  "Address",
+                  "'Rose Villa', 3rd Cross, Bendur, Mangaluru 575002"
+                ],
+                [
+                  "Vehicle class",
+                  "Motor Car (LMV), non-transport"
+                ],
+                [
+                  "Maker / Model",
+                  "Corvan Motors / Strider XT"
+                ],
+                [
+                  "Body type / Colour",
+                  "MUV / Silver"
+                ],
+                [
+                  "Month and year of manufacture",
+                  "04/2023"
+                ],
+                [
+                  "Fuel",
+                  "Diesel"
+                ],
+                [
+                  "Cubic capacity",
+                  "1956 cc"
+                ],
+                [
+                  "Seating capacity",
+                  "7"
+                ],
+                [
+                  "Chassis No.",
+                  "MC7CS20D9P4H18326"
+                ],
+                [
+                  "Engine No.",
+                  "D20T-3307815"
+                ],
+                [
+                  "Hypothecated to",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "kind": "signature",
+              "text": "Registering Authority, RTO Mangaluru"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C019-D08",
+      "type": "survey_report",
+      "role": "evidence",
+      "title": "Motor Survey and Loss Assessment Report SR/MNG/26/1149",
+      "issued_on": "2026-09-05",
+      "issuer": "Kudla Surveyors and Loss Assessors, Mangaluru",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Kudla Surveyors and Loss Assessors - Final Survey Report (Own Damage)"
+            },
+            {
+              "kind": "fields",
+              "rows": [
+                [
+                  "Report ref. / date",
+                  "SR/MNG/26/1149 / 05/09/2026"
+                ],
+                [
+                  "Surveyor",
+                  "Anil Rego, IRDAI licence SLA/MNG/0312 (motor)"
+                ],
+                [
+                  "Appointed on",
+                  "23/08/2026"
+                ],
+                [
+                  "Inspected",
+                  "24/08/2026 at the spot; 27/08/2026 at Coastal Auto Works, Mangaluru after retrieval"
+                ],
+                [
+                  "Claim No. / Policy No.",
+                  "CLM/M/26/0181290 / PGIL/MOT/2606/0703318"
+                ],
+                [
+                  "Vehicle",
+                  "KA 19 MR 5530, 1956 cc, chassis MC7CS20D9P4H18326, engine D20T-3307815"
+                ],
+                [
+                  "Date of first registration / age on loss",
+                  "15/06/2023 / 3 years 2 months"
+                ],
+                [
+                  "Registration valid up to",
+                  "14/06/2038"
+                ],
+                [
+                  "Date of accident",
+                  "22/08/2026"
+                ],
+                [
+                  "Driver / DL",
+                  "Elizabeth D'Souza / KA19 19960008734, valid to 03/02/2034"
+                ],
+                [
+                  "IDV as per schedule",
+                  "Rs 7,40,000"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Cause of loss: Vehicle went off the edge of a hairpin bend while giving way to a bus and rolled into a ravine, as recorded in FIR No. 0211/2026. Roof, pillars, both sides, front and rear structure, all glass and the engine sump are damaged. Damage is consistent with the stated cause. The vehicle was retrieved by crane on 26/08/2026."
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Repair assessment",
+                "Assessed (Rs)",
+                "Depreciation",
+                "Net (Rs)"
+              ],
+              "rows": [
+                [
+                  "Metal parts",
+                  "5,20,000",
+                  "25% = 1,30,000",
+                  "3,90,000"
+                ],
+                [
+                  "Rubber, nylon and plastic parts",
+                  "1,20,000",
+                  "50% = 60,000",
+                  "60,000"
+                ],
+                [
+                  "Glass parts",
+                  "35,000",
+                  "Nil",
+                  "35,000"
+                ],
+                [
+                  "Labour",
+                  "92,500",
+                  "Nil",
+                  "92,500"
+                ],
+                [
+                  "Painting (consolidated; material 25% = 5,000)",
+                  "20,000",
+                  "50% on material = 2,500",
+                  "17,500"
+                ],
+                [
+                  "Repair cost after depreciation",
+                  "7,87,500",
+                  "1,92,500",
+                  "5,95,000"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Total loss evaluation - SR/MNG/26/1149"
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Item",
+                "Amount (Rs)"
+              ],
+              "rows": [
+                [
+                  "Crane retrieval from ravine and towing",
+                  "15,000"
+                ],
+                [
+                  "Repair cost after depreciation",
+                  "5,95,000"
+                ],
+                [
+                  "Retrieval plus repair (before deductible)",
+                  "6,10,000"
+                ],
+                [
+                  "75% of IDV of 7,40,000",
+                  "5,55,000"
+                ],
+                [
+                  "Salvage (wreck) value in damaged condition, as assessed",
+                  "1,20,000"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "As retrieval plus repair cost exceeds 75% of the IDV, the vehicle is recommended to be treated as a constructive total loss."
+            },
+            {
+              "kind": "table",
+              "columns": [
+                "Settlement basis",
+                "Calculation",
+                "Net (Rs)"
+              ],
+              "rows": [
+                [
+                  "Salvage taken over by the insurer",
+                  "7,40,000 less deductible 2,000",
+                  "7,38,000"
+                ],
+                [
+                  "Salvage retained by the insured",
+                  "7,40,000 less salvage 1,20,000 less deductible 2,000",
+                  "6,18,000"
+                ]
+              ]
+            },
+            {
+              "kind": "note",
+              "text": "Settlement basis to be decided as per policy terms. Netravati Salvage Traders have offered to buy the wreck at this value for 30 days. The wreck is presently stored at Coastal Auto Works, Mangaluru."
+            },
+            {
+              "kind": "signature",
+              "text": "Anil Rego\nLicensed Surveyor and Loss Assessor, Kudla Surveyors and Loss Assessors"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "doc_id": "C019-D02",
+      "page": 1,
+      "fact": "Policy period 15/06/2026 to 14/06/2027 (Section I, no I(A)/I(B) split); IDV Rs 7,40,000; compulsory deductible Rs 2,000"
+    },
+    {
+      "doc_id": "C019-D05",
+      "page": 1,
+      "fact": "Accident on 22/08/2026: vehicle rolled into a ravine on a ghat road"
+    },
+    {
+      "doc_id": "C019-D08",
+      "page": 2,
+      "fact": "Retrieval Rs 15,000 plus repair after depreciation Rs 5,95,000 = Rs 6,10,000, above 75% of IDV (Rs 5,55,000); wreck value Rs 1,20,000; report dated 05/09/2026"
+    },
+    {
+      "doc_id": "C019-D04",
+      "page": 1,
+      "fact": "Decision of 10/09/2026: CTL cash settlement offered at IDV 7,40,000 less deductible 2,000 = Rs 7,38,000 with the Company taking the wreck under Condition 3, subject to consent and handover; not paid; Company does not agree to the insured keeping the wreck"
+    },
+    {
+      "doc_id": "C019-D01",
+      "page": 1,
+      "fact": "Customer has refused the offer, has not handed over the wreck or RC, and asks to keep the wreck and be paid Rs 6,18,000, relying on the wording effective 01/08/2026"
+    }
+  ]
+}

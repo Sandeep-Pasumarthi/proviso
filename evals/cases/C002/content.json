@@ -1,0 +1,256 @@
+{
+  "case_id": "C002",
+  "identifiers": {
+    "policy_number": "PGI/HLT/2025/318407",
+    "claim_number": "CLM-HL-26-04192",
+    "hospital_uhid": "VLH-UH-0528841",
+    "ip_number": "IP/26/03317",
+    "bill_number": "VLH/IP/2026/07731",
+    "acknowledgement_number": "ACK-NGP-26-11865",
+    "icd10_code": "K35.8",
+    "procedure_code": "0DTJ4ZZ"
+  },
+  "realism": ["irrelevant_grievance"],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C002-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint regarding non-settlement of reimbursement claim",
+      "issued_on": "2026-06-20",
+      "issuer": "Arjun Deshmukh",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "paragraph", "text": "Arjun Deshmukh\nFlat 304, Shree Ganesh Apartments, Pratap Nagar, Nagpur 440022\nMobile: 98XXXXXX12\nDate: 20/06/2026"},
+            {"kind": "paragraph", "text": "To,\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nNagpur Branch"},
+            {"kind": "fields", "rows": [
+              ["Subject", "Complaint against delay in settlement of my hospitalisation claim"],
+              ["Policy No.", "PGI/HLT/2025/318407"],
+              ["Claim No.", "CLM-HL-26-04192"],
+              ["Acknowledgement No.", "ACK-NGP-26-11865"]
+            ]},
+            {"kind": "paragraph", "text": "Dear Sir/Madam,"},
+            {"kind": "paragraph", "text": "I was admitted in emergency at Vidarbha Lifeline Hospital, Nagpur on 22/04/2026 with severe stomach pain and was operated the same day for appendix (laparoscopic appendicectomy). I was discharged on 25/04/2026. I paid the full hospital bill of Rs 85,000 from my own pocket because the treatment was urgent."},
+            {"kind": "paragraph", "text": "I personally submitted my reimbursement claim at your Nagpur branch on 10/05/2026 with the claim form, discharge summary, final itemised bill, investigation reports, operation notes and histopathology report. Your branch gave me acknowledgement no. ACK-NGP-26-11865 dated 10/05/2026 and recorded every document as received. Nobody told me that anything was missing."},
+            {"kind": "paragraph", "text": "Today it is more than 40 days. Till date I have not received any payment, any settlement letter, any rejection letter or even a single query from your side. When I check the status it only shows \"Under process\"."},
+            {"kind": "paragraph", "text": "I must also say that my experience with your customer care has been very bad. I called the toll-free number at least eight times. Each time I was transferred from one department to another and the call got disconnected. On 05/06/2026 one executive was very rude and told me to \"wait like everybody else\" and cut the call. Your mobile app also does not let me log in, the OTP never comes, so I cannot even upload anything or track the claim myself. I had to take leave from office twice to visit your branch."},
+            {"kind": "paragraph", "text": "I request you to:\n1. Settle my claim of Rs 85,000 immediately along with interest for the delay.\n2. Pay me Rs 25,000 as compensation for the harassment, mental tension and loss of working days caused by your staff.\n3. Take action against the call-centre executive who misbehaved with me."},
+            {"kind": "paragraph", "text": "I have paid my premium regularly every year since 2022 and I expected better service. If I do not get a proper reply, I will be forced to approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Yours faithfully,\nArjun Deshmukh"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C002-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy",
+      "issued_on": "2025-09-27",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional)"},
+            {"kind": "heading", "text": "Policy Schedule - Arogya Sanjeevani Policy (Renewal)"},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGI/HLT/2025/318407"],
+              ["Policyholder", "Arjun Deshmukh"],
+              ["Address", "Flat 304, Shree Ganesh Apartments, Pratap Nagar, Nagpur 440022"],
+              ["Mobile", "98XXXXXX12"],
+              ["Policy period", "From 00:00 hrs of 01/10/2025 to midnight of 30/09/2026"],
+              ["Continuous cover since", "01/10/2022"],
+              ["Cover type", "Individual"],
+              ["Sum insured", "Rs 5,00,000"],
+              ["Co-payment", "5% on every claim"],
+              ["Premium", "Rs 8,742 (GST: exempt)"],
+              ["Servicing branch", "Nagpur"],
+              ["Date of issue", "27/09/2025"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Age", "Gender", "Declared conditions"], "rows": [
+              ["Arjun Deshmukh", "Self", "29", "Male", "None"]
+            ]},
+            {"kind": "note", "text": "This schedule is to be read with the policy wording and any endorsements. Claims under this policy are serviced in-house by the Company."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C002-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement of Hospitalisation Expenses",
+      "issued_on": "2026-05-10",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM-HL-26-04192"],
+              ["Policy No.", "PGI/HLT/2025/318407"],
+              ["Name of insured patient", "Arjun Deshmukh (Self), age 29, Male"],
+              ["Hospital", "Vidarbha Lifeline Hospital, Dhantoli, Nagpur"],
+              ["Hospital UHID / IP No.", "VLH-UH-0528841 / IP/26/03317"],
+              ["Date and time of admission", "22/04/2026 09:40"],
+              ["Date and time of discharge", "25/04/2026 11:15"],
+              ["Type of admission", "Emergency"],
+              ["Diagnosis (ICD-10)", "Acute appendicitis (K35.8)"],
+              ["Procedure", "Laparoscopic appendicectomy (0DTJ4ZZ)"],
+              ["Injury / accident", "No"],
+              ["Final bill No.", "VLH/IP/2026/07731 dated 25/04/2026"],
+              ["Amount claimed", "Rs 85,000"],
+              ["Pre/post-hospitalisation expenses claimed", "Nil"],
+              ["Other insurance", "None"]
+            ]},
+            {"kind": "table", "columns": ["Document enclosed", "Enclosed"], "rows": [
+              ["Duly signed claim form", "Yes"],
+              ["Discharge summary (original)", "Yes"],
+              ["Final itemised hospital bill (original)", "Yes"],
+              ["Investigation report (ultrasound)", "Yes"],
+              ["Operation notes and histopathology report", "Yes"]
+            ]},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given above is true and complete to the best of my knowledge."},
+            {"kind": "signature", "text": "Signature of claimant: Arjun Deshmukh\nPlace: Nagpur   Date: 10/05/2026"},
+            {"kind": "fields", "rows": [
+              ["For office use - Received at", "Nagpur Branch"],
+              ["Date of receipt", "10/05/2026"],
+              ["Acknowledgement No.", "ACK-NGP-26-11865"],
+              ["Documents checked against checklist", "All items listed above received"],
+              ["Received by", "S. Wankhede, Claims Desk"]
+            ]}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C002-D04",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Discharge Summary",
+      "issued_on": "2026-04-25",
+      "issuer": "Vidarbha Lifeline Hospital, Nagpur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Vidarbha Lifeline Hospital - Department of General and Laparoscopic Surgery"},
+            {"kind": "heading", "text": "Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Arjun Deshmukh"],
+              ["Age / Gender", "29 years / Male"],
+              ["UHID / IP No.", "VLH-UH-0528841 / IP/26/03317"],
+              ["Date and time of admission", "22/04/2026 09:40 (through Emergency)"],
+              ["Date and time of discharge", "25/04/2026 11:15"],
+              ["Ward / Bed", "General Ward, Bed GW-14"],
+              ["Consultant", "Dr. Ravindra Kolte, MS (General Surgery)"],
+              ["Final diagnosis", "Acute appendicitis without perforation - ICD-10 K35.8"],
+              ["Procedure", "Emergency laparoscopic appendicectomy under general anaesthesia on 22/04/2026 - ICD-10-PCS 0DTJ4ZZ"]
+            ]},
+            {"kind": "paragraph", "text": "Presenting complaints: Pain in the abdomen since the night of 21/04/2026, starting around the umbilicus and shifting to the right lower abdomen, with nausea, two episodes of vomiting and low-grade fever."},
+            {"kind": "paragraph", "text": "Past history: No previous episodes of similar pain. No known diabetes, hypertension or other chronic illness. No previous surgery. No known drug allergy."},
+            {"kind": "paragraph", "text": "On examination: Temperature 100.4 F, pulse 102/min, BP 124/80 mmHg. Tenderness and guarding in the right iliac fossa, McBurney's point tender, rebound tenderness present."},
+            {"kind": "paragraph", "text": "Investigations: Total leucocyte count 14,800/cmm, CRP 48 mg/L, urine routine normal. Ultrasound abdomen (22/04/2026): non-compressible, inflamed appendix of 9 mm diameter with periappendiceal fat stranding, no collection."},
+            {"kind": "paragraph", "text": "Operative findings and course: Laparoscopy showed an inflamed, oedematous appendix without perforation. Appendicectomy completed laparoscopically; specimen sent for histopathology. Post-operative period uneventful. Orally allowed on day 1, mobilised, wound healthy. Histopathology: acute suppurative appendicitis."},
+            {"kind": "paragraph", "text": "Condition at discharge: Stable, afebrile, tolerating normal diet.\nAdvice on discharge: Tab. Cefuroxime 500 mg twice daily for 5 days, Tab. Paracetamol 650 mg as needed, avoid heavy lifting for 4 weeks, review in surgical OPD after 7 days."},
+            {"kind": "signature", "text": "Dr. Ravindra Kolte, MS (General Surgery)\nConsultant Surgeon, Vidarbha Lifeline Hospital, Dhantoli, Nagpur"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C002-D05",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final In-patient Bill",
+      "issued_on": "2026-04-25",
+      "issuer": "Vidarbha Lifeline Hospital, Nagpur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Vidarbha Lifeline Hospital, Dhantoli, Nagpur - Final In-patient Bill"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "VLH/IP/2026/07731"],
+              ["Bill date", "25/04/2026"],
+              ["Patient", "Arjun Deshmukh, 29 / Male"],
+              ["UHID / IP No.", "VLH-UH-0528841 / IP/26/03317"],
+              ["Admission / Discharge", "22/04/2026 09:40 / 25/04/2026 11:15"],
+              ["Ward", "General Ward"],
+              ["Payer", "Self (cash / card)"]
+            ]},
+            {"kind": "table", "columns": ["Sl", "Description", "Qty / Days", "Rate (Rs)", "Amount (Rs)", "Category"], "rows": [
+              ["1", "Room rent - General Ward (incl. nursing)", "3 days", "4,000", "12,000", "Room"],
+              ["2", "Surgeon's fee - laparoscopic appendicectomy", "1", "22,000", "22,000", "Medical"],
+              ["3", "Assistant surgeon's fee", "1", "4,000", "4,000", "Medical"],
+              ["4", "Anaesthetist's fee", "1", "6,500", "6,500", "Medical"],
+              ["5", "Operation theatre charges (laparoscopy)", "1", "12,000", "12,000", "Medical"],
+              ["6", "Consultant visit charges", "6 visits", "500", "3,000", "Medical"],
+              ["7", "Laboratory investigations (CBC, CRP, LFT, RFT, urine)", "1", "3,600", "3,600", "Medical"],
+              ["8", "Ultrasound abdomen", "1", "1,800", "1,800", "Medical"],
+              ["9", "Histopathology - appendix specimen", "1", "1,500", "1,500", "Medical"],
+              ["10", "Medicines, injections and IV fluids (pharmacy)", "-", "-", "9,200", "Medical"],
+              ["11", "Sutures, endo-clips and specimen retrieval bag", "1", "7,000", "7,000", "Medical"],
+              ["12", "Food charges - attendant", "3 days", "300", "900", "Services"],
+              ["13", "Laundry charges", "3 days", "100", "300", "Services"],
+              ["14", "Mineral water", "1", "500", "500", "Services"],
+              ["15", "Telephone charges", "1", "200", "200", "Services"],
+              ["16", "Certificate charges (medical certificate)", "1", "300", "300", "Services"],
+              ["17", "Photocopies charges", "1", "200", "200", "Services"]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Gross total", "Rs 85,000"],
+              ["Discount", "Nil"],
+              ["Net amount payable", "Rs 85,000"],
+              ["Amount received", "Rs 85,000 (Receipt No. VLH-RC-26-20518, 25/04/2026)"],
+              ["Balance", "Nil"]
+            ]},
+            {"kind": "signature", "text": "Billing Executive, Vidarbha Lifeline Hospital\n(Computer-generated bill; signature not required)"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C002-D06",
+      "type": "medical_records",
+      "role": "evidence",
+      "title": "Investigation Reports and Surgeon's Notes",
+      "issued_on": "2026-04-24",
+      "issuer": "Vidarbha Lifeline Hospital, Nagpur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Vidarbha Lifeline Hospital - Medical Records Extract"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Arjun Deshmukh, 29 / Male"],
+              ["UHID / IP No.", "VLH-UH-0528841 / IP/26/03317"]
+            ]},
+            {"kind": "heading", "text": "1. Ultrasound Abdomen and Pelvis - 22/04/2026 10:20"},
+            {"kind": "paragraph", "text": "Findings: Blind-ending, non-compressible tubular structure in the right iliac fossa, diameter 9 mm, with surrounding echogenic fat and increased wall vascularity. No appendicolith seen. No free fluid or collection. Liver, gall bladder, kidneys and urinary bladder normal.\nImpression: Features suggestive of acute appendicitis. No evidence of perforation.\nReported by: Dr. Meena Bhagat, MD (Radiology)"},
+            {"kind": "heading", "text": "2. Surgeon's Admission and Pre-operative Note - 22/04/2026 11:05"},
+            {"kind": "paragraph", "text": "29-year-old male with right lower abdominal pain since last night, migratory from the periumbilical region, with vomiting and fever. RIF tenderness with guarding. TLC 14,800/cmm, CRP 48 mg/L. USG confirms acute appendicitis. First episode; patient denies any earlier attack of abdominal pain, no past surgery, no chronic illness. Alvarado score 8. Plan: emergency laparoscopic appendicectomy under GA. Risks explained, consent taken.\nDr. Ravindra Kolte, MS"},
+            {"kind": "heading", "text": "3. Operation Note - 22/04/2026 13:30 to 14:25"},
+            {"kind": "paragraph", "text": "Procedure: Laparoscopic appendicectomy (three-port), ICD-10-PCS 0DTJ4ZZ. Findings: inflamed, oedematous appendix, retrocaecal, no perforation, no pus in the pelvis. Base secured with endo-clips; specimen retrieved in a bag. Haemostasis achieved. Blood loss minimal.\nSurgeon: Dr. Ravindra Kolte, MS; Anaesthetist: Dr. Sunil Pande, MD"},
+            {"kind": "heading", "text": "4. Histopathology Report - 24/04/2026"},
+            {"kind": "paragraph", "text": "Specimen: Appendix, 6.5 cm. Microscopy: transmural neutrophilic infiltrate with mucosal ulceration. No granuloma, no malignancy.\nDiagnosis: Acute suppurative appendicitis (ICD-10 K35.8).\nDr. Kavita Thool, MD (Pathology)"}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C002-D02", "page": 1, "fact": "Policy period 01/10/2025 to 30/09/2026; continuous cover since 01/10/2022; sum insured Rs 5,00,000; co-payment 5% on every claim; no declared conditions"},
+    {"doc_id": "C002-D04", "page": 1, "fact": "Emergency admission 22/04/2026 09:40, discharged 25/04/2026 11:15, general ward; acute appendicitis (K35.8) treated by laparoscopic appendicectomy; no past history"},
+    {"doc_id": "C002-D06", "page": 1, "fact": "Ultrasound and histopathology confirm acute appendicitis; surgeon notes first episode, no earlier attack or chronic illness"},
+    {"doc_id": "C002-D05", "page": 1, "fact": "Bill total Rs 85,000; room rent 3 days x Rs 4,000 = Rs 12,000; includes attendant food Rs 900, laundry Rs 300, mineral water Rs 500, telephone Rs 200, certificate charges Rs 300 and photocopies Rs 200"},
+    {"doc_id": "C002-D03", "page": 1, "fact": "Claim for Rs 85,000 received at Nagpur branch on 10/05/2026 with all checklist documents (ACK-NGP-26-11865)"},
+    {"doc_id": "C002-D01", "page": 1, "fact": "As of 20/06/2026 no payment, decision or query received since submission on 10/05/2026; customer also demands Rs 25,000 for harassment"}
+  ]
+}

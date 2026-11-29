@@ -1,0 +1,357 @@
+{
+  "case_id": "C022",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2505/0261147",
+    "claim_number": "CLM/M/26/0034518",
+    "registration_number": "GA 07 L 3390",
+    "survey_ref": "SR/GOA/26/0388",
+    "driving_licence_number": "GA07 20040012963",
+    "chassis_number": "MZ7SD15E8N4K20614",
+    "engine_number": "H15S-4410286",
+    "estimate_ref": "MMW/EST/26/0127",
+    "invoice_number": "MMW/INV/26/0219"
+  },
+  "realism": [],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C022-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint regarding depreciation deducted on claim CLM/M/26/0034518",
+      "issued_on": "2026-04-08",
+      "issuer": "Sunil Kamath",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "paragraph", "text": "Sunil Kamath\nH. No. 214, Altinho\nPanaji 403001, Goa\nMobile: 98XXXXXX41\n\nDate: 08/04/2026"},
+            {"kind": "paragraph", "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nPanaji Branch"},
+            {"kind": "heading", "text": "Subject: Short settlement of claim CLM/M/26/0034518 - Policy PGIL/MOT/2505/0261147 - GA 07 L 3390"},
+            {"kind": "paragraph", "text": "Dear Sir/Madam,"},
+            {"kind": "paragraph", "text": "My sedan GA 07 L 3390 was damaged on 10/03/2026 when it hit a truck parked without lights near Porvorim. I reported the claim on 11/03/2026. The car was repaired at Mandovi Motor Works, Porvorim, whose bill No. MMW/INV/26/0219 came to Rs 1,25,000. On 26/03/2026 your Company paid me only Rs 94,000."},
+            {"kind": "paragraph", "text": "Your letter says 25% depreciation was taken on the metal parts because the car is 'more than three years old'. This is wrong. The car was manufactured in December 2022 but it stood with the dealer and was registered in my name only on 02/05/2023. Your Company has insured it from that very day. On the date of the accident it was 2 years and about 10 months old, so the depreciation on metal parts should be 15% and not 25%."},
+            {"kind": "paragraph", "text": "I also do not understand why the front bumper and the radiator grille were cut by 50%. These are parts of the same car, and when the car is less than three years old all its parts should be depreciated at the same rate of 15%. Charging 50% on two parts of a nearly new car is not fair."},
+            {"kind": "paragraph", "text": "By my calculation the parts of Rs 1,00,000 less 15% come to Rs 85,000. With labour of Rs 25,000 and less the deductible of Rs 1,000, I should have received Rs 1,09,000. Please pay me the balance of Rs 15,000 at the earliest."},
+            {"kind": "paragraph", "text": "Enclosures: copy of RC, settlement letter dated 26/03/2026, bill No. MMW/INV/26/0219."},
+            {"kind": "signature", "text": "Yours faithfully,\nSunil Kamath"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C022-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Private Car Package Policy",
+      "issued_on": "2025-04-28",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional)"},
+            {"kind": "heading", "text": "Schedule of Insurance - Private Car Package Policy"},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGIL/MOT/2505/0261147"],
+              ["Previous policy No.", "PGIL/MOT/2405/0187730"],
+              ["Insured", "Sunil Kamath"],
+              ["Address", "H. No. 214, Altinho, Panaji 403001, Goa"],
+              ["Period of insurance", "From 00:00 hrs on 02/05/2025 to midnight of 01/05/2026"],
+              ["Insured with the Company since", "02/05/2023"],
+              ["Cover", "Package Policy: Section I - Own Damage; Section II - Liability to Third Parties; Section III - PA Owner-Driver"],
+              ["Registration No.", "GA 07 L 3390"],
+              ["Make / Model / Body", "Halden Motors Aura VX / Sedan"],
+              ["Cubic capacity / Seating", "1497 cc / 5"],
+              ["Year of manufacture", "2022"],
+              ["Chassis No.", "MZ7SD15E8N4K20614"],
+              ["Engine No.", "H15S-4410286"],
+              ["Insured's Declared Value (IDV)", "Rs 6,10,000"],
+              ["Compulsory deductible (IMT 22)", "Rs 1,000"],
+              ["Voluntary deductible (IMT 22A)", "Nil"],
+              ["No Claim Bonus", "25%"],
+              ["Add-on covers", "None"],
+              ["Total premium (incl. GST)", "Rs 15,236"]
+            ]},
+            {"kind": "note", "text": "Limitations as to use: use only for social, domestic and pleasure purposes and for the insured's business. This schedule is to be read with the policy wording, conditions and endorsements."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory, Panaji Branch\nDate of issue: 28/04/2025"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C022-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Own Damage",
+      "issued_on": "2026-03-11",
+      "issuer": "Sunil Kamath",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Accidental Damage)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM/M/26/0034518"],
+              ["Policy No.", "PGIL/MOT/2505/0261147"],
+              ["Name of insured", "Sunil Kamath"],
+              ["Registration No.", "GA 07 L 3390"],
+              ["Chassis No. / Engine No.", "MZ7SD15E8N4K20614 / H15S-4410286"],
+              ["Date and time of accident", "10/03/2026, about 21:40 hrs"],
+              ["Place of accident", "Service road of the highway near Porvorim, Bardez"],
+              ["Driver at the time", "Sunil Kamath (self)"],
+              ["Driving licence No. / valid till", "GA07 20040012963 / 20/07/2028"],
+              ["Description of accident", "A loaded truck was parked on the service road without lights or reflectors. I saw it late and the front of my car hit its rear"],
+              ["Injuries / third-party damage", "None"],
+              ["Police informed", "No; no injury and no damage to the truck"],
+              ["Present location of vehicle", "Mandovi Motor Works, Porvorim"],
+              ["Repairer's estimate", "No. MMW/EST/26/0127, Rs 1,38,500"],
+              ["Date of intimation to Company", "11/03/2026"]
+            ]},
+            {"kind": "paragraph", "text": "I declare that the above particulars are true and complete to the best of my knowledge."},
+            {"kind": "signature", "text": "Sunil Kamath\nPlace: Panaji   Date: 11/03/2026"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C022-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Settlement of claim CLM/M/26/0034518",
+      "issued_on": "2026-03-26",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Panaji",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Panaji"},
+            {"kind": "fields", "rows": [
+              ["Ref.", "MCH/GOA/PL/26/0091"],
+              ["Date", "26/03/2026"],
+              ["To", "Mr Sunil Kamath, H. No. 214, Altinho, Panaji 403001"],
+              ["Policy No.", "PGIL/MOT/2505/0261147"],
+              ["Claim No.", "CLM/M/26/0034518"],
+              ["Vehicle", "GA 07 L 3390"],
+              ["Date of accident", "10/03/2026"]
+            ]},
+            {"kind": "paragraph", "text": "Dear Sir,"},
+            {"kind": "paragraph", "text": "We refer to your claim for accidental damage to the above vehicle and to the report of the licensed surveyor, ref. SR/GOA/26/0388 dated 20/03/2026, against bill No. MMW/INV/26/0219 of Mandovi Motor Works for Rs 1,25,000."},
+            {"kind": "paragraph", "text": "The claim has been settled as a partial loss under Condition 3(b) of the policy, on the repair cost assessed by the surveyor less depreciation on parts replaced as set out in Section I. The vehicle was manufactured in December 2022 and was more than three years old on the date of accident, so depreciation at 25% has been applied to metal parts. Rubber, nylon and plastic parts carry depreciation at 50%. No depreciation is applied to labour. The compulsory deductible under IMT 22 is deducted as shown in your schedule."},
+            {"kind": "table", "columns": ["Item", "Assessed (Rs)", "Depreciation (Rs)", "Allowed (Rs)"], "rows": [
+              ["Metal parts", "80,000", "20,000 (25%)", "60,000"],
+              ["Rubber, nylon and plastic parts", "20,000", "10,000 (50%)", "10,000"],
+              ["Labour", "25,000", "Nil", "25,000"],
+              ["Total", "1,25,000", "30,000", "95,000"],
+              ["Less: compulsory deductible (IMT 22)", "", "", "1,000"],
+              ["Amount paid", "", "", "94,000"]
+            ]},
+            {"kind": "paragraph", "text": "Rs 94,000 has been paid today by NEFT to your bank account registered with us. With this payment the claim stands settled in full."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional)\nSavio Fernandes\nManager - Motor Claims"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C022-D05",
+      "type": "driving_licence",
+      "role": "evidence",
+      "title": "Driving Licence GA07 20040012963",
+      "issued_on": "2018-07-16",
+      "issuer": "Licensing Authority, RTO Panaji",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Union of India - Driving Licence (Goa)"},
+            {"kind": "fields", "rows": [
+              ["DL No.", "GA07 20040012963"],
+              ["Name", "Sunil Kamath"],
+              ["Date of birth", "21/07/1978"],
+              ["Address", "H. No. 214, Altinho, Panaji 403001"],
+              ["Date of first issue", "09/02/2004"],
+              ["Date of issue (renewal)", "16/07/2018"],
+              ["Class of vehicle", "LMV (non-transport), MCWG"],
+              ["Validity (non-transport)", "Up to 20/07/2028"],
+              ["Endorsements / disqualification", "None"]
+            ]},
+            {"kind": "signature", "text": "Licensing Authority, RTO Panaji"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C022-D06",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - GA 07 L 3390",
+      "issued_on": "2023-05-02",
+      "issuer": "Regional Transport Office, Panaji",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Government of Goa - Certificate of Registration"},
+            {"kind": "fields", "rows": [
+              ["Registration No.", "GA 07 L 3390"],
+              ["Date of first registration", "02/05/2023"],
+              ["Registration valid up to", "01/05/2038"],
+              ["Registered owner", "Sunil Kamath"],
+              ["Address", "H. No. 214, Altinho, Panaji 403001"],
+              ["Vehicle class", "Motor Car (LMV), non-transport"],
+              ["Maker / Model", "Halden Motors / Aura VX"],
+              ["Body type / Colour", "Sedan / Grey"],
+              ["Month and year of manufacture", "12/2022"],
+              ["Fuel", "Petrol"],
+              ["Cubic capacity", "1497 cc"],
+              ["Seating capacity", "5"],
+              ["Chassis No.", "MZ7SD15E8N4K20614"],
+              ["Engine No.", "H15S-4410286"],
+              ["Hypothecated to", "None"]
+            ]},
+            {"kind": "signature", "text": "Registering Authority, RTO Panaji"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C022-D07",
+      "type": "survey_report",
+      "role": "evidence",
+      "title": "Motor Survey and Loss Assessment Report SR/GOA/26/0388",
+      "issued_on": "2026-03-20",
+      "issuer": "Konkan Loss Assessors, Margao",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Konkan Loss Assessors - Final Survey Report (Own Damage)"},
+            {"kind": "fields", "rows": [
+              ["Report ref. / date", "SR/GOA/26/0388 / 20/03/2026"],
+              ["Surveyor", "Prakash Dessai, IRDAI licence SLA/GOA/0287 (motor)"],
+              ["Appointed on", "11/03/2026"],
+              ["Inspected", "12/03/2026 (at repairer's workshop, before and after dismantling); 19/03/2026 (re-inspection after repair)"],
+              ["Claim No. / Policy No.", "CLM/M/26/0034518 / PGIL/MOT/2505/0261147"],
+              ["Vehicle", "GA 07 L 3390, 1497 cc, chassis MZ7SD15E8N4K20614, engine H15S-4410286"],
+              ["Month of manufacture", "12/2022"],
+              ["Age of vehicle on date of loss", "3 years 3 months (reckoned from month of manufacture)"],
+              ["Date of accident", "10/03/2026"],
+              ["Driver / DL", "Sunil Kamath / GA07 20040012963, valid to 20/07/2028"],
+              ["Repairer / estimate", "Mandovi Motor Works, Porvorim / MMW/EST/26/0127 for Rs 1,38,500"],
+              ["Final bill", "MMW/INV/26/0219 dated 19/03/2026 for Rs 1,25,000"]
+            ]},
+            {"kind": "paragraph", "text": "Cause of loss: Frontal impact with the rear of a stationary truck. Damage to the front end is consistent with the stated cause. There was no third-party injury or property damage, and the matter was not reported to the police. LH headlamp (Rs 9,000) and fog lamp (Rs 4,500) in the estimate were found serviceable after realignment and are not allowed; they do not appear in the final bill."},
+            {"kind": "table", "columns": ["Parts replaced", "Material", "Assessed (Rs)"], "rows": [
+              ["Bonnet", "Metal", "18,500"],
+              ["Radiator support panel", "Metal", "14,000"],
+              ["Front cross member", "Metal", "9,500"],
+              ["LH front fender", "Metal", "8,000"],
+              ["Radiator assembly", "Metal", "16,000"],
+              ["AC condenser", "Metal", "14,000"],
+              ["Front bumper", "Plastic", "12,500"],
+              ["Radiator grille", "Plastic", "7,500"]
+            ]}
+          ]
+        },
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Assessment of loss - SR/GOA/26/0388"},
+            {"kind": "table", "columns": ["Head", "Assessed (Rs)", "Depreciation", "Net (Rs)"], "rows": [
+              ["Metal parts", "80,000", "25% = 20,000", "60,000"],
+              ["Rubber, nylon and plastic parts", "20,000", "50% = 10,000", "10,000"],
+              ["Labour (removing, refitting and denting)", "25,000", "Nil", "25,000"],
+              ["Total", "1,25,000", "30,000", "95,000"],
+              ["Less: compulsory deductible as per schedule", "", "", "1,000"],
+              ["Net loss assessed", "", "", "94,000"]
+            ]},
+            {"kind": "note", "text": "Assessed amounts are inclusive of GST and agree with the repairer's final bill MMW/INV/26/0219. Salvage of replaced parts is of negligible value and has been left with the repairer."},
+            {"kind": "signature", "text": "Prakash Dessai\nLicensed Surveyor and Loss Assessor, Konkan Loss Assessors"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C022-D08",
+      "type": "repair_estimate",
+      "role": "evidence",
+      "title": "Repair Estimate MMW/EST/26/0127",
+      "issued_on": "2026-03-11",
+      "issuer": "Mandovi Motor Works, Porvorim",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Mandovi Motor Works - Estimate of Repairs"},
+            {"kind": "fields", "rows": [
+              ["Estimate No. / date", "MMW/EST/26/0127 / 11/03/2026"],
+              ["Customer", "Sunil Kamath"],
+              ["Vehicle", "GA 07 L 3390, Halden Aura VX, chassis MZ7SD15E8N4K20614"],
+              ["Insurer / claim No.", "Proviso General Insurance Ltd (fictional) / CLM/M/26/0034518"]
+            ]},
+            {"kind": "table", "columns": ["Item", "Amount (Rs)"], "rows": [
+              ["Bonnet", "18,500"],
+              ["Radiator support panel", "14,000"],
+              ["Front cross member", "9,500"],
+              ["LH front fender", "8,000"],
+              ["Radiator assembly", "16,000"],
+              ["AC condenser", "14,000"],
+              ["Front bumper", "12,500"],
+              ["Radiator grille", "7,500"],
+              ["LH headlamp assembly", "9,000"],
+              ["LH fog lamp", "4,500"],
+              ["Labour (removing, refitting and denting)", "25,000"],
+              ["Total estimate (incl. GST)", "1,38,500"]
+            ]},
+            {"kind": "note", "text": "Estimate subject to change after dismantling. Prices as on date of estimate."},
+            {"kind": "signature", "text": "For Mandovi Motor Works\nService Advisor"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C022-D09",
+      "type": "final_invoice",
+      "role": "evidence",
+      "title": "Tax Invoice MMW/INV/26/0219",
+      "issued_on": "2026-03-19",
+      "issuer": "Mandovi Motor Works, Porvorim",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Mandovi Motor Works - Tax Invoice"},
+            {"kind": "fields", "rows": [
+              ["Invoice No. / date", "MMW/INV/26/0219 / 19/03/2026"],
+              ["Customer", "Sunil Kamath, H. No. 214, Altinho, Panaji"],
+              ["Vehicle", "GA 07 L 3390, chassis MZ7SD15E8N4K20614, engine H15S-4410286"],
+              ["Against estimate", "MMW/EST/26/0127"],
+              ["Insurance claim", "CLM/M/26/0034518"]
+            ]},
+            {"kind": "table", "columns": ["Description", "Amount (Rs)"], "rows": [
+              ["Bonnet", "18,500"],
+              ["Radiator support panel", "14,000"],
+              ["Front cross member", "9,500"],
+              ["LH front fender", "8,000"],
+              ["Radiator assembly", "16,000"],
+              ["AC condenser", "14,000"],
+              ["Front bumper", "12,500"],
+              ["Radiator grille", "7,500"],
+              ["Labour (removing, refitting and denting)", "25,000"],
+              ["Invoice total (incl. GST)", "1,25,000"]
+            ]},
+            {"kind": "note", "text": "LH headlamp and fog lamp realigned at no charge. Vehicle delivered to customer on 19/03/2026."},
+            {"kind": "signature", "text": "For Mandovi Motor Works\nAuthorised Signatory"}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C022-D02", "page": 1, "fact": "Policy period 02/05/2025 to 01/05/2026; compulsory deductible Rs 1,000; voluntary deductible Nil"},
+    {"doc_id": "C022-D06", "page": 1, "fact": "Date of first registration 02/05/2023 (manufactured 12/2022)"},
+    {"doc_id": "C022-D07", "page": 1, "fact": "Survey of 20/03/2026 reckons age 3 years 3 months from the month of manufacture; accident 10/03/2026"},
+    {"doc_id": "C022-D07", "page": 2, "fact": "Assessed metal parts Rs 80,000 at 25%, plastic parts Rs 20,000 at 50%, labour Rs 25,000; net Rs 94,000 after Rs 1,000 deductible"},
+    {"doc_id": "C022-D04", "page": 1, "fact": "Rs 94,000 paid on 26/03/2026 under Condition 3(b), metal at 25% and plastic at 50%"},
+    {"doc_id": "C022-D01", "page": 1, "fact": "Complaint of 08/04/2026 disputes 25% on metal and asks for plastic bumper and grille at 15% as well; claims Rs 15,000 more"}
+  ]
+}

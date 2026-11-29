@@ -1,0 +1,30 @@
+{"case_id":"C001","decision":"Uphold","version":"v2","payment":38000,"cited_clauses":["health:v2:3.day-care-treatment","health:v2:4.1.note1","health:v2:4.7","health:v2:9.3","health:v2:9.4.ii"]}
+{"case_id":"C002","decision":"Uphold","version":"v2","payment":78470,"cited_clauses":["health:v2:4.1","health:v2:4.7","health:v2:9.3","health:v2:9.4.i","health:v2:9.4.ii"]}
+{"case_id":"C003","decision":"Uphold","version":"v2","payment":152000,"cited_clauses":["health:v2:8","health:v2:6.1.d","health:v2:10.1","health:v2:4.7","health:v2:9.3","health:v2:9.4.ii"]}
+{"case_id":"C004","decision":"Reject","version":"v1","cited_clauses":["health:v1:3.37","health:v1:6.1.a"]}
+{"case_id":"C005","decision":"Reject","version":"v1","cited_clauses":["health:v1:3.21","health:v1:4.1.note1","health:v1:7.1"]}
+{"case_id":"C006","decision":"Reject","version":"v2","cited_clauses":["health:v2:3.pre-existing-disease","health:v2:6.1.a"]}
+{"case_id":"C007","decision":"Partial","version":"v1","payment":14250,"cited_clauses":["health:v1:4.1.i","health:v1:4.1.note2","health:v1:4.7","health:v1:9.3"]}
+{"case_id":"C008","decision":"Partial","version":"v2","payment":38000,"cited_clauses":["health:v2:4.1.1.i","health:v2:4.3","health:v2:4.7","health:v2:9.3"]}
+{"case_id":"C009","decision":"Partial","version":"v1","payment":24489,"cited_clauses":["health:v1:4.1.i","health:v1:4.1.ii","health:v1:4.1.note2","health:v1:4.7","health:v1:9.3"]}
+{"case_id":"C010","decision":"Request info","version":"v1","cited_clauses":["health:v1:6.3.a","health:v1:6.3.ii"]}
+{"case_id":"C011","decision":"Request info","version":"v2","cited_clauses":["health:v2:6.2.i","health:v2:9.1.1.vi","health:v2:9.2"]}
+{"case_id":"C012","decision":"Request info","version":"v1","cited_clauses":["health:v1:9.2"]}
+{"case_id":"C013","decision":"Escalate","version":"v1","cited_clauses":["health:v1:9.4.ii"]}
+{"case_id":"C014","decision":"Escalate","version":"v2","cited_clauses":["health:v2:10.9"]}
+{"case_id":"C015","decision":"Escalate","version":"v1","cited_clauses":["health:v1:3.14","health:v1:3.21","health:v1:4.1.note1"]}
+{"case_id":"C016","decision":"Uphold","version":"v1","payment":479000,"cited_clauses":["motor:v1:s1.2","motor:v1:cond.1","motor:v1:idv","motor:v1:ded","motor:v1:imt.22"]}
+{"case_id":"C017","decision":"Uphold","version":"v1","payment":619000,"cited_clauses":["motor:v1:s1.2","motor:v1:idv","motor:v1:ded","motor:v1:imt.22"]}
+{"case_id":"C018","decision":"Uphold","version":"v2","payment":83950,"cited_clauses":["motor:v2:s1a.vi","motor:v2:s1.exc.c","motor:v2:s1.dep.i","motor:v2:s1.dep.iv","motor:v2:s1.dep.v","motor:v2:s1.tow","motor:v2:ded","motor:v2:imt.22"]}
+{"case_id":"C019","decision":"Reject","version":"v1","cited_clauses":["motor:v1:s1.6","motor:v1:idv","motor:v1:cond.3","motor:v1:cond.3.a","motor:v1:ded","motor:v1:imt.22"]}
+{"case_id":"C020","decision":"Reject","version":"v2","cited_clauses":["motor:v2:cond.iv"]}
+{"case_id":"C021","decision":"Reject","version":"v2","cited_clauses":["motor:v2:s1b"]}
+{"case_id":"C022","decision":"Partial","version":"v1","payment":8000,"cited_clauses":["motor:v1:s1.dep.4","motor:v1:s1.dep.1","motor:v1:imt.22"]}
+{"case_id":"C023","decision":"Partial","version":"v2","payment":9000,"cited_clauses":["motor:v2:s1a.vi","motor:v2:cond.iii.b","motor:v2:s1.dep.iv","motor:v2:s1.dep.v","motor:v2:ded","motor:v2:imt.22","motor:v2:imt.22.a","motor:v2:cis.8"]}
+{"case_id":"C024","decision":"Partial","version":"v1","payment":4000,"cited_clauses":["motor:v1:s1.6","motor:v1:idv","motor:v1:cond.3.b","motor:v1:s1.tow","motor:v1:ded","motor:v1:imt.22","motor:v1:imt.22.a"]}
+{"case_id":"C025","decision":"Request info","version":"v1","cited_clauses":["motor:v1:s1.2"]}
+{"case_id":"C026","decision":"Request info","version":"v2"}
+{"case_id":"C027","decision":"Request info","version":"v2","cited_clauses":["motor:v2:ge.iii","motor:v2:ch5"]}
+{"case_id":"C028","decision":"Escalate","version":"v2","cited_clauses":["motor:v2:ch6.4"]}
+{"case_id":"C029","decision":"Escalate","version":"v1","cited_clauses":["motor:v1:cond.1","motor:v1:s1.6","motor:v1:s1.1","motor:v1:idv","motor:v1:cond.3.a","motor:v1:ded"]}
+{"case_id":"C030","decision":"Escalate","version":"v2"}

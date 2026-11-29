@@ -1,0 +1,253 @@
+{
+  "case_id": "C007",
+  "identifiers": {
+    "policy_number": "PGI/HLT/2023/274518",
+    "claim_number": "CLM-HL-24-01396",
+    "hospital_uhid": "CCH-UHID-24-0031872",
+    "ip_number": "CCH/IP/24/00512",
+    "bill_number": "CCH/FB/24/01187"
+  },
+  "realism": ["multi_issue"],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C007-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against short settlement of health claim",
+      "issued_on": "2024-03-21",
+      "issuer": "Kavita Rao",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "fields", "rows": [
+              ["To", "The Grievance Redressal Officer, Proviso General Insurance Ltd (fictional), Sayyaji Rao Road, Mysuru"],
+              ["From", "Kavita Rao, 1142, 4th Cross, Vijayanagar 2nd Stage, Mysuru 570017"],
+              ["Date", "21/03/2024"],
+              ["Policy No.", "PGI/HLT/2023/274518"],
+              ["Claim No.", "CLM-HL-24-01396"]
+            ]},
+            {"kind": "heading", "text": "Subject: Short payment of my claim no. CLM-HL-24-01396"},
+            {"kind": "paragraph", "text": "Dear Sir/Madam,"},
+            {"kind": "paragraph", "text": "I was admitted to Chamundi City Hospital, Mysuru from 12/02/2024 to 16/02/2024 with dengue fever and a very low platelet count. The hospital bill came to Rs 1,65,000 and I submitted my claim with all documents on 26/02/2024. By your letter dated 08/03/2024 you have paid only Rs 1,02,600. I have studied your calculation and I wish to raise the following points separately."},
+            {"kind": "paragraph", "text": "I accept that my room rent can be allowed only up to Rs 5,000 per day, so Rs 20,000 for 4 days against the Rs 7,500 per day that the hospital charged. I also accept the deduction of Rs 3,000 for attendant food, laundry and such items, and the 5% co-payment. The single room was the only bed available when I was admitted in an emergency, and I did not choose it for luxury."},
+            {"kind": "paragraph", "text": "1. Hospital charges. After removing Rs 3,000 you took the hospital charges as Rs 87,000 and then cut them down to Rs 58,000 by multiplying by 5,000/7,500. The doctors' visits, the blood tests, the scan and the platelet transfusion cost exactly the same whichever room I was lying in. I have already lost the extra room rent. Cutting these charges again by one-third is a double punishment, and no proportionate deduction should apply to them at all."},
+            {"kind": "paragraph", "text": "2. Medicines. You have also reduced my pharmacy bill of Rs 45,000 to Rs 30,000 using the same ratio. The medicines and IV fluids were bought from the hospital pharmacy at printed MRP, and their price has nothing to do with the room. This deduction of Rs 15,000 should not apply either."},
+            {"kind": "paragraph", "text": "My claim should therefore be calculated as Rs 20,000 + Rs 87,000 + Rs 45,000 = Rs 1,52,000, less 5% co-payment of Rs 7,600, which is Rs 1,44,400. As you have paid Rs 1,02,600, please pay me the balance of Rs 41,800 at the earliest. If I do not get a satisfactory reply, I will approach the Insurance Ombudsman, Bengaluru."},
+            {"kind": "paragraph", "text": "Enclosures: copy of your settlement letter dated 08/03/2024, copy of final hospital bill."},
+            {"kind": "signature", "text": "Kavita Rao | 1142, 4th Cross, Vijayanagar 2nd Stage, Mysuru 570017 | Mobile: 98XXXXXX76"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C007-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy",
+      "issued_on": "2023-11-16",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Policy Schedule"},
+            {"kind": "paragraph", "text": "Arogya Sanjeevani Policy - Individual. This schedule forms part of the policy and must be read together with the policy wording."},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGI/HLT/2023/274518"],
+              ["Policyholder", "Kavita Rao"],
+              ["Address", "1142, 4th Cross, Vijayanagar 2nd Stage, Mysuru 570017"],
+              ["Policy period", "From 00:00 hrs of 20/11/2023 to midnight of 19/11/2024"],
+              ["Continuous cover since", "20/11/2021"],
+              ["Sum insured", "Rs 3,00,000"],
+              ["Sum insured history", "Rs 3,00,000 since 20/11/2021 (no change)"],
+              ["Cumulative bonus", "Nil"],
+              ["Co-payment", "5% on every claim"],
+              ["Servicing office", "Mysuru Branch"],
+              ["Premium received", "Rs 14,860 on 16/11/2023"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Gender", "Age", "Sum insured", "Declared pre-existing conditions"], "rows": [
+              ["Kavita Rao", "Self", "Female", "52", "Rs 3,00,000", "None"]
+            ]},
+            {"kind": "note", "text": "Renewal of the previous policy without break. Claims are payable subject to the terms, conditions, limits and exclusions of the policy wording."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional) - Authorised Signatory, Mysuru, 16/11/2023"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C007-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement (Part A)",
+      "issued_on": "2024-02-26",
+      "issuer": "Kavita Rao",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM-HL-24-01396"],
+              ["Policy No.", "PGI/HLT/2023/274518"],
+              ["Name of insured patient", "Kavita Rao, Female, 52 years"],
+              ["Claim intimated on", "13/02/2024"],
+              ["Hospital", "Chamundi City Hospital, Saraswathipuram, Mysuru"],
+              ["UHID / IP No.", "CCH-UHID-24-0031872 / CCH/IP/24/00512"],
+              ["Date and time of admission", "12/02/2024, 08:50"],
+              ["Date and time of discharge", "16/02/2024, 11:15"],
+              ["Type of admission", "Emergency"],
+              ["Room category occupied", "Single room"],
+              ["Diagnosis", "Dengue with warning signs and thrombocytopenia (ICD-10 A97.1, D69.6)"],
+              ["Cashless", "Not availed"],
+              ["Previous claims in current policy year", "None"]
+            ]},
+            {"kind": "table", "columns": ["Expense", "Bill No.", "Amount"], "rows": [
+              ["Hospital final bill", "CCH/FB/24/01187", "Rs 1,65,000"],
+              ["Pre-hospitalisation expenses", "-", "Rs 0"],
+              ["Post-hospitalisation expenses", "-", "Rs 0"],
+              ["Total amount claimed", "", "Rs 1,65,000"]
+            ]},
+            {"kind": "paragraph", "text": "Documents enclosed: original final bill with itemised break-up, discharge summary."},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given in this form is true and correct to the best of my knowledge and I authorise the Company and its representatives to obtain my medical records."},
+            {"kind": "signature", "text": "Kavita Rao, Mysuru, 26/02/2024"},
+            {"kind": "note", "text": "Office use: claim form with all original documents received at Mysuru Branch on 26/02/2024. No further documents pending."}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C007-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Settlement of claim CLM-HL-24-01396",
+      "issued_on": "2024-03-08",
+      "issuer": "Proviso General Insurance Ltd (fictional) - Health Claims Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claims Department, Mysuru"},
+            {"kind": "fields", "rows": [
+              ["Date", "08/03/2024"],
+              ["To", "Ms Kavita Rao, 1142, 4th Cross, Vijayanagar 2nd Stage, Mysuru 570017"],
+              ["Policy No.", "PGI/HLT/2023/274518"],
+              ["Claim No.", "CLM-HL-24-01396"],
+              ["Hospital / period", "Chamundi City Hospital, 12/02/2024 to 16/02/2024"],
+              ["Bill No.", "CCH/FB/24/01187"]
+            ]},
+            {"kind": "heading", "text": "Subject: Settlement of your reimbursement claim"},
+            {"kind": "paragraph", "text": "Dear Madam, your claim for Rs 1,65,000 with all documents was received on 26/02/2024 and has been assessed as follows. Under Clause 4.1 (i), room rent is payable up to 2% of the sum insured of Rs 3,00,000, subject to a maximum of Rs 5,000 per day. You occupied a single room at Rs 7,500 per day for 4 days, so Rs 20,000 is allowed. Items listed in List I of Annexure-A are not payable under Clause 4.7."},
+            {"kind": "paragraph", "text": "As the room was above the admissible limit, Note 2 under Clause 4.1 requires all other expenses incurred at the hospital to be paid in the proportion that the admissible rate (Rs 5,000) bears to the actual rate (Rs 7,500). This ratio has been applied to the hospital charges and to the pharmacy charges. A co-payment of 5% has been deducted under Clause 9.3."},
+            {"kind": "table", "columns": ["Head", "Billed (Rs)", "Deduction basis", "Allowed (Rs)"], "rows": [
+              ["Room rent", "30,000", "4 days x Rs 5,000 (Clause 4.1 (i))", "20,000"],
+              ["Hospital charges", "90,000", "Less List I items Rs 3,000 = 87,000; x 5,000/7,500 (Note 2, Clause 4.1)", "58,000"],
+              ["Pharmacy (medicines)", "45,000", "x 5,000/7,500 (Note 2, Clause 4.1)", "30,000"],
+              ["Total admissible", "1,65,000", "", "1,08,000"],
+              ["Less co-payment 5%", "", "Clause 9.3", "5,400"],
+              ["Amount payable", "", "", "1,02,600"]
+            ]},
+            {"kind": "paragraph", "text": "Rs 1,02,600 has been credited to your registered bank account by NEFT on 08/03/2024 in full and final settlement of this claim. The balance of Rs 62,400 is disallowed for the reasons stated above."},
+            {"kind": "paragraph", "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, Mysuru, quoting the claim number, and thereafter approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Manager - Health Claims, Proviso General Insurance Ltd (fictional), Mysuru"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C007-D05",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Discharge Summary",
+      "issued_on": "2024-02-16",
+      "issuer": "Chamundi City Hospital, Mysuru",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Chamundi City Hospital, Saraswathipuram, Mysuru - Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Kavita Rao, Female, 52 years"],
+              ["UHID / IP No.", "CCH-UHID-24-0031872 / CCH/IP/24/00512"],
+              ["Date and time of admission", "12/02/2024, 08:50 (via Emergency)"],
+              ["Date and time of discharge", "16/02/2024, 11:15"],
+              ["Ward / room", "Single room, 3rd floor (no ICU stay)"],
+              ["Treating consultant", "Dr Prakash Hegde, MD (General Medicine)"],
+              ["Final diagnosis", "Dengue with warning signs (ICD-10 A97.1) with thrombocytopenia (ICD-10 D69.6)"]
+            ]},
+            {"kind": "paragraph", "text": "Presenting complaints: high-grade fever for 4 days with body ache, retro-orbital pain, vomiting and abdominal pain since 1 day. On arrival: temperature 102.4 F, pulse 108/min, BP 100/64 mmHg, petechiae over both forearms."},
+            {"kind": "paragraph", "text": "Past history: no known diabetes, hypertension or other chronic illness. No previous hospitalisation."},
+            {"kind": "paragraph", "text": "Investigations: NS1 antigen positive, dengue IgM positive. Platelet count 38,000/cumm on admission, lowest 14,000/cumm on 13/02/2024, 96,000/cumm at discharge. Haematocrit 46% on admission. SGOT 182 U/L, SGPT 154 U/L. Ultrasound abdomen: gall bladder wall oedema, mild ascites."},
+            {"kind": "paragraph", "text": "Course and treatment: managed with IV fluids as per haematocrit, IV paracetamol, antiemetics and gastric protection, with serial platelet and haematocrit monitoring. Infectious disease opinion taken for dengue with warning signs. Haematology opinion taken for severe thrombocytopenia; two units of single donor platelets transfused on 13/02/2024 on haematology advice for platelet count 14,000/cumm with gum bleeding. Gastroenterology opinion taken for raised liver enzymes and ascites; managed conservatively. Fever settled by 14/02/2024 and platelets recovered steadily. No surgical procedure performed."},
+            {"kind": "paragraph", "text": "Condition at discharge: afebrile, haemodynamically stable, no bleeding. Advice: oral fluids, Tab Paracetamol 650 mg SOS, avoid NSAIDs, repeat CBC after 3 days, review in medicine OPD after 1 week."},
+            {"kind": "signature", "text": "Dr Prakash Hegde, Consultant Physician, Chamundi City Hospital, 16/02/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C007-D06",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final Hospital Bill",
+      "issued_on": "2024-02-16",
+      "issuer": "Chamundi City Hospital, Mysuru",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Chamundi City Hospital, Saraswathipuram, Mysuru - Final Bill (Inpatient)"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "CCH/FB/24/01187"],
+              ["Bill date", "16/02/2024"],
+              ["Patient", "Kavita Rao, Female, 52 years"],
+              ["UHID / IP No.", "CCH-UHID-24-0031872 / CCH/IP/24/00512"],
+              ["Admission / discharge", "12/02/2024 08:50 / 16/02/2024 11:15"],
+              ["Payer", "Self (reimbursement)"]
+            ]},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty", "Rate", "Amount", "Head"], "rows": [
+              ["1", "Single room (bed, boarding, nursing)", "4 days", "7,500", "30,000", "Room"],
+              ["2", "Consultant physician visits", "8", "2,000", "16,000", "Hospital"],
+              ["3", "Infectious disease specialist", "2", "2,500", "5,000", "Hospital"],
+              ["4", "Haematologist consultation", "1", "2,500", "2,500", "Hospital"],
+              ["5", "Duty medical officer", "4 days", "1,000", "4,000", "Hospital"],
+              ["6", "Serial CBC and platelet counts", "14", "500", "7,000", "Hospital"],
+              ["7", "Dengue NS1 antigen, IgM/IgG", "1", "3,500", "3,500", "Hospital"],
+              ["8", "LFT, RFT, electrolytes (serial)", "-", "-", "7,200", "Hospital"],
+              ["9", "Coagulation profile (PT/INR, aPTT)", "2", "900", "1,800", "Hospital"],
+              ["10", "Ultrasound abdomen", "1", "2,500", "2,500", "Hospital"],
+              ["11", "Chest X-ray", "1", "800", "800", "Hospital"],
+              ["12", "ECG", "2", "350", "700", "Hospital"],
+              ["13", "Blood bank: single donor platelets", "2 units", "12,000", "24,000", "Hospital"],
+              ["14", "CRP, procalcitonin, serum ferritin (serial)", "-", "-", "6,000", "Hospital"],
+              ["15", "Gastroenterologist consultation", "2", "3,000", "6,000", "Hospital"],
+              ["16", "Food charges other than patient's diet (attendant)", "-", "-", "1,600", "Hospital"],
+              ["17", "Laundry charges", "-", "-", "500", "Hospital"],
+              ["18", "Mineral water", "-", "-", "400", "Hospital"],
+              ["19", "Telephone charges", "-", "-", "200", "Hospital"],
+              ["20", "Certificate charges", "1", "300", "300", "Hospital"],
+              ["21", "Pharmacy: injectable drugs", "-", "-", "21,500", "Pharmacy"],
+              ["22", "Pharmacy: IV fluids", "-", "-", "14,800", "Pharmacy"],
+              ["23", "Pharmacy: oral medicines", "-", "-", "8,700", "Pharmacy"],
+              ["", "Total", "", "", "1,65,000", ""]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Summary by head", "Room Rs 30,000; Hospital charges Rs 90,000; Pharmacy (medicines) Rs 45,000"],
+              ["Amount received / balance", "Rs 1,65,000 on 16/02/2024 / Rs 0"]
+            ]},
+            {"kind": "signature", "text": "Billing Executive, Chamundi City Hospital, 16/02/2024"}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C007-D02", "page": 1, "fact": "Policy period 20/11/2023 to 19/11/2024; continuous cover since 20/11/2021; sum insured Rs 3,00,000; co-payment 5% on every claim"},
+    {"doc_id": "C007-D05", "page": 1, "fact": "Admitted 12/02/2024 08:50, discharged 16/02/2024 11:15 in a single room; dengue with warning signs A97.1 with thrombocytopenia D69.6; no procedure"},
+    {"doc_id": "C007-D06", "page": 1, "fact": "Bill total Rs 1,65,000: room 4 days x Rs 7,500 = Rs 30,000; hospital charges Rs 90,000 including attendant food Rs 1,600, laundry Rs 500, mineral water Rs 400, telephone Rs 200 and certificate charges Rs 300; pharmacy (medicines) Rs 45,000"},
+    {"doc_id": "C007-D03", "page": 1, "fact": "Claim for Rs 1,65,000 with all documents received on 26/02/2024"},
+    {"doc_id": "C007-D04", "page": 1, "fact": "Decision dated 08/03/2024: room Rs 20,000; hospital charges Rs 87,000 x 5,000/7,500 = Rs 58,000; pharmacy Rs 45,000 x 5,000/7,500 = Rs 30,000; total Rs 1,08,000 less 5% co-payment Rs 5,400; paid Rs 1,02,600"},
+    {"doc_id": "C007-D01", "page": 1, "fact": "Complaint dated 21/03/2024 accepts the room cap, non-payables and co-payment but disputes the ratio separately on hospital charges (point 1) and on medicines (point 2); demands Rs 1,44,400 in total, Rs 41,800 more"}
+  ]
+}

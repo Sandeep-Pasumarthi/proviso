@@ -1,0 +1,271 @@
+{
+  "case_id": "C008",
+  "identifiers": {
+    "policy_number": "PGI/HLT/2025/318642",
+    "claim_number": "CLM-HL-25-04417",
+    "earlier_claim_number": "CLM-HL-25-02968",
+    "hospital_uhid": "VEH-UHID-25-0072315",
+    "daycare_number": "VEH/DC/25/01186",
+    "bill_number": "VEH/BL/25/03904"
+  },
+  "realism": ["distractor_document"],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C008-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against rejection of left-eye cataract claim",
+      "issued_on": "2026-01-07",
+      "issuer": "Jayesh Parmar",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "fields", "rows": [
+              ["To", "The Grievance Redressal Officer, Proviso General Insurance Ltd (fictional), Race Course Circle, Vadodara"],
+              ["From", "Jayesh Parmar, 14 Shantikunj Society, Old Padra Road, Vadodara 390020"],
+              ["Date", "07/01/2026"],
+              ["Policy No.", "PGI/HLT/2025/318642"],
+              ["Claim No.", "CLM-HL-25-04417"]
+            ]},
+            {"kind": "heading", "text": "Subject: Complaint against rejection of my left-eye cataract claim no. CLM-HL-25-04417"},
+            {"kind": "paragraph", "text": "Dear Sir/Madam,"},
+            {"kind": "paragraph", "text": "I am a senior citizen aged 67 and have held this policy without any break since 01/08/2022. I write against your letter dated 22/12/2025 by which you rejected my claim for the cataract operation of my LEFT eye done at Vishwamitri Eye Hospital, Vadodara on 03/12/2025. The hospital bill was Rs 58,000, which I paid myself, and I submitted the claim with all original papers on 10/12/2025."},
+            {"kind": "paragraph", "text": "Your letter says the cataract limit for the year is finished because of my earlier claim no. CLM-HL-25-02968. That earlier claim was for my RIGHT eye, operated on 15/09/2025, and you paid only Rs 38,000 for it. The left eye is a different eye and a different operation. How can the limit of one eye be used up by the other eye?"},
+            {"kind": "paragraph", "text": "Moreover, as I read Clause 4.3 of the policy, the cataract limit is 25% of the sum insured. My sum insured is Rs 2,00,000, so the limit is Rs 50,000. Even after the Rs 38,000 you paid for the right eye, the limit cannot be called exhausted."},
+            {"kind": "paragraph", "text": "My eye surgeon advised the operation for my left eye because the cataract had become mature and I could not see properly, and I followed his advice. I paid every premium on time and never expected that the Company would reject a genuine operation in this manner."},
+            {"kind": "paragraph", "text": "I request you to reverse the rejection and pay my full claim of Rs 58,000 at the earliest. If I do not get a satisfactory reply, I will approach the Insurance Ombudsman, Ahmedabad."},
+            {"kind": "paragraph", "text": "Enclosures: copy of your letter dated 22/12/2025, copy of discharge summary and hospital bill no. VEH/BL/25/03904."},
+            {"kind": "signature", "text": "Jayesh Parmar | 14 Shantikunj Society, Old Padra Road, Vadodara 390020 | Mobile: 98XXXXXX37"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C008-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy",
+      "issued_on": "2025-07-28",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Policy Schedule"},
+            {"kind": "paragraph", "text": "Arogya Sanjeevani Policy - Individual. This schedule forms part of the policy and must be read together with the policy wording."},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGI/HLT/2025/318642"],
+              ["Policyholder", "Jayesh Parmar"],
+              ["Address", "14 Shantikunj Society, Old Padra Road, Vadodara 390020"],
+              ["Policy period", "From 00:00 hrs of 01/08/2025 to midnight of 31/07/2026"],
+              ["Continuous cover since", "01/08/2022"],
+              ["Sum insured", "Rs 2,00,000"],
+              ["Sum insured history", "Rs 2,00,000 since 01/08/2022 (no change)"],
+              ["Co-payment", "5% on every claim"],
+              ["Servicing office", "Vadodara Branch"],
+              ["Premium received", "Rs 18,460 on 24/07/2025"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Gender", "Age", "Sum insured", "Declared pre-existing conditions"], "rows": [
+              ["Jayesh Parmar", "Self", "Male", "67", "Rs 2,00,000", "None"]
+            ]},
+            {"kind": "note", "text": "Renewal of the previous policy without break. Claims are payable subject to the terms, conditions, limits and exclusions of the policy wording."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional) - Authorised Signatory, Vadodara, 28/07/2025"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C008-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement (Part A)",
+      "issued_on": "2025-12-10",
+      "issuer": "Jayesh Parmar",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM-HL-25-04417"],
+              ["Policy No.", "PGI/HLT/2025/318642"],
+              ["Name of insured patient", "Jayesh Parmar, Male, 67 years"],
+              ["Claim intimated on", "04/12/2025"],
+              ["Hospital", "Vishwamitri Eye Hospital, Alkapuri, Vadodara"],
+              ["UHID / Day-care No.", "VEH-UHID-25-0072315 / VEH/DC/25/01186"],
+              ["Date and time of admission", "03/12/2025, 07:30"],
+              ["Date and time of discharge", "03/12/2025, 15:45"],
+              ["Type of admission", "Planned day care"],
+              ["Ailment / treatment", "Senile cataract, left eye - phacoemulsification with multifocal IOL"],
+              ["Cashless", "Not availed"],
+              ["Past history of chronic illness", "None"],
+              ["Previous claims in current policy year", "CLM-HL-25-02968 - cataract surgery, RIGHT eye, 15/09/2025, Vishwamitri Eye Hospital - Rs 38,000 paid"]
+            ]},
+            {"kind": "table", "columns": ["Expense", "Bill No.", "Amount"], "rows": [
+              ["Hospital main bill (left eye surgery)", "VEH/BL/25/03904", "Rs 58,000"],
+              ["Pre-hospitalisation expenses", "-", "Rs 0"],
+              ["Post-hospitalisation expenses", "-", "Rs 0"],
+              ["Total amount claimed", "", "Rs 58,000"]
+            ]},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given in this form is true and correct to the best of my knowledge and I authorise the Company and its representatives to obtain my medical records."},
+            {"kind": "signature", "text": "Jayesh Parmar, Vadodara, 10/12/2025"},
+            {"kind": "note", "text": "Office use: claim form with original bill and discharge summary received at Vadodara Branch on 10/12/2025."}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C008-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Rejection of claim CLM-HL-25-04417",
+      "issued_on": "2025-12-22",
+      "issuer": "Proviso General Insurance Ltd (fictional) - Health Claims Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claims Department, Vadodara"},
+            {"kind": "fields", "rows": [
+              ["Date", "22/12/2025"],
+              ["To", "Mr Jayesh Parmar, 14 Shantikunj Society, Old Padra Road, Vadodara 390020"],
+              ["Policy No.", "PGI/HLT/2025/318642"],
+              ["Policy period", "01/08/2025 to 31/07/2026"],
+              ["Claim No.", "CLM-HL-25-04417"],
+              ["Patient", "Jayesh Parmar"],
+              ["Hospital / date", "Vishwamitri Eye Hospital, day care on 03/12/2025"]
+            ]},
+            {"kind": "heading", "text": "Subject: Rejection of your claim"},
+            {"kind": "paragraph", "text": "Dear Sir, we refer to your reimbursement claim for Rs 58,000 for cataract surgery (phacoemulsification with multifocal IOL) of the left eye at Vishwamitri Eye Hospital on 03/12/2025, received at our Vadodara Branch on 10/12/2025 with hospital bill no. VEH/BL/25/03904 and the discharge summary."},
+            {"kind": "paragraph", "text": "Expenses on treatment of cataract are payable only within the sub-limit under Clause 4.3 - Cataract Treatment of the policy wording, read with Clause 4.1.1(i). Our records show that during the current policy year 01/08/2025 to 31/07/2026 you have already been indemnified for cataract treatment under claim no. CLM-HL-25-02968 (right eye, surgery on 15/09/2025), in which Rs 40,000 was admitted as the cataract limit and Rs 38,000 was paid after the 5% co-payment under Clause 9.3 - Co-payment."},
+            {"kind": "paragraph", "text": "The cataract limit available under Clause 4.3 for this policy year has therefore been fully utilised by the earlier claim, and no balance remains for the present claim. The claim is accordingly not admissible under the policy."},
+            {"kind": "paragraph", "text": "The claim was placed before the Claims Review Committee (CRC) on 19/12/2025, which approved its rejection in full."},
+            {"kind": "table", "columns": ["Amount claimed", "Amount approved", "Amount paid"], "rows": [
+              ["Rs 58,000", "Rs 0", "Rs 0"]
+            ]},
+            {"kind": "paragraph", "text": "If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, Vadodara, quoting the claim number, and thereafter approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Manager - Health Claims, Proviso General Insurance Ltd (fictional), Vadodara"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C008-D05",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Day Care Discharge Summary",
+      "issued_on": "2025-12-03",
+      "issuer": "Vishwamitri Eye Hospital, Vadodara",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Vishwamitri Eye Hospital, Alkapuri, Vadodara - Day Care Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Jayesh Parmar, Male, 67 years"],
+              ["UHID / Day-care No.", "VEH-UHID-25-0072315 / VEH/DC/25/01186"],
+              ["Date and time of admission", "03/12/2025, 07:30 (planned day care)"],
+              ["Date and time of discharge", "03/12/2025, 15:45"],
+              ["Treating surgeon", "Dr Nirav Desai, MS (Ophthalmology), FICO"],
+              ["Diagnosis", "Senile nuclear cataract, left eye (ICD-10 H25.1)"],
+              ["Procedure", "Phacoemulsification with implantation of foldable multifocal intraocular lens, left eye, on 03/12/2025"],
+              ["Anaesthesia", "Topical with intracameral lignocaine"]
+            ]},
+            {"kind": "paragraph", "text": "Presenting complaints: gradual, painless diminution of vision in the left eye for about 1 year, with glare at night and difficulty in reading."},
+            {"kind": "paragraph", "text": "Past history: right eye phacoemulsification with IOL at this hospital on 15/09/2025 - uneventful, right eye pseudophakic with best corrected vision 6/6. No known diabetes mellitus or hypertension. No drug allergy."},
+            {"kind": "paragraph", "text": "Pre-operative findings, left eye: visual acuity 6/36, not improving with glasses; nuclear sclerosis grade III; IOP 15 mmHg; fundus within normal limits as far as seen. Biometry done; IOL power calculated."},
+            {"kind": "paragraph", "text": "Operative notes: under topical anaesthesia, temporal clear corneal incision, capsulorhexis, phacoemulsification of nucleus, cortex aspiration and implantation of foldable multifocal IOL in the bag. Surgery time 09:05 to 09:40. No intra-operative complications."},
+            {"kind": "paragraph", "text": "Post-operative course: observed in the day-care ward; vitals stable; left eye quiet with clear cornea and well-centred IOL at review before discharge. Uncorrected visual acuity 6/12 on the day of surgery."},
+            {"kind": "paragraph", "text": "Advice at discharge: Moxifloxacin eye drops 4 times a day, Prednisolone acetate eye drops tapering over 4 weeks, protective eye shield at night, avoid rubbing the eye and head bath for 1 week. Review on 04/12/2025 and after 1 week."},
+            {"kind": "signature", "text": "Dr Nirav Desai, Consultant Ophthalmic Surgeon, Vishwamitri Eye Hospital, 03/12/2025"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C008-D06",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final Hospital Bill",
+      "issued_on": "2025-12-03",
+      "issuer": "Vishwamitri Eye Hospital, Vadodara",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Vishwamitri Eye Hospital, Alkapuri, Vadodara - Final Bill (Day Care)"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "VEH/BL/25/03904"],
+              ["Bill date", "03/12/2025"],
+              ["Patient", "Jayesh Parmar, Male, 67 years"],
+              ["UHID / Day-care No.", "VEH-UHID-25-0072315 / VEH/DC/25/01186"],
+              ["Admission / discharge", "03/12/2025 07:30 / 03/12/2025 15:45"],
+              ["Procedure", "Phacoemulsification with multifocal IOL, left eye"],
+              ["Payer", "Self (reimbursement)"]
+            ]},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty / Days", "Rate (Rs)", "Amount (Rs)", "Category"], "rows": [
+              ["1", "Day-care ward charges (bed, nursing)", "1 day", "2,500", "2,500", "Room"],
+              ["2", "Surgeon's fee - phacoemulsification", "1", "15,000", "15,000", "Professional"],
+              ["3", "Anaesthetist's fee", "1", "2,500", "2,500", "Professional"],
+              ["4", "Operation theatre charges", "1", "7,500", "7,500", "Surgical"],
+              ["5", "Foldable multifocal intraocular lens (IOL), left eye", "1", "22,000", "22,000", "Implant"],
+              ["6", "Phaco pack, viscoelastic and surgical consumables", "1", "3,500", "3,500", "Surgical"],
+              ["7", "Pre-operative investigations (blood sugar, ECG, biometry)", "-", "-", "2,200", "Investigation"],
+              ["8", "Medicines and eye drops (pharmacy)", "-", "-", "1,300", "Medical"],
+              ["9", "Attendant charges", "1 day", "600", "600", "Services"],
+              ["10", "Food charges other than patient's diet (attendant)", "-", "-", "450", "Services"],
+              ["11", "Mineral water", "-", "-", "150", "Services"],
+              ["12", "Medical certificate", "1", "300", "300", "Services"],
+              ["", "Total", "", "", "58,000", ""]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Amount received", "Rs 58,000 (paid by patient on 03/12/2025, receipt VEH/RC/25/08812)"],
+              ["Balance due", "Rs 0"]
+            ]},
+            {"kind": "signature", "text": "Billing Executive, Vishwamitri Eye Hospital, 03/12/2025"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C008-D07",
+      "type": "medical_records",
+      "role": "distractor",
+      "title": "Outpatient Prescription - Dermatology",
+      "issued_on": "2025-06-18",
+      "issuer": "Dr Meera Shah Skin Clinic, Vadodara",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Dr Meera Shah, MD (Dermatology) - Skin and Hair Clinic, Akota, Vadodara"},
+            {"kind": "fields", "rows": [
+              ["OPD No.", "MSC/OPD/2511"],
+              ["Date", "18/06/2025"],
+              ["Patient", "Mrs Hansaben Parmar, Female, 63 years"],
+              ["Complaint", "Itchy dry patches on both forearms for 3 weeks"],
+              ["Impression", "Asteatotic eczema"]
+            ]},
+            {"kind": "table", "columns": ["Rx", "Dose", "Duration"], "rows": [
+              ["Mometasone 0.1% cream", "Thin layer twice a day on patches", "10 days"],
+              ["Ceramide moisturising lotion", "Apply after bath, twice a day", "1 month"],
+              ["Tab Levocetirizine 5 mg", "Once at night", "7 days"]
+            ]},
+            {"kind": "paragraph", "text": "Advice: use lukewarm water for bathing, avoid harsh soaps, wear cotton clothing. Review after 2 weeks if not better."},
+            {"kind": "signature", "text": "Dr Meera Shah, Reg. No. G-28417"}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C008-D02", "page": 1, "fact": "Policy period 01/08/2025 to 31/07/2026; continuous cover since 01/08/2022; sum insured Rs 2,00,000; co-payment 5%; declared conditions None"},
+    {"doc_id": "C008-D05", "page": 1, "fact": "Day care 03/12/2025 07:30 to 15:45 for senile nuclear cataract of the LEFT eye (H25.1); phacoemulsification with multifocal IOL; right eye operated earlier on 15/09/2025"},
+    {"doc_id": "C008-D06", "page": 1, "fact": "Bill total Rs 58,000, including attendant charges Rs 600, attendant food Rs 450, mineral water Rs 150 and medical certificate Rs 300"},
+    {"doc_id": "C008-D03", "page": 1, "fact": "Claim for Rs 58,000 submitted with all documents on 10/12/2025; previous claim CLM-HL-25-02968 in the policy year was for the RIGHT eye, 15/09/2025, Rs 38,000 paid"},
+    {"doc_id": "C008-D04", "page": 1, "fact": "Decision dated 22/12/2025 rejects the left-eye claim in full as the Clause 4.3 cataract limit was used up by the right-eye claim; CRC approval 19/12/2025; amount paid Rs 0"},
+    {"doc_id": "C008-D01", "page": 1, "fact": "Complaint dated 07/01/2026 argues the left eye is a separate eye, that the limit is 25% of the Rs 2,00,000 sum insured (Rs 50,000), and seeks the full Rs 58,000"}
+  ]
+}

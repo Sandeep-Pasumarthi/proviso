@@ -1,0 +1,332 @@
+{
+  "case_id": "C009",
+  "identifiers": {
+    "policy_number": "PGI/HLT/2024/207519",
+    "claim_number": "CLM-HL-24-03316",
+    "hospital_uhid": "PCC-UHID-24-0078214",
+    "ip_number": "PCC/IP/24/05532",
+    "bill_number": "PCC/BL/24/11873"
+  },
+  "realism": ["multi_issue", "hinglish"],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C009-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint against short settlement of health claim",
+      "issued_on": "2024-10-15",
+      "issuer": "Rakesh Yadav (on behalf of Sunita Yadav)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "fields", "rows": [
+              ["To", "The Grievance Redressal Officer, Proviso General Insurance Ltd (fictional), MI Road, Jaipur"],
+              ["From", "Rakesh Yadav (policyholder, son of the insured patient), 14 Shanti Vihar, Vaishali Nagar, Jaipur 302021"],
+              ["Date", "15/10/2024"],
+              ["Policy No.", "PGI/HLT/2024/207519"],
+              ["Claim No.", "CLM-HL-24-03316"],
+              ["Insured patient", "Smt. Sunita Yadav"]
+            ]},
+            {"kind": "heading", "text": "Subject: Complaint against short payment of claim no. CLM-HL-24-03316"},
+            {"kind": "paragraph", "text": "Respected Sir/Madam,"},
+            {"kind": "paragraph", "text": "I am Rakesh Yadav, the policyholder, and my mother Smt. Sunita Yadav is the insured person under my policy. I am writing on her behalf with her consent. Mummy ki umar 72 saal hai and she cannot run to offices herself. On 21/08/2024 she was admitted to Pink City Care Hospital, Jaipur with pneumonia and severe breathlessness. The doctors kept her in the ICU for 2 days and then in the ward for 3 days, and she was discharged on 26/08/2024. The hospital bill was Rs 1,30,000, which I paid. All papers were submitted on 12/09/2024."},
+            {"kind": "paragraph", "text": "By your letter dated 25/09/2024 you have paid only Rs 90,778, cutting Rs 39,222 from the bill. I dispute the deductions on the following separate points:"},
+            {"kind": "paragraph", "text": "1. ICU days capped at the room rent limit. Your letter treats the ICU like an ordinary room and allows only Rs 5,000 per day for the ICU bed, and then cuts all the hospital charges of the ICU days in the ratio 5,000/9,000. ICU mein rakhna doctor ka faisla tha, humari marzi nahi. Mummy's oxygen level had dropped and she needed BiPAP support. The policy has a separate head for ICU charges and the room rent limit should not be applied to the ICU at all. This deduction on the ICU days is wrong."}
+          ]
+        },
+        {
+          "blocks": [
+            {"kind": "paragraph", "text": "Claim no. CLM-HL-24-03316 - complaint of Rakesh Yadav dated 15/10/2024 - page 2"},
+            {"kind": "paragraph", "text": "2. Proportionate deduction on the ward days. For the 3 ward days also you have reduced the doctor, lab, oxygen and other charges in the ratio 5,000/6,000. When we shifted her from the ICU, the hospital told us that only the Rs 6,000 room was free. We did not choose a costly room for comfort. Mummy was very weak and we could not shift her to another hospital. No proportionate deduction should be applied to the ward days either, and the full ward-day charges should be paid."},
+            {"kind": "paragraph", "text": "Yeh sarasar anyay hai. We have paid the premium for my mother, a senior citizen, regularly since 2022 and at the time of need the Company finds ways to cut the claim. I request you to review both deductions and pay the balance amount with interest. If I do not get a proper reply, I will approach the Insurance Ombudsman."},
+            {"kind": "paragraph", "text": "Enclosures: copy of your settlement letter dated 25/09/2024, copy of hospital bill no. PCC/BL/24/11873."},
+            {"kind": "signature", "text": "Rakesh Yadav, policyholder (for Sunita Yadav) | 14 Shanti Vihar, Vaishali Nagar, Jaipur 302021 | Mobile: 98XXXXXX88"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C009-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Arogya Sanjeevani Policy",
+      "issued_on": "2024-05-06",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Policy Schedule"},
+            {"kind": "paragraph", "text": "Arogya Sanjeevani Policy - Individual. This schedule forms part of the policy and must be read together with the policy wording."},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGI/HLT/2024/207519"],
+              ["Policyholder / proposer", "Rakesh Yadav, Male, 45 years"],
+              ["Address", "14 Shanti Vihar, Vaishali Nagar, Jaipur 302021"],
+              ["Policy period", "From 00:00 hrs of 10/05/2024 to midnight of 09/05/2025"],
+              ["Continuous cover since", "10/05/2022"],
+              ["Sum insured", "Rs 4,00,000"],
+              ["Sum insured history", "Rs 4,00,000 since 10/05/2022 (no change)"],
+              ["Cumulative bonus", "Nil"],
+              ["Co-payment", "5% on every claim"],
+              ["Servicing office", "Jaipur Branch"],
+              ["Premium received", "Rs 24,860 on 04/05/2024"]
+            ]},
+            {"kind": "table", "columns": ["Insured person", "Relationship", "Gender", "Age", "Sum insured", "Declared pre-existing conditions"], "rows": [
+              ["Sunita Yadav", "Mother", "Female", "72", "Rs 4,00,000", "None"]
+            ]},
+            {"kind": "note", "text": "Renewal of the previous policy without break. Claims are payable subject to the terms, conditions, limits and exclusions of the policy wording."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional) - Authorised Signatory, Jaipur, 06/05/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C009-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Claim Form - Reimbursement (Part A)",
+      "issued_on": "2024-09-12",
+      "issuer": "Sunita Yadav",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claim Form (Reimbursement)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM-HL-24-03316"],
+              ["Policy No.", "PGI/HLT/2024/207519"],
+              ["Name of insured patient", "Sunita Yadav, Female, 72 years"],
+              ["Claim intimated on", "22/08/2024 (by son Rakesh Yadav, phone)"],
+              ["Hospital", "Pink City Care Hospital, Tonk Road, Jaipur"],
+              ["UHID / IP No.", "PCC-UHID-24-0078214 / PCC/IP/24/05532"],
+              ["Date and time of admission", "21/08/2024, 09:40"],
+              ["Date and time of discharge", "26/08/2024, 12:15"],
+              ["Type of admission", "Emergency"],
+              ["Diagnosis", "Community-acquired pneumonia with acute respiratory failure (ICD-10 J18.9, J96.0)"],
+              ["Cashless", "Not availed"],
+              ["Past history of chronic illness", "None"],
+              ["Previous claims in current policy year", "None"]
+            ]},
+            {"kind": "table", "columns": ["Expense", "Bill No.", "Amount"], "rows": [
+              ["Hospital main bill (including pharmacy)", "PCC/BL/24/11873", "Rs 1,30,000"],
+              ["Pre-hospitalisation expenses", "-", "Rs 0"],
+              ["Post-hospitalisation expenses", "-", "Rs 0"],
+              ["Total amount claimed", "", "Rs 1,30,000"]
+            ]},
+            {"kind": "paragraph", "text": "Declaration: I declare that the information given in this form is true and correct to the best of my knowledge and I authorise the Company and its representatives to obtain my medical records."},
+            {"kind": "signature", "text": "Sunita Yadav (signed in presence of son Rakesh Yadav), Jaipur, 12/09/2024"},
+            {"kind": "note", "text": "Office use: claim form received at Jaipur Branch on 12/09/2024 with original final bill PCC/BL/24/11873, discharge summary, certified medical records and investigation reports. No further documents called for."}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C009-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Settlement of claim CLM-HL-24-03316",
+      "issued_on": "2024-09-25",
+      "issuer": "Proviso General Insurance Ltd (fictional) - Health Claims Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Health Claims Department, Jaipur"},
+            {"kind": "fields", "rows": [
+              ["Date", "25/09/2024"],
+              ["To", "Shri Rakesh Yadav (policyholder), 14 Shanti Vihar, Vaishali Nagar, Jaipur 302021"],
+              ["Policy No.", "PGI/HLT/2024/207519"],
+              ["Claim No.", "CLM-HL-24-03316"],
+              ["Insured patient", "Smt. Sunita Yadav"],
+              ["Hospital / period", "Pink City Care Hospital, 21/08/2024 to 26/08/2024"],
+              ["Bill No.", "PCC/BL/24/11873"]
+            ]},
+            {"kind": "heading", "text": "Subject: Settlement of your reimbursement claim"},
+            {"kind": "paragraph", "text": "Dear Sir, we refer to the claim for Rs 1,30,000, complete in all respects on 12/09/2024. The claim has been assessed as follows. Under Clause 4.1 (i), Room Rent, Boarding and Nursing Expenses are payable up to 2% of the sum insured subject to a maximum of Rs 5,000 per day. This limit applies to every day of the hospitalisation, including the days spent in ICU, and the bed charges have been allowed at Rs 5,000 per day for all 5 days. As the patient occupied accommodation at rates above the admissible rate, all other hospital expenses, except the cost of medicines, have been paid in the same proportion as the admissible rate bears to the actual rate, under Note 2 to Clause 4.1. Items not payable under Annexure List I have been deducted, and the co-payment of 5% under Clause 9.3 has been applied."},
+            {"kind": "table", "columns": ["Head", "Claimed (Rs)", "Basis", "Allowed (Rs)"], "rows": [
+              ["ICU bed charges, 21/08 to 23/08", "18,000", "2 days x Rs 5,000, Clause 4.1 (i)", "10,000.00"],
+              ["Ward room charges, 23/08 to 26/08", "18,000", "3 days x Rs 5,000, Clause 4.1 (i)", "15,000.00"],
+              ["Hospital charges during ICU stay", "40,000", "40,000 x 5,000/9,000, Note 2 to Clause 4.1", "22,222.22"],
+              ["Hospital charges during ward stay", "24,000", "Less non-payable Rs 2,000 (List I) = 22,000 x 5,000/6,000", "18,333.33"],
+              ["Medicines (pharmacy)", "30,000", "Exempt from proportionate deduction", "30,000.00"],
+              ["Total", "1,30,000", "", "95,555.55"],
+              ["Less co-payment 5%", "", "Clause 9.3", "4,777.78"],
+              ["Net amount payable", "", "Rounded", "90,778"]
+            ]},
+            {"kind": "paragraph", "text": "An amount of Rs 90,778 has been paid to your registered bank account by NEFT on 25/09/2024. The balance of Rs 39,222 is disallowed for the reasons above. If you are not satisfied with this decision, you may write to our Grievance Redressal Officer, Jaipur, quoting the claim number, and thereafter approach the Insurance Ombudsman."},
+            {"kind": "signature", "text": "Manager - Health Claims, Proviso General Insurance Ltd (fictional), Jaipur"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C009-D05",
+      "type": "discharge_summary",
+      "role": "evidence",
+      "title": "Discharge Summary",
+      "issued_on": "2024-08-26",
+      "issuer": "Pink City Care Hospital, Jaipur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Pink City Care Hospital, Tonk Road, Jaipur - Discharge Summary"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Sunita Yadav, Female, 72 years"],
+              ["UHID / IP No.", "PCC-UHID-24-0078214 / PCC/IP/24/05532"],
+              ["Date and time of admission", "21/08/2024, 09:40 (via Emergency)"],
+              ["Date and time of discharge", "26/08/2024, 12:15"],
+              ["Stay", "Medical ICU 21/08/2024 to 23/08/2024 (2 days), ICU bed tariff Rs 9,000 per day; single room ward 23/08/2024 to 26/08/2024 (3 days), room tariff Rs 6,000 per day"],
+              ["Treating consultant", "Dr Manish Agarwal, MD, DM (Pulmonary and Critical Care)"],
+              ["Final diagnosis", "Community-acquired pneumonia, right lower lobe (ICD-10 J18.9) with acute hypoxaemic respiratory failure (ICD-10 J96.0)"]
+            ]},
+            {"kind": "paragraph", "text": "Presenting complaints: fever with chills for 4 days, productive cough and breathlessness for 2 days, increasing drowsiness on the morning of admission. At arrival temperature 102.4 F, RR 32/min, HR 116/min, BP 104/66 mmHg, SpO2 84% on room air, crepitations over the right lower zone. CURB-65 score 3."},
+            {"kind": "paragraph", "text": "Past history: no known diabetes, hypertension, asthma or COPD. No previous hospitalisation. Non-smoker."},
+            {"kind": "paragraph", "text": "Investigations: chest X-ray - right lower lobe consolidation. TLC 18,600/cmm, CRP 186 mg/L, procalcitonin 4.2 ng/mL. ABG at admission pH 7.46, pO2 52 mmHg. Blood culture sterile. Sputum culture - Streptococcus pneumoniae."},
+            {"kind": "paragraph", "text": "Course and treatment: admitted to Medical ICU, BiPAP (non-invasive ventilation) with oxygen, IV piperacillin-tazobactam and IV azithromycin, nebulisation and IV fluids. Weaned off BiPAP within 36 hours; shifted to ward on 23/08/2024 on 2 L oxygen. Oxygen stopped on 24/08/2024; chest physiotherapy given. No surgical procedure performed."},
+            {"kind": "paragraph", "text": "Condition at discharge: afebrile, SpO2 96% on room air. Advice: Tab Amoxicillin-Clavulanate 625 mg BD for 5 days, steam inhalation, review in chest OPD after 7 days with repeat chest X-ray."},
+            {"kind": "signature", "text": "Dr Manish Agarwal, Consultant Pulmonologist, Pink City Care Hospital, 26/08/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C009-D06",
+      "type": "hospital_bill",
+      "role": "evidence",
+      "title": "Final Hospital Bill",
+      "issued_on": "2024-08-26",
+      "issuer": "Pink City Care Hospital, Jaipur",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Pink City Care Hospital, Tonk Road, Jaipur - Final Bill (Inpatient)"},
+            {"kind": "fields", "rows": [
+              ["Bill No.", "PCC/BL/24/11873"],
+              ["Bill date", "26/08/2024"],
+              ["Patient", "Sunita Yadav, Female, 72 years"],
+              ["UHID / IP No.", "PCC-UHID-24-0078214 / PCC/IP/24/05532"],
+              ["Admission / discharge", "21/08/2024 09:40 / 26/08/2024 12:15"],
+              ["Payer", "Self (reimbursement)"]
+            ]},
+            {"kind": "heading", "text": "Section A - Bed charges"},
+            {"kind": "table", "columns": ["S.No", "Description", "Period", "Days", "Rate per day (Rs)", "Amount (Rs)"], "rows": [
+              ["A1", "Medical ICU charges (bed, monitoring, critical care nursing, intensivist)", "21/08/2024 - 23/08/2024", "2", "9,000", "18,000"],
+              ["A2", "Single room ward charges (bed, boarding, nursing)", "23/08/2024 - 26/08/2024", "3", "6,000", "18,000"],
+              ["", "Section A total", "", "", "", "36,000"]
+            ]},
+            {"kind": "heading", "text": "Section B - Hospital charges during ICU stay (21/08/2024 - 23/08/2024)"},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty", "Rate (Rs)", "Amount (Rs)", "Category"], "rows": [
+              ["B1", "Consultant physician visits (ICU)", "4", "2,000", "8,000", "Medical"],
+              ["B2", "Pulmonologist visits (ICU)", "2", "2,500", "5,000", "Medical"],
+              ["B3", "Laboratory investigations (ICU)", "-", "-", "9,500", "Medical"],
+              ["B4", "Arterial blood gas analysis", "4", "750", "3,000", "Medical"],
+              ["B5", "Chest X-ray (portable)", "2", "800", "1,600", "Medical"],
+              ["B6", "Oxygen charges", "2 days", "2,500", "5,000", "Medical"],
+              ["B7", "Sputum and blood cultures with sensitivity", "-", "-", "6,000", "Medical"],
+              ["B8", "Nebulisation procedure", "10", "190", "1,900", "Medical"],
+              ["", "Section B total", "", "", "40,000", ""]
+            ]},
+            {"kind": "signature", "text": "Continued on page 2"}
+          ]
+        },
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Bill No. PCC/BL/24/11873 - Sunita Yadav - page 2"},
+            {"kind": "heading", "text": "Section C - Hospital charges during ward stay (23/08/2024 - 26/08/2024)"},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty", "Rate (Rs)", "Amount (Rs)", "Category"], "rows": [
+              ["C1", "Pulmonologist visits (ward)", "3", "2,000", "6,000", "Medical"],
+              ["C2", "Physician visits (ward)", "3", "1,000", "3,000", "Medical"],
+              ["C3", "Laboratory investigations (ward)", "-", "-", "5,500", "Medical"],
+              ["C4", "Chest X-ray (follow-up)", "1", "800", "800", "Medical"],
+              ["C5", "Oxygen charges", "1 day", "2,500", "2,500", "Medical"],
+              ["C6", "Nebulisation procedure", "12", "150", "1,800", "Medical"],
+              ["C7", "Chest physiotherapy", "3", "800", "2,400", "Medical"],
+              ["C8", "Food charges other than patient's diet (attendant)", "3 days", "300", "900", "Services"],
+              ["C9", "Laundry charges", "3 days", "150", "450", "Services"],
+              ["C10", "Mineral water", "-", "-", "400", "Services"],
+              ["C11", "Telephone charges", "-", "-", "250", "Services"],
+              ["", "Section C total", "", "", "24,000", ""]
+            ]},
+            {"kind": "heading", "text": "Section D - Medicines (pharmacy)"},
+            {"kind": "table", "columns": ["S.No", "Description", "Qty", "Rate (Rs)", "Amount (Rs)"], "rows": [
+              ["D1", "Inj Piperacillin-Tazobactam 4.5 g", "14 vials", "750", "10,500"],
+              ["D2", "Inj Azithromycin 500 mg", "5 vials", "300", "1,500"],
+              ["D3", "IV fluids (NS / RL / DNS)", "-", "-", "6,000"],
+              ["D4", "Nebulisation drugs (salbutamol, ipratropium, budesonide respules)", "-", "-", "2,400"],
+              ["D5", "Other injections, tablets and syrups", "-", "-", "9,600"],
+              ["", "Section D total", "", "", "30,000"]
+            ]},
+            {"kind": "fields", "rows": [
+              ["Grand total (A + B + C + D)", "Rs 1,30,000"],
+              ["Amount received", "Rs 1,30,000 (paid by patient's son on 26/08/2024)"],
+              ["Balance due", "Rs 0"]
+            ]},
+            {"kind": "signature", "text": "Billing Executive, Pink City Care Hospital, 26/08/2024"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C009-D07",
+      "type": "medical_records",
+      "role": "evidence",
+      "title": "Medical Records - ICU and Ward Notes, Radiology Report (certified copy)",
+      "issued_on": "2024-09-05",
+      "issuer": "Pink City Care Hospital, Medical Records Department",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Pink City Care Hospital - Progress Notes, IP No. PCC/IP/24/05532"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Sunita Yadav, Female, 72 years, UHID PCC-UHID-24-0078214"],
+              ["Units", "Medical ICU bed 4 (21/08/2024 - 23/08/2024); Ward 3, single room 312 (23/08/2024 - 26/08/2024)"]
+            ]},
+            {"kind": "table", "columns": ["Date / time", "Unit", "RR", "SpO2", "Notes"], "rows": [
+              ["21/08/2024 10:00", "ICU", "32", "84% RA", "Received from Emergency. Drowsy, using accessory muscles. BiPAP started with FiO2 50%. IV piperacillin-tazobactam and azithromycin started."],
+              ["21/08/2024 22:00", "ICU", "26", "91% on BiPAP", "More alert. Febrile 101 F. Continue BiPAP."],
+              ["22/08/2024 14:00", "ICU", "22", "94% on O2 4 L", "BiPAP weaned to nasal oxygen. ABG improved, pO2 74 mmHg."],
+              ["23/08/2024 10:30", "ICU", "20", "95% on O2 2 L", "Haemodynamically stable. Shifted to ward."],
+              ["24/08/2024 09:00", "Ward", "18", "95% RA", "Afebrile for 24 hours. Oxygen stopped. Chest physiotherapy."],
+              ["25/08/2024 09:00", "Ward", "18", "96% RA", "Cough reduced. CRP 48 mg/L. Follow-up X-ray done."],
+              ["26/08/2024 10:00", "Ward", "16", "96% RA", "Fit for discharge on oral antibiotics."]
+            ]},
+            {"kind": "signature", "text": "Dr Manish Agarwal, Consultant Pulmonologist; Dr Kavita Sharma, Intensivist"},
+            {"kind": "note", "text": "Certified true copy issued by the Medical Records Department on 05/09/2024."}
+          ]
+        },
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Pink City Care Hospital - Department of Radiology"},
+            {"kind": "fields", "rows": [
+              ["Patient", "Sunita Yadav, Female, 72 years"],
+              ["UHID / IP No.", "PCC-UHID-24-0078214 / PCC/IP/24/05532"],
+              ["Referred by", "Dr Manish Agarwal"]
+            ]},
+            {"kind": "table", "columns": ["Date", "Study", "Findings", "Impression"], "rows": [
+              ["21/08/2024", "Chest X-ray AP (portable)", "Homogeneous opacity in the right lower zone with air bronchogram. Costophrenic angles clear. Heart size normal.", "Right lower lobe consolidation, consistent with pneumonia."],
+              ["22/08/2024", "Chest X-ray AP (portable)", "Right lower zone opacity unchanged. No effusion. No new opacity.", "Stable consolidation."],
+              ["25/08/2024", "Chest X-ray PA", "Partial clearing of the right lower zone opacity.", "Resolving right lower lobe pneumonia."]
+            ]},
+            {"kind": "signature", "text": "Dr Neha Bhatnagar, MD (Radiodiagnosis), Consultant Radiologist"},
+            {"kind": "note", "text": "Certified true copy issued by the Medical Records Department on 05/09/2024."}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C009-D02", "page": 1, "fact": "Policy period 10/05/2024 to 09/05/2025; continuous cover since 10/05/2022; sum insured Rs 4,00,000; co-payment 5% on every claim; declared conditions None"},
+    {"doc_id": "C009-D05", "page": 1, "fact": "Admitted 21/08/2024 09:40, discharged 26/08/2024 12:15; pneumonia J18.9 with respiratory failure J96.0; ICU 2 days at Rs 9,000/day, ward 3 days at Rs 6,000/day"},
+    {"doc_id": "C009-D06", "page": 1, "fact": "Bill PCC/BL/24/11873: ICU bed 2 x Rs 9,000 = 18,000; ward 3 x Rs 6,000 = 18,000; hospital charges during ICU stay total Rs 40,000"},
+    {"doc_id": "C009-D06", "page": 2, "fact": "Hospital charges during ward stay total Rs 24,000 including attendant food Rs 900, laundry Rs 450, mineral water Rs 400 and telephone Rs 250; medicines Rs 30,000; grand total Rs 1,30,000"},
+    {"doc_id": "C009-D03", "page": 1, "fact": "Claim form and all documents received at Jaipur Branch on 12/09/2024; amount claimed Rs 1,30,000"},
+    {"doc_id": "C009-D04", "page": 1, "fact": "Decision dated 25/09/2024 applies the Clause 4.1 (i) Rs 5,000 room limit to the ICU days and reduces ICU-day charges by 5,000/9,000; ward-day charges reduced by 5,000/6,000; total Rs 95,555.55 less 5% co-pay; Rs 90,778 paid"},
+    {"doc_id": "C009-D01", "page": 1, "fact": "Complaint dated 15/10/2024, point 1: disputes the ICU days being capped at the room-rent limit and the 5,000/9,000 cut on ICU-day charges"},
+    {"doc_id": "C009-D01", "page": 2, "fact": "Complaint point 2: demands that no proportionate deduction apply to the ward-day charges either"}
+  ]
+}

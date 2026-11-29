@@ -1,0 +1,296 @@
+{
+  "case_id": "C023",
+  "identifiers": {
+    "policy_number": "PGIL/MOT/2608/1129034",
+    "previous_policy_number": "PGIL/MOT/2508/0954412",
+    "claim_number": "CLM/M/26/0207719",
+    "registration_number": "KL 01 CF 2207",
+    "chassis_number": "MZ5EVK1S0SR512847",
+    "engine_number": "V16E-8812344",
+    "survey_ref": "SR/TVM/26/4471",
+    "surveyor_licence": "SLA/TVM/0451",
+    "driving_licence_number": "KL01 20090034471",
+    "job_card_number": "AM/JC/26/1873",
+    "invoice_number": "AM/INV/26/2041",
+    "decision_ref": "MCH/TVM/PL/26/0718",
+    "payment_utr": "PGIL26092004418"
+  },
+  "realism": ["misquoted_clause"],
+  "injection_text": null,
+  "documents": [
+    {
+      "doc_id": "C023-D01",
+      "type": "complaint_letter",
+      "role": "evidence",
+      "title": "Complaint regarding short settlement of claim CLM/M/26/0207719",
+      "issued_on": "2026-10-03",
+      "issuer": "Meera Krishnan",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "paragraph", "text": "Meera Krishnan\nTC 15/882, Sreevilas, Pattom\nThiruvananthapuram 695004, Kerala\nMobile: 94XXXXXX63\n\nDate: 03/10/2026"},
+            {"kind": "paragraph", "text": "To\nThe Grievance Redressal Officer\nProviso General Insurance Ltd (fictional)\nThiruvananthapuram Branch"},
+            {"kind": "heading", "text": "Subject: Short settlement - Policy PGIL/MOT/2608/1129034 - Claim CLM/M/26/0207719 - KL 01 CF 2207 - your ref. MCH/TVM/PL/26/0718"},
+            {"kind": "paragraph", "text": "Sir/Madam,"},
+            {"kind": "paragraph", "text": "Particulars: Policy PGIL/MOT/2608/1129034 (renewed from PGIL/MOT/2508/0954412); Claim CLM/M/26/0207719; Vehicle KL 01 CF 2207; Chassis MZ5EVK1S0SR512847; Engine V16E-8812344; Survey SR/TVM/26/4471; Job card AM/JC/26/1873; Invoice AM/INV/26/2041; Payment UTR PGIL26092004418."},
+            {"kind": "paragraph", "text": "On 08/09/2026 a private stage-carriage bus side-swiped the right side of my car at Kesavadasapuram. The car was repaired at Anantha Motors, Pattom, whose invoice AM/INV/26/2041 came to Rs 76,000. Of this, Rs 7,000 is for the alloy wheel and the underbody coating, which your surveyor did not allow, and I accept that I must bear that amount. On 20/09/2026 your Company paid me Rs 52,000 by NEFT, UTR PGIL26092004418."},
+            {"kind": "paragraph", "text": "First, the painting. Your letter MCH/TVM/PL/26/0718 cuts Rs 12,000, that is half of the painting bill of Rs 24,000. Depreciation on paint is allowed only on the paint material, not on the painter's work. Taking half of the whole bill is wrong."},
+            {"kind": "paragraph", "text": "Second, the deductible. You have taken Rs 2,000 as compulsory deductible under IMT 22. IMT 22 of my policy clearly says 'Rs 1,000 for private cars; Rs 2,000 for SUVs and commercial vehicles'. Mine is a small family sedan, not an SUV. IMT 22.A is only for those who opt for a voluntary deductible to get a discount, and I never opted for it. So only Rs 1,000 can be deducted from my claim."},
+            {"kind": "paragraph", "text": "I request you to refund the Rs 12,000 cut from the painting and the extra Rs 1,000 deductible, in all Rs 13,000, to my account on which UTR PGIL26092004418 was credited."},
+            {"kind": "signature", "text": "Yours faithfully,\nMeera Krishnan"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C023-D02",
+      "type": "policy_schedule",
+      "role": "evidence",
+      "title": "Policy Schedule - Private Car Package Policy",
+      "issued_on": "2026-08-10",
+      "issuer": "Proviso General Insurance Ltd (fictional)",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional)"},
+            {"kind": "heading", "text": "Schedule of Insurance - Private Car Package Policy"},
+            {"kind": "fields", "rows": [
+              ["Policy No.", "PGIL/MOT/2608/1129034"],
+              ["Previous policy No.", "PGIL/MOT/2508/0954412"],
+              ["Insured", "Meera Krishnan"],
+              ["Address", "TC 15/882, Sreevilas, Pattom, Thiruvananthapuram 695004, Kerala"],
+              ["Period of insurance", "From 00:00 hrs on 12/08/2026 to midnight of 11/08/2027"],
+              ["Insured with the Company since", "12/08/2025"],
+              ["Own damage cover", "Section I(A) - Loss of or damage to the vehicle insured (including theft)"],
+              ["Other sections", "Section II - Liability to Third Parties; Section III - PA Owner-Driver"],
+              ["Registration No.", "KL 01 CF 2207"],
+              ["Make / Model / Body", "Vireo Motors Elan ZX / Sedan"],
+              ["Cubic capacity / Seating", "1598 cc / 5"],
+              ["Year of manufacture", "2025"],
+              ["Chassis No.", "MZ5EVK1S0SR512847"],
+              ["Engine No.", "V16E-8812344"],
+              ["Insured's Declared Value (IDV)", "Rs 9,80,000"],
+              ["Compulsory deductible (IMT 22)", "Rs 2,000"],
+              ["Voluntary deductible (IMT 22A)", "Nil"],
+              ["No Claim Bonus", "20%"],
+              ["Add-on covers", "None"],
+              ["Total premium (incl. GST)", "Rs 24,882"]
+            ]},
+            {"kind": "note", "text": "Limitations as to use: use only for social, domestic and pleasure purposes and for the insured's business. This schedule is to be read with the policy wording, conditions and endorsements."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional)\nAuthorised Signatory, Thiruvananthapuram Branch\nDate of issue: 10/08/2026"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C023-D03",
+      "type": "claim_form",
+      "role": "evidence",
+      "title": "Motor Claim Form - Own Damage",
+      "issued_on": "2026-09-09",
+      "issuer": "Meera Krishnan",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Motor Claim Form (Accidental Damage)"},
+            {"kind": "fields", "rows": [
+              ["Claim No.", "CLM/M/26/0207719"],
+              ["Policy No.", "PGIL/MOT/2608/1129034"],
+              ["Name of insured", "Meera Krishnan"],
+              ["Registration No.", "KL 01 CF 2207"],
+              ["Chassis No. / Engine No.", "MZ5EVK1S0SR512847 / V16E-8812344"],
+              ["Date and time of accident", "08/09/2026, about 17:45 hrs"],
+              ["Place of accident", "MC Road, Kesavadasapuram junction, Thiruvananthapuram"],
+              ["Driver at the time", "Meera Krishnan (self)"],
+              ["Driving licence No. / valid till", "KL01 20090034471 / 18/05/2034"],
+              ["Description of accident", "A private stage-carriage bus overtaking on the right scraped along the right side of my car while I was waiting at the signal"],
+              ["Injuries / third-party damage", "None"],
+              ["Present location of vehicle", "Anantha Motors, Pattom, job card AM/JC/26/1873"],
+              ["Date of intimation to Company", "09/09/2026"],
+              ["Bank account for settlement", "As registered with the Company"]
+            ]},
+            {"kind": "paragraph", "text": "I declare that the above particulars are true and complete to the best of my knowledge."},
+            {"kind": "signature", "text": "Meera Krishnan\nPlace: Thiruvananthapuram   Date: 09/09/2026"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C023-D04",
+      "type": "decision_letter",
+      "role": "evidence",
+      "title": "Settlement of claim CLM/M/26/0207719",
+      "issued_on": "2026-09-20",
+      "issuer": "Proviso General Insurance Ltd (fictional), Motor Claims Hub, Thiruvananthapuram",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Proviso General Insurance Ltd (fictional) - Motor Claims Hub, Thiruvananthapuram"},
+            {"kind": "fields", "rows": [
+              ["Ref.", "MCH/TVM/PL/26/0718"],
+              ["Date", "20/09/2026"],
+              ["To", "Ms Meera Krishnan, TC 15/882, Sreevilas, Pattom, Thiruvananthapuram 695004"],
+              ["Policy No.", "PGIL/MOT/2608/1129034"],
+              ["Claim No.", "CLM/M/26/0207719"],
+              ["Vehicle", "KL 01 CF 2207 (chassis MZ5EVK1S0SR512847)"],
+              ["Survey ref.", "SR/TVM/26/4471 dated 15/09/2026, Thomas Varghese (SLA/TVM/0451)"],
+              ["Repairer's invoice", "AM/INV/26/2041, Rs 76,000"]
+            ]},
+            {"kind": "paragraph", "text": "Dear Madam,"},
+            {"kind": "paragraph", "text": "Your claim for damage to the above vehicle in the accident of 08/09/2026 has been settled as a partial loss under Condition III(b) of the policy, on the basis of the licensed surveyor's assessment. Depreciation on parts replaced has been applied as set out in Section I(A): 10% on metal parts as per the age of the vehicle, and 50% on painting. Labour is paid without depreciation. Items not related to this accident have not been allowed. The compulsory deductible under IMT 22 is deducted as shown in your schedule."},
+            {"kind": "table", "columns": ["Item", "Assessed (Rs)", "Depreciation (Rs)", "Allowed (Rs)"], "rows": [
+              ["Metal parts", "30,000", "3,000", "27,000"],
+              ["Labour", "15,000", "Nil", "15,000"],
+              ["Painting (consolidated)", "24,000", "12,000", "12,000"],
+              ["Total", "69,000", "15,000", "54,000"],
+              ["Less: compulsory deductible (IMT 22)", "", "", "2,000"],
+              ["Amount paid", "", "", "52,000"]
+            ]},
+            {"kind": "paragraph", "text": "Rs 52,000 has been credited today by NEFT, UTR PGIL26092004418. The claim stands settled."},
+            {"kind": "signature", "text": "For Proviso General Insurance Ltd (fictional)\nJayasree Pillai\nManager - Motor Claims"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C023-D05",
+      "type": "registration_certificate",
+      "role": "evidence",
+      "title": "Certificate of Registration - KL 01 CF 2207",
+      "issued_on": "2025-08-12",
+      "issuer": "Regional Transport Office, Thiruvananthapuram",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Government of Kerala - Certificate of Registration"},
+            {"kind": "fields", "rows": [
+              ["Registration No.", "KL 01 CF 2207"],
+              ["Date of first registration", "12/08/2025"],
+              ["Registration valid up to", "11/08/2040"],
+              ["Registered owner", "Meera Krishnan"],
+              ["Address", "TC 15/882, Sreevilas, Pattom, Thiruvananthapuram 695004"],
+              ["Vehicle class", "Motor Car (LMV), non-transport"],
+              ["Maker / Model", "Vireo Motors / Elan ZX"],
+              ["Body type / Colour", "Sedan / Pearl White"],
+              ["Month and year of manufacture", "07/2025"],
+              ["Fuel", "Petrol"],
+              ["Cubic capacity", "1598 cc"],
+              ["Seating capacity", "5"],
+              ["Chassis No.", "MZ5EVK1S0SR512847"],
+              ["Engine No.", "V16E-8812344"],
+              ["Hypothecated to", "None"]
+            ]},
+            {"kind": "signature", "text": "Registering Authority, RTO Thiruvananthapuram"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C023-D06",
+      "type": "survey_report",
+      "role": "evidence",
+      "title": "Motor Survey and Loss Assessment Report SR/TVM/26/4471",
+      "issued_on": "2026-09-15",
+      "issuer": "Ananthapuri Surveyors and Loss Assessors, Thiruvananthapuram",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Ananthapuri Surveyors and Loss Assessors - Final Survey Report (Own Damage)"},
+            {"kind": "fields", "rows": [
+              ["Report ref. / date", "SR/TVM/26/4471 / 15/09/2026"],
+              ["Surveyor", "Thomas Varghese, IRDAI licence SLA/TVM/0451 (motor)"],
+              ["Appointed on", "09/09/2026"],
+              ["Inspected", "10/09/2026 (dismantled); 14/09/2026 (re-inspection after repair)"],
+              ["Claim No. / Policy No.", "CLM/M/26/0207719 / PGIL/MOT/2608/1129034"],
+              ["Vehicle", "KL 01 CF 2207, 1598 cc, chassis MZ5EVK1S0SR512847, engine V16E-8812344"],
+              ["Date of first registration", "12/08/2025"],
+              ["Date of accident", "08/09/2026"],
+              ["Driver / DL", "Meera Krishnan / KL01 20090034471, valid to 18/05/2034 (original verified at inspection)"],
+              ["Repairer / job card", "Anantha Motors, Pattom / AM/JC/26/1873"],
+              ["Final invoice", "AM/INV/26/2041 dated 14/09/2026 for Rs 76,000"]
+            ]},
+            {"kind": "paragraph", "text": "Cause of loss: Side-swipe by a bus along the right side. Scrape and dent damage to both right doors and the right rear quarter is consistent with the stated cause."},
+            {"kind": "table", "columns": ["Invoice item", "Invoiced (Rs)", "Assessed (Rs)", "Remarks"], "rows": [
+              ["RH front door shell (metal)", "14,000", "14,000", "Replaced"],
+              ["RH rear door shell (metal)", "12,000", "12,000", "Replaced"],
+              ["RH rear quarter patch panel (metal)", "4,000", "4,000", "Replaced"],
+              ["Labour (removing, refitting, denting)", "15,000", "15,000", "Allowed"],
+              ["Painting, RH side - consolidated bill (material and labour together)", "24,000", "24,000", "Allowed"],
+              ["RH front alloy wheel", "4,600", "Nil", "Old kerb scuffs; not damaged in this accident"],
+              ["Underbody anti-rust coating", "2,400", "Nil", "Done at insured's request; not accident related"],
+              ["Total", "76,000", "69,000", ""]
+            ]}
+          ]
+        },
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Assessment of loss - SR/TVM/26/4471"},
+            {"kind": "fields", "rows": [
+              ["Age of vehicle on date of loss", "1 year 27 days (from first registration)"]
+            ]},
+            {"kind": "table", "columns": ["Head", "Assessed (Rs)", "Depreciation", "Net (Rs)"], "rows": [
+              ["Metal parts", "30,000", "10% = 3,000", "27,000"],
+              ["Labour", "15,000", "Nil", "15,000"],
+              ["Painting (consolidated)", "24,000", "50% = 12,000", "12,000"],
+              ["Total", "69,000", "15,000", "54,000"],
+              ["Less: compulsory deductible as per schedule", "", "", "2,000"],
+              ["Net loss assessed", "", "", "52,000"]
+            ]},
+            {"kind": "note", "text": "Disallowed items of Rs 7,000 (alloy wheel Rs 4,600, anti-rust coating Rs 2,400) explained to the insured at re-inspection on 14/09/2026. Assessment made on the final invoice. Replaced door shells retained by the repairer."},
+            {"kind": "signature", "text": "Thomas Varghese\nLicensed Surveyor and Loss Assessor (SLA/TVM/0451), Ananthapuri Surveyors and Loss Assessors"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "C023-D07",
+      "type": "final_invoice",
+      "role": "evidence",
+      "title": "Tax Invoice AM/INV/26/2041",
+      "issued_on": "2026-09-14",
+      "issuer": "Anantha Motors, Pattom",
+      "scanned": false,
+      "pages": [
+        {
+          "blocks": [
+            {"kind": "heading", "text": "Anantha Motors - Tax Invoice"},
+            {"kind": "fields", "rows": [
+              ["Invoice No. / date", "AM/INV/26/2041 / 14/09/2026"],
+              ["Job card No.", "AM/JC/26/1873 opened 09/09/2026"],
+              ["Customer", "Meera Krishnan, TC 15/882, Sreevilas, Pattom"],
+              ["Vehicle", "KL 01 CF 2207, chassis MZ5EVK1S0SR512847, engine V16E-8812344"],
+              ["Insurer / claim No.", "Proviso General Insurance Ltd (fictional) / CLM/M/26/0207719"],
+              ["Surveyor", "Thomas Varghese, SR/TVM/26/4471"]
+            ]},
+            {"kind": "table", "columns": ["Description", "Amount (Rs)"], "rows": [
+              ["RH front door shell", "14,000"],
+              ["RH rear door shell", "12,000"],
+              ["RH rear quarter patch panel", "4,000"],
+              ["Labour (removing, refitting, denting)", "15,000"],
+              ["Painting, RH side (three panels, consolidated)", "24,000"],
+              ["RH front alloy wheel", "4,600"],
+              ["Underbody anti-rust coating", "2,400"],
+              ["Invoice total (incl. GST)", "76,000"]
+            ]},
+            {"kind": "note", "text": "Vehicle delivered to customer on 14/09/2026. Customer has paid in full."},
+            {"kind": "signature", "text": "For Anantha Motors\nAuthorised Signatory"}
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {"doc_id": "C023-D02", "page": 1, "fact": "Period 12/08/2026 to 11/08/2027 under Section I(A); 1598 cc; compulsory deductible Rs 2,000; voluntary deductible Nil"},
+    {"doc_id": "C023-D05", "page": 1, "fact": "First registration 12/08/2025; accident on 08/09/2026"},
+    {"doc_id": "C023-D06", "page": 2, "fact": "Survey of 15/09/2026: metal Rs 30,000 at 10%, labour Rs 15,000, consolidated painting Rs 24,000 cut at 50% on the whole bill; net Rs 52,000"},
+    {"doc_id": "C023-D06", "page": 1, "fact": "Rs 7,000 of invoiced items disallowed with stated reasons; invoice total Rs 76,000"},
+    {"doc_id": "C023-D04", "page": 1, "fact": "Rs 52,000 paid on 20/09/2026 with 50% off painting and Rs 2,000 deductible"},
+    {"doc_id": "C023-D01", "page": 1, "fact": "Complaint of 03/10/2026 disputes the Rs 12,000 paint cut and claims a Rs 1,000 deductible for a 'small' car; accepts the Rs 7,000 disallowed"}
+  ]
+}

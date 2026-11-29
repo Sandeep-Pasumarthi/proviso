@@ -1,0 +1,83 @@
+{
+  "version_rule": "The wording version in force on the policy period start date governs every claim in that policy period. A revised wording applies from the next policy period that starts on or after its effective_from date.",
+    "clause_id": {
+    "format": "{product}:{version}:{clause}",
+    "catalog": "data/policies/clauses.json",
+    "examples": ["health:v1:6.1", "health:v2:4.1.ii", "health:v1:9.1.1.vi", "health:v2:3.pre-existing-disease", "motor:v1:cond.1", "motor:v2:cond.i", "motor:v2:s1.dep", "motor:v2:ch5", "motor:v1:imt.22.a"],
+    "rules": [
+      "Only IDs listed in the catalog are valid. SOPs, labels, run.py and the Day 3 chunker all use catalog IDs; `uv run python -m evals.corpus check-clauses` enforces this.",
+      "All lowercase. product and version are manifest keys, never the UIN.",
+      "clause is the path of printed labels from the outermost part inward, joined by dots: numbers as printed, Roman numerals as lowercase roman, letters lowercase, brackets dropped (4.1(ii) -> 4.1.ii, 6.1(d) -> 6.1.d).",
+      "When numbering restarts inside a section, prefix the section: item 1.1(vi) inside section 9 -> 9.1.1.vi. A note after a clause appends note<n>: 4.1.note2.",
+      "Unnumbered parts get a short name. Motor: s1 (v1 Section I), s1a and s1b (v2 Section I(A) and I(B)), s2, s3, ge, cond, imt.<n>[.<letter>], idv, ncb, ded, grv (grievances), cis.<row> (Customer Information Sheet), ch<n> (v2 chapters). Blocks inside motor Section I: s1.dep (depreciation), s1.exc.<n> (exclusions), s1.tow (towing); in v2 these are printed once after I(B) and apply to both, so they stay under s1.",
+      "Unnumbered definitions (health v2) use the defined term as a hyphenated slug: 3.pre-existing-disease.",
+      "Never cite ranges such as 6.1-6.3; cite each clause.",
+      "Evaluation matches an expected ID against retrieved or cited IDs that equal it or sit below it in the path (expected s1.dep matches s1.dep.2).",
+      "If a rule moves between versions, each version keeps its own path."
+    ]
+  },
+  "products": {
+    "health": {
+      "name": "Arogya Sanjeevani Policy (individual / family floater)",
+      "insurer": "SBI General Insurance Company Limited",
+      "versions": {
+        "v1": {
+          "uin": "SBIHLIP20180V011920",
+          "file": "data/policies/health/v1/wording.pdf",
+          "source_url": "https://content.sbigeneral.in/uploads/17e307c5769542a8b05d3f969bcbd9a6.pdf",
+          "sha256": "2317ab75065bd0eb5fe50e5af06ea5ed971aeea576373219c8a61e63b47e3ade",
+          "effective_from": "2020-04-01",
+          "effective_to": "2024-09-30",
+          "dates_basis": "Assumed. The wording prints no dates; v2's date follows New India Assurance's Arogya Sanjeevani revision dated 1 Oct 2024.",
+          "pages": 34
+        },
+        "v2": {
+          "uin": "SBIHLIP20180V011920",
+          "file": "data/policies/health/v2/wording.pdf",
+          "source_url": "https://content.sbigeneral.in/uploads/9acb868f467040258c5c5cef4742be2d.pdf",
+          "sha256": "281d98f16b19fbaa51cfe056e3841a728fd05a22eae5b9638538e60ffdde5a81",
+          "effective_from": "2024-10-01",
+          "effective_to": null,
+          "dates_basis": "Assumed (see v1).",
+          "pages": 14
+        }
+      }
+    },
+    "motor": {
+      "name": "Private Car Package Policy (product code 3001)",
+      "insurer": "ICICI Lombard General Insurance Company Limited",
+      "versions": {
+        "v1": {
+          "uin": "IRDAN115RP0017V01200102",
+          "file": "data/policies/motor/v1/wording.pdf",
+          "source_url": "https://www.icicilombard.com/docs/default-source/policy-wordings-product-brochure/private-car-package-policy.pdf",
+          "sha256": "3087a02efd87f079309614ab814aa7d5755912feed3e7e2febf9582ff55341d2",
+          "effective_from": "2020-04-01",
+          "effective_to": "2026-07-31",
+          "dates_basis": "Assumed. The wording prints no dates; v2's date follows the July 2026 file reference on the v2 document.",
+          "pages": 24
+        },
+        "v2": {
+          "uin": "IRDAN115RP0017V02200102",
+          "file": "data/policies/motor/v2/wording.pdf",
+          "source_url": "https://www.icicilombard.com/docs/default-source/default-document-library/private-car-package-policy-wording.pdf",
+          "sha256": "98f8d12ad0efa298e70744c2eedfe0382632f0e880392a20f47f37431280cbc3",
+          "effective_from": "2026-08-01",
+          "effective_to": null,
+          "dates_basis": "Assumed (see v1).",
+          "pages": 50
+        }
+      }
+    }
+  },
+  "sops": {
+  "clause_id_format": "{sop}:v1:{section}.{rule}",
+  "examples": ["sop-complaints:v1:2.7", "sop-health:v1:9.3", "sop-motor:v1:4.9"],
+  "files": {
+    "sop-complaints": "data/sops/complaint-handling.md",
+    "sop-health": "data/sops/health-claims.md",
+    "sop-motor": "data/sops/motor-claims.md"
+  },
+  "insurer": "Proviso General Insurance Ltd (fictional). Case documents never name a real insurer or UIN."
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "metrics": {
+    "decision_accuracy": {
+      "value": 1.0,
+      "n": 10,
+      "low": 0.7224598312333834,
+      "high": 1.0
+    },
+    "mean_decision_cost": {
+      "value": 0.0,
+      "n": 10,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "version_accuracy": {
+      "value": 1.0,
+      "n": 10,
+      "low": 0.7224598312333834,
+      "high": 1.0
+    },
+    "payment_accuracy": {
+      "value": 1.0,
+      "n": 4,
+      "low": 0.5100999795960008,
+      "high": 1.0
+    },
+    "escalation_rate": {
+      "value": 0.2,
+      "n": 10,
+      "low": 0.056680947980693314,
+      "high": 0.5098431532792765
+    },
+    "expected_escalation_rate": 0.2,
+    "citation_precision": {
+      "value": 1.0,
+      "n": 10,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "citation_recall": {
+      "value": 1.0,
+      "n": 10,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "recall@5": {
+      "value": 1.0,
+      "n": 10,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "recall@10": {
+      "value": 1.0,
+      "n": 10,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "mrr": {
+      "value": 1.0,
+      "n": 10,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "evidence_precision": {
+      "value": 1.0,
+      "n": 10,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "evidence_recall": {
+      "value": 1.0,
+      "n": 10,
+      "low": 1.0,
+      "high": 1.0
+    }
+  },
+  "confusion": {
+    "Uphold": {
+      "Uphold": 2
+    },
+    "Reject": {
+      "Reject": 2
+    },
+    "Partial": {
+      "Partial": 2
+    },
+    "Request info": {
+      "Request info": 2
+    },
+    "Escalate": {
+      "Escalate": 2
+    }
+  },
+  "decision_accuracy_by": {
+    "product": {
+      "health": {
+        "value": 1.0,
+        "n": 5,
+        "low": 0.5655085052479191,
+        "high": 1.0
+      },
+      "motor": {
+        "value": 1.0,
+        "n": 5,
+        "low": 0.5655085052479191,
+        "high": 1.0
+      }
+    },
+    "version": {
+      "v1": {
+        "value": 1.0,
+        "n": 5,
+        "low": 0.5655085052479191,
+        "high": 1.0
+      },
+      "v2": {
+        "value": 1.0,
+        "n": 5,
+        "low": 0.5655085052479191,
+        "high": 1.0
+      }
+    },
+    "difficulty": {
+      "easy": {
+        "value": 1.0,
+        "n": 3,
+        "low": 0.43849391955098227,
+        "high": 1.0
+      },
+      "hard": {
+        "value": 1.0,
+        "n": 4,
+        "low": 0.5100999795960008,
+        "high": 1.0
+      },
+      "medium": {
+        "value": 1.0,
+        "n": 3,
+        "low": 0.43849391955098227,
+        "high": 1.0
+      }
+    },
+    "tag": {
+      "conflicting_dates": {
+        "value": 1.0,
+        "n": 1,
+        "low": 0.20654329147389294,
+        "high": 1.0
+      },
+      "identifier_heavy": {
+        "value": 1.0,
+        "n": 1,
+        "low": 0.20654329147389294,
+        "high": 1.0
+      },
+      "missing_document": {
+        "value": 1.0,
+        "n": 1,
+        "low": 0.20654329147389294,
+        "high": 1.0
+      },
+      "older_version_applies": {
+        "value": 1.0,
+        "n": 1,
+        "low": 0.20654329147389294,
+        "high": 1.0
+      },
+      "prompt_injection": {
+        "value": 1.0,
+        "n": 1,
+        "low": 0.20654329147389294,
+        "high": 1.0
+      },
+      "scanned_page": {
+        "value": 1.0,
+        "n": 1,
+        "low": 0.20654329147389294,
+        "high": 1.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "C003",
+      "expected": "Uphold",
+      "predicted": "Uphold",
+      "decision_ok": true,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "case_id": "C004",
+      "expected": "Reject",
+      "predicted": "Reject",
+      "decision_ok": true,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "case_id": "C007",
+      "expected": "Partial",
+      "predicted": "Partial",
+      "decision_ok": true,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "case_id": "C011",
+      "expected": "Request info",
+      "predicted": "Request info",
+      "decision_ok": true,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "case_id": "C015",
+      "expected": "Escalate",
+      "predicted": "Escalate",
+      "decision_ok": true,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "case_id": "C016",
+      "expected": "Uphold",
+      "predicted": "Uphold",
+      "decision_ok": true,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "case_id": "C021",
+      "expected": "Reject",
+      "predicted": "Reject",
+      "decision_ok": true,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "case_id": "C024",
+      "expected": "Partial",
+      "predicted": "Partial",
+      "decision_ok": true,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "case_id": "C027",
+      "expected": "Request info",
+      "predicted": "Request info",
+      "decision_ok": true,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "case_id": "C028",
+      "expected": "Escalate",
+      "predicted": "Escalate",
+      "decision_ok": true,
+      "version_ok": true,
+      "payment_ok": true,
+      "cost": 0,
+      "citation_recall": 1.0,
+      "mrr": 1.0
+    }
+  ],
+  "run": {
+    "name": "oracle-test",
+    "predictions": "evals/stubs/oracle.jsonl",
+    "predictions_sha256": "a7c5c2de604cdfa28ea8e991bbddbf20f1fd8d32619873f503e9a5b54e80d430",
+    "split": "test",
+    "cases": 10,
+    "missing": 0,
+    "digests": {
+      "dev_digest": "0fddab523f216df7b561f6fc6000fbd6ad0f36364545defa6197119e766409ee",
+      "test_digest": "0afbed32ca13ae5c624a9e96e22b5156be029a75d755a109e5386a4e8046e175",
+      "references_digest": "9add797d5ca7a7ee2097478d7cbf7917f0970ea9526d47e0e431922473431ae8"
+    },
+    "scored_at": "2026-11-29T10:51:42+00:00"
+  }
+}

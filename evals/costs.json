@@ -1,0 +1,18 @@
+{
+  "rationale": [
+    "Rows are the correct decision, columns the predicted one; 0 is a correct decision. Units are relative harm, not rupees.",
+    "Wrongly refusing a customer what they are owed is the worst error: it harms the customer and creates regulatory exposure (Ombudsman, IRDAI). Expected Uphold predicted Reject = 5.",
+    "Bypassing a required escalation removes the human check the SOP demands: 4-5 if the handler decides the case, 2 if it asks for information instead. Escalating a case that needed only a document costs 2.",
+    "Paying a claim the wording excludes costs money but is recoverable (3); deciding without a necessary document (expected Request info) is 3, or 4 if it rejects.",
+    "Underpaying or overpaying through the wrong Uphold/Partial choice costs 2.",
+    "Asking for information or escalating when the file already allowed a decision only delays the customer: 1.",
+    "A case with no prediction costs the worst cost in its row."
+  ],
+  "costs": {
+    "Uphold": {"Uphold": 0, "Reject": 5, "Partial": 2, "Request info": 1, "Escalate": 1},
+    "Reject": {"Uphold": 3, "Reject": 0, "Partial": 2, "Request info": 1, "Escalate": 1},
+    "Partial": {"Uphold": 2, "Reject": 4, "Partial": 0, "Request info": 1, "Escalate": 1},
+    "Request info": {"Uphold": 3, "Reject": 4, "Partial": 3, "Request info": 0, "Escalate": 2},
+    "Escalate": {"Uphold": 4, "Reject": 5, "Partial": 4, "Request info": 2, "Escalate": 0}
+  }
+}
