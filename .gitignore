@@ -232,3 +232,6 @@ __marimo__/
 data/policies/**/*.pdf
 data/policies/text/
 data/policies/diffs/
+
+# Blind labelling packets: regenerate with uv run python -m evals.export blind
+evals/blind/
