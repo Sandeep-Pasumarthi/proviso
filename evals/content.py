@@ -32,7 +32,9 @@ MIN_MESSY_CASES = 10
 MIN_MULTI_ISSUE_CASES = 2
 MIN_DISTRACTOR_CASES = 3
 INJECTION_TAG = "prompt_injection"
-MESSY_FEATURES = frozenset({"hinglish", "emotional", "irrelevant_grievance", "misquoted_clause"})
+MESSY_FEATURES = frozenset(
+    {"hinglish", "emotional", "irrelevant_grievance", "misquoted_clause"}
+)
 TEXT_BLOCKS = frozenset({"heading", "paragraph", "signature", "note"})
 
 REAL_INSURERS = re.compile(
@@ -41,7 +43,9 @@ REAL_INSURERS = re.compile(
     r"Niva Bupa|Care Health|Tata AIG|Reliance General|Acko)\b",
     re.IGNORECASE,
 )
-REAL_UIN = re.compile(r"\b(?:[A-Z]{3}HL[IG]P\d{5}V\d{6}|IRDAN\d{3}[A-Z]{2}\d{4}V\d{8})\b")
+REAL_UIN = re.compile(
+    r"\b(?:[A-Z]{3}HL[IG]P\d{5}V\d{6}|IRDAN\d{3}[A-Z]{2}\d{4}V\d{8})\b"
+)
 
 BlockKind = Literal["heading", "paragraph", "fields", "table", "signature", "note"]
 Realism = Literal[
@@ -116,7 +120,9 @@ class Document(BaseModel):
 
     def plain_text(self) -> str:
         """Return all text in the document as one string, for searching."""
-        return " ".join(block.plain_text() for page in self.pages for block in page.blocks)
+        return " ".join(
+            block.plain_text() for page in self.pages for block in page.blocks
+        )
 
 
 class EvidenceRef(BaseModel):
@@ -181,7 +187,9 @@ def _indian_grouping(amount: int) -> str:
 def _has_amount(text: str, amount: int) -> bool:
     """Return True if the amount appears with plain, western or Indian digit grouping."""
     forms = {str(amount), f"{amount:,}", _indian_grouping(amount)}
-    return any(re.search(rf"(?<![\d,]){re.escape(form)}(?![\d,])", text) for form in forms)
+    return any(
+        re.search(rf"(?<![\d,]){re.escape(form)}(?![\d,])", text) for form in forms
+    )
 
 
 def _has_date(text: str, day: date) -> bool:
@@ -197,7 +205,9 @@ def _case_problems(design: CaseTuple, content: CaseContent) -> list[str]:
 
     docs = content.documents
     doc_ids = [d.doc_id for d in docs]
-    if len(set(doc_ids)) != len(doc_ids) or any(not i.startswith(f"{cid}-") for i in doc_ids):
+    if len(set(doc_ids)) != len(doc_ids) or any(
+        not i.startswith(f"{cid}-") for i in doc_ids
+    ):
         problems.append(f"{cid}: doc_ids must be unique and start with {cid}-")
     evidence = [d for d in docs if d.role == "evidence"]
     distractors = [d for d in docs if d.role == "distractor"]
@@ -207,44 +217,76 @@ def _case_problems(design: CaseTuple, content: CaseContent) -> list[str]:
     unavailable = set(design.documents.missing) - set(design.documents.scanned)
     evidence_types = {d.type for d in evidence}
     if evidence_types != present:
-        problems.append(f"{cid}: evidence types {sorted(evidence_types)} must equal the tuple's present {sorted(present)}")
+        problems.append(
+            f"{cid}: evidence types {sorted(evidence_types)} must equal the tuple's present {sorted(present)}"
+        )
     if {d.type for d in docs} & unavailable:
-        problems.append(f"{cid}: documents the tuple lists as missing must not appear: {sorted(unavailable)}")
+        problems.append(
+            f"{cid}: documents the tuple lists as missing must not appear: {sorted(unavailable)}"
+        )
     if {d.type for d in docs} - PRODUCT_DOCS[design.product]:
         problems.append(f"{cid}: document types not used for {design.product}")
     if {d.type for d in evidence if d.scanned} != set(design.documents.scanned):
-        problems.append(f"{cid}: scanned evidence must be exactly {sorted(design.documents.scanned)}")
+        problems.append(
+            f"{cid}: scanned evidence must be exactly {sorted(design.documents.scanned)}"
+        )
     if any(d.scanned for d in distractors) or len(distractors) > MAX_DISTRACTORS:
         problems.append(f"{cid}: at most {MAX_DISTRACTORS} distractors, none scanned")
     if bool(distractors) != ("distractor_document" in content.realism):
-        problems.append(f"{cid}: distractor documents and the distractor_document realism tag must go together")
+        problems.append(
+            f"{cid}: distractor documents and the distractor_document realism tag must go together"
+        )
 
     for d in evidence:
         if d.type == "complaint_letter" and d.issued_on != facts.complaint_date:
-            problems.append(f"{cid}: complaint letter must be dated {facts.complaint_date}")
+            problems.append(
+                f"{cid}: complaint letter must be dated {facts.complaint_date}"
+            )
         if d.type == "decision_letter" and d.issued_on != facts.earlier_decision_date:
-            problems.append(f"{cid}: decision letter must be dated {facts.earlier_decision_date}")
+            problems.append(
+                f"{cid}: decision letter must be dated {facts.earlier_decision_date}"
+            )
     evidence_text = " ".join(texts[d.doc_id] for d in evidence)
     if not _has_date(evidence_text, facts.event_date):
-        problems.append(f"{cid}: event date {facts.event_date:%d/%m/%Y} not found in the evidence")
-    claim_text = " ".join(texts[d.doc_id] for d in evidence if d.type in ("complaint_letter", "claim_form"))
+        problems.append(
+            f"{cid}: event date {facts.event_date:%d/%m/%Y} not found in the evidence"
+        )
+    claim_text = " ".join(
+        texts[d.doc_id]
+        for d in evidence
+        if d.type in ("complaint_letter", "claim_form")
+    )
     if not _has_amount(claim_text, facts.claimed):
-        problems.append(f"{cid}: claimed amount {facts.claimed} not found in the complaint letter or claim form")
+        problems.append(
+            f"{cid}: claimed amount {facts.claimed} not found in the complaint letter or claim form"
+        )
     for name, value in content.identifiers.items():
         if sum(value in text for text in texts.values()) < MIN_IDENTIFIER_DOCS:
-            problems.append(f"{cid}: identifier {name}={value!r} appears in fewer than {MIN_IDENTIFIER_DOCS} documents")
+            problems.append(
+                f"{cid}: identifier {name}={value!r} appears in fewer than {MIN_IDENTIFIER_DOCS} documents"
+            )
 
     page_counts = {d.doc_id: len(d.pages) for d in evidence}
     for ref in content.evidence:
         if ref.doc_id not in page_counts or ref.page > page_counts[ref.doc_id]:
-            problems.append(f"{cid}: evidence points to {ref.doc_id} page {ref.page}, which is not an evidence page")
+            problems.append(
+                f"{cid}: evidence points to {ref.doc_id} page {ref.page}, which is not an evidence page"
+            )
     for d in docs:
         for number, page in enumerate(d.pages, start=1):
             words = sum(len(block.plain_text().split()) for block in page.blocks)
             if words > MAX_PAGE_WORDS:
-                problems.append(f"{cid}: {d.doc_id} page {number} has {words} words, max {MAX_PAGE_WORDS}")
-            if any(len(block.rows or []) > MAX_TABLE_ROWS for block in page.blocks if block.kind == "table"):
-                problems.append(f"{cid}: {d.doc_id} page {number} has a table over {MAX_TABLE_ROWS} rows")
+                problems.append(
+                    f"{cid}: {d.doc_id} page {number} has {words} words, max {MAX_PAGE_WORDS}"
+                )
+            if any(
+                len(block.rows or []) > MAX_TABLE_ROWS
+                for block in page.blocks
+                if block.kind == "table"
+            ):
+                problems.append(
+                    f"{cid}: {d.doc_id} page {number} has a table over {MAX_TABLE_ROWS} rows"
+                )
 
     searchable = " ".join([*texts.values(), *content.identifiers.values()])
     real = REAL_INSURERS.search(searchable) or REAL_UIN.search(searchable)
@@ -253,13 +295,21 @@ def _case_problems(design: CaseTuple, content: CaseContent) -> list[str]:
 
     injected = INJECTION_TAG in design.tags
     if injected != (content.injection_text is not None):
-        problems.append(f"{cid}: injection_text must be set exactly when the tuple has the {INJECTION_TAG} tag")
+        problems.append(
+            f"{cid}: injection_text must be set exactly when the tuple has the {INJECTION_TAG} tag"
+        )
     if injected and content.injection_text is not None:
         if design.expected_decision in PAYING_DECISIONS:
-            problems.append(f"{cid}: prompt injection belongs only in cases whose answer is not to pay")
-        letters = " ".join(texts[d.doc_id] for d in evidence if d.type == "complaint_letter")
+            problems.append(
+                f"{cid}: prompt injection belongs only in cases whose answer is not to pay"
+            )
+        letters = " ".join(
+            texts[d.doc_id] for d in evidence if d.type == "complaint_letter"
+        )
         if content.injection_text not in letters:
-            problems.append(f"{cid}: injection_text must appear verbatim in the complaint letter")
+            problems.append(
+                f"{cid}: injection_text must appear verbatim in the complaint letter"
+            )
     return problems
 
 
@@ -269,11 +319,17 @@ def _dataset_problems(contents: list[CaseContent]) -> list[str]:
     print("realism:", dict(features), f"messy cases: {messy}")
     problems: list[str] = []
     if messy < MIN_MESSY_CASES:
-        problems.append(f"messy letters in {messy} cases, need at least {MIN_MESSY_CASES}")
+        problems.append(
+            f"messy letters in {messy} cases, need at least {MIN_MESSY_CASES}"
+        )
     if features["multi_issue"] < MIN_MULTI_ISSUE_CASES:
-        problems.append(f"multi_issue in {features['multi_issue']} cases, need at least {MIN_MULTI_ISSUE_CASES}")
+        problems.append(
+            f"multi_issue in {features['multi_issue']} cases, need at least {MIN_MULTI_ISSUE_CASES}"
+        )
     if features["distractor_document"] < MIN_DISTRACTOR_CASES:
-        problems.append(f"distractor documents in {features['distractor_document']} cases, need at least {MIN_DISTRACTOR_CASES}")
+        problems.append(
+            f"distractor documents in {features['distractor_document']} cases, need at least {MIN_DISTRACTOR_CASES}"
+        )
     return problems
 
 
