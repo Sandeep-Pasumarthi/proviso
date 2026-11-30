@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "pinecone>=10.3,<11",
     "pydantic-settings>=2.16.3",
 ]
 

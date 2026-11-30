@@ -26,7 +26,6 @@ dev = [
     "httpx2>=2.16.2",
     "langchain-openrouter>=0.3.0",
     "pillow>=13.0.0",
-    "pymupdf>=2.2",
     "pyright>=1.1.414",
     "pytest>=9.2.0",
     "reportlab>=5.1.2",

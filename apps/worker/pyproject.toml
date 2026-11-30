@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "proviso-core",
+    "pymupdf>=2.2",
 ]
 
 [project.scripts]
