@@ -29,7 +29,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Final
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
 
 API_TIMEOUT_S: Final = 30
@@ -67,8 +67,9 @@ def _post(url: str, body: bytes, content_type: str, timeout: float) -> bytes:
 
 def _get_json(url: str) -> Any:
     """GET a JSON document from the API; raise UploadError on failure."""
+    body = _send(Request(url, method="GET"), API_TIMEOUT_S)
     try:
-        return json.loads(_send(Request(url, method="GET"), API_TIMEOUT_S))
+        return json.loads(body)
     except ValueError as e:
         raise UploadError(f"GET {url} did not return JSON") from e
 
@@ -240,10 +241,20 @@ def bulk(api_url: str) -> int:
     return 1 if failures or not_ready else 0
 
 
+def _api_url(value: str) -> str:
+    """Argparse type: an http(s) base URL, without a trailing slash."""
+    parsed = urlparse(value)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise argparse.ArgumentTypeError(
+            f"{value!r} is not an http(s) URL (is the WEB variable set?)"
+        )
+    return value.rstrip("/")
+
+
 def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     """Parse the command line."""
     parser = argparse.ArgumentParser(description="Upload PDFs through the Proviso API.")
-    parser.add_argument("api_url", help="API base URL")
+    parser.add_argument("api_url", type=_api_url, help="API base URL")
     kinds = parser.add_subparsers(dest="kind", required=True)
 
     case = kinds.add_parser("case", help="evidence documents for one case")
@@ -262,7 +273,7 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the chosen mode; return 1 if anything failed, else 0."""
     args = _parse_args(argv)
-    api_url = args.api_url.rstrip("/")
+    api_url = args.api_url
     try:
         if args.kind == "bulk":
             return bulk(api_url)
