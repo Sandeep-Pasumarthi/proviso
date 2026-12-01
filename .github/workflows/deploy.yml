@@ -149,26 +149,43 @@ jobs:
         env:
           API_TD: ${{ steps.td.outputs.api }}
           WORKER_TD: ${{ steps.td.outputs.worker }}
+          ROLLOUT_TIMEOUT_S: 900
+          POLL_S: 15
         run: |
           aws ecs update-service --cluster "$ECS_CLUSTER" --service api \
             --task-definition "$API_TD" > /dev/null
           aws ecs update-service --cluster "$ECS_CLUSTER" --service worker \
             --task-definition "$WORKER_TD" > /dev/null
-          echo "Waiting for both services to become stable..."
-          aws ecs wait services-stable --cluster "$ECS_CLUSTER" --services api worker
+
+          # Wait for each rollout to finish. "services-stable" only compares task
+          # counts; ECS marks a rollout COMPLETED (or the circuit breaker fails it
+          # and rolls back) a little later, so poll the rollout itself.
+          rollout() {
+            local service=$1 expected=$2 td state
+            local deadline=$((SECONDS + ROLLOUT_TIMEOUT_S))
+            while (( SECONDS < deadline )); do
+              read -r td state < <(aws ecs describe-services --cluster "$ECS_CLUSTER" \
+                --services "$service" \
+                --query "services[0].deployments[?status=='PRIMARY'] | [0].[taskDefinition, rolloutState]" \
+                --output text)
+              if [ "$td" != "$expected" ]; then
+                echo "::error::$service is running $td, not $expected: the circuit breaker rolled it back. Check the ECS service events."
+                return 1
+              fi
+              case "$state" in
+                COMPLETED) echo "$service: $td COMPLETED"; return 0 ;;
+                FAILED) echo "::error::The $service rollout FAILED. Check the ECS service events."; return 1 ;;
+              esac
+              echo "$service: rollout $state; checking again in ${POLL_S}s"
+              sleep "$POLL_S"
+            done
+            echo "::error::The $service rollout was still $state after ${ROLLOUT_TIMEOUT_S}s."
+            return 1
+          }
 
           failed=0
-          for service in api worker; do
-            if [ "$service" = api ]; then expected="$API_TD"; else expected="$WORKER_TD"; fi
-            result=$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$service" \
-              --query "services[0].deployments[?status=='PRIMARY'] | [0].[taskDefinition, rolloutState]" \
-              --output text)
-            echo "$service: $result"
-            if [ "$result" != "$(printf '%s\tCOMPLETED' "$expected")" ]; then
-              echo "::error::The new $service version did not become the running version. The circuit breaker probably rolled it back; check the ECS service events."
-              failed=1
-            fi
-          done
+          rollout api "$API_TD" || failed=1
+          rollout worker "$WORKER_TD" || failed=1
           exit "$failed"
 
       - uses: actions/setup-node@v6
