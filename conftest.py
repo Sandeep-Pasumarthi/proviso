@@ -1,4 +1,4 @@
-"""Fixtures for API tests that need Postgres.
+"""Fixtures for API tests that need Postgres (API and worker).
 
 These tests use a separate database, proviso_test, on the server in
 PROVISO_DATABASE_URL: docker compose locally, a service container in CI. It is

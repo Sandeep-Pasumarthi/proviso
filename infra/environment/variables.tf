@@ -19,9 +19,9 @@ variable "worker_image_tag" {
 }
 
 variable "worker_desired_count" {
-  description = "Worker tasks to run. 0 until the ingestion loop exists (Day 3 Step 6)."
+  description = "Ingestion worker tasks to run."
   type        = number
-  default     = 0
+  default     = 1
 
   validation {
     condition     = var.worker_desired_count >= 0
