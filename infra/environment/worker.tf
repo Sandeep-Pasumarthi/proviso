@@ -30,6 +30,13 @@ data "aws_iam_policy_document" "worker_task" {
     resources = [aws_sqs_queue.ingest.arn]
   }
 
+  # Permanent failures are copied to the DLQ with the reason attached.
+  statement {
+    sid       = "DeadLetterPermanentFailures"
+    actions   = ["sqs:SendMessage"]
+    resources = [aws_sqs_queue.ingest_dlq.arn]
+  }
+
   # DetectDocumentText has no resource-level permissions, so "*" is the only option.
   statement {
     sid       = "OcrScannedPages"
@@ -69,6 +76,7 @@ resource "aws_ecs_task_definition" "worker" {
       { name = "PROVISO_AWS_REGION", value = var.region },
       { name = "PROVISO_DOCUMENTS_BUCKET", value = aws_s3_bucket.documents.bucket },
       { name = "PROVISO_INGEST_QUEUE_URL", value = aws_sqs_queue.ingest.url },
+      { name = "PROVISO_INGEST_DLQ_URL", value = aws_sqs_queue.ingest_dlq.url },
       { name = "PROVISO_PINECONE_INDEX", value = local.name },
     ]
 

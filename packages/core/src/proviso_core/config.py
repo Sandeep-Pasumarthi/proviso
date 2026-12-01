@@ -1,6 +1,7 @@
 """App configuration loaded from PROVISO_* environment variables or .env."""
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, SecretStr
@@ -35,12 +36,14 @@ class Settings(BaseSettings):
     pinecone_region: str = "us-east-1"
 
     aws_region: str = "ap-south-1"
-    # Bucket that uploads go to. While unset, the API refuses uploads (503).
     documents_bucket: str | None = None
     max_upload_bytes: int = Field(default=25 * 1024 * 1024, gt=0)
-    # How long an upload form stays valid. S3 allows up to 7 days; agents
-    # attach files straight away, so this is capped at an hour.
     upload_url_ttl_seconds: int = Field(default=900, gt=0, le=3600)
+
+    ingest_queue_url: str | None = None
+    ingest_dlq_url: str | None = None
+
+    policies_dir: Path = Path("data/policies")
 
 
 @lru_cache

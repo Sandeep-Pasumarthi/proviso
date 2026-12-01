@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-proviso-worker = "proviso_worker:main"
+proviso-worker = "proviso_worker.worker:main"
 
 [build-system]
 requires = ["uv_build>=0.11.25,<0.12.0"]
