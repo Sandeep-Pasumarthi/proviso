@@ -103,18 +103,37 @@ does not apply to it", so C020 and C021 could not be read as Escalate cases unde
 and contains every tag except `unanswerable`.
 
 `evals/split.json` (schema 1) holds the SHA-256 of every tuple, content file and PDF, and of the
-reference files (manifest, clause catalogue, SOPs). Its digests:
+reference files (manifest, clause catalogue, SOPs). Its digests, as re-frozen on 1 Dec (see
+"Changes after the freeze"):
 
 | Digest | Value |
 |---|---|
-| dev | `0fddab523f216df7b561f6fc6000fbd6ad0f36364545defa6197119e766409ee` |
-| test | `0afbed32ca13ae5c624a9e96e22b5156be029a75d755a109e5386a4e8046e175` |
+| dev | `0dacdf60139c3516ee62286c4d2d818185c0b80f51b066d2385b0502fc12b68d` |
+| test | `d4a93a04c819357e7af767e984e932438208b4b4cfd7303da87062e005cc2bbe` |
 | references | `9add797d5ca7a7ee2097478d7cbf7917f0970ea9526d47e0e431922473431ae8` |
 
 `evals/tests/test_split.py` fails CI if any frozen file changes without a re-freeze.
 `evals.split freeze` refuses to change the test split or the references without
 `--allow-test-change`. `evals.run` refuses to score a split that no longer matches, and every test-split
 run is logged in `evals/reports/test-runs.md`. Development and tuning use dev only.
+
+## Changes after the freeze
+
+### 1 Dec 2026: PDFs re-rendered (layout only)
+
+Found while building ingestion on Day 3. Table columns were sized by character count alone, so
+narrow columns split words and numbers across lines inside the PDFs ("12,3" over "25"). 24 of the
+209 documents had a split word, 7 of them in the test split. Amounts or dates were split in
+C018-D08, C014-D04 and C009-D07.
+
+- `render.py` now gives every table column at least the width of its widest word, then shares
+  the remaining width by content length as before.
+- All PDFs were re-rendered, and the split was re-frozen with `--allow-test-change`.
+- Unchanged: `content.json`, the tuples, the labels and the reference files. Astra labelled from
+  page text, not PDFs, so the labels stay valid.
+- No eval results were looked at before the change. The only earlier test-split run is the
+  oracle stub (29 Nov, test digest `0afbed32ca13`), which reads no PDFs.
+- Previous digests: dev `0fddab523f21...`, test `0afbed32ca13...`. References are unchanged.
 
 ## Policy corpus
 

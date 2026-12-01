@@ -2,10 +2,10 @@
   "schema": 1,
   "dev_digest": "0dacdf60139c3516ee62286c4d2d818185c0b80f51b066d2385b0502fc12b68d",
   "test_digest": "d4a93a04c819357e7af767e984e932438208b4b4cfd7303da87062e005cc2bbe",
-  "references_digest": "9add797d5ca7a7ee2097478d7cbf7917f0970ea9526d47e0e431922473431ae8",
+  "references_digest": "b65d81cfe88bc6d3ef585f56175999bdef01eb28186fffc258a777c221049b1b",
   "references": {
     "data/policies/manifest.json": "4db20afaa71d67264898e25b4ff086d8bd4ef801493648b089379888418755b8",
-    "data/policies/clauses.json": "a92d0b32c7727eae767017129eb2067adf1fee2948ef68fb3bca007425467de9",
+    "data/policies/clauses.json": "aabe9bfebd29d01aa2706651f60da0de0812bdb2447108eb51a343c6ca4352bd",
     "data/sops/complaint-handling.md": "02434b555694b89712ff720a7ac941250bf6a1ab766a5639f4001ee14547fcde",
     "data/sops/health-claims.md": "586d23f5b2a8adb1874ce175937ded5a56702faf072e934903684ac3e57206aa",
     "data/sops/motor-claims.md": "636af0b93e18cdd927bfc541ceb3f509889671a26dd30f936592a95464fc3069"

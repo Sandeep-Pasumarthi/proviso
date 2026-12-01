@@ -761,6 +761,7 @@ source = { editable = "apps/worker" }
 dependencies = [
     { name = "boto3" },
     { name = "proviso-core" },
+    { name = "pydantic" },
     { name = "pymupdf" },
 ]
 
@@ -768,6 +769,7 @@ dependencies = [
 requires-dist = [
     { name = "boto3", specifier = ">=1.44.16" },
     { name = "proviso-core", editable = "packages/core" },
+    { name = "pydantic", specifier = ">=2.14.4" },
     { name = "pymupdf", specifier = ">=2.2" },
 ]
 
