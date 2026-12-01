@@ -49,6 +49,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from proviso_core.config import Settings, get_settings
 from proviso_core.db.models import Document, DocumentKind, DocumentStatus
+from proviso_core.logs import configure_logging, log_context
 from proviso_core.vectorstore import PineconeNotConfiguredError
 from proviso_worker.chunking import CatalogueMismatchError
 from proviso_worker.events import EventError, parse_key, uploaded_keys
@@ -228,25 +229,24 @@ class Worker:
         """
         receipt: str = message["ReceiptHandle"]
         attempt = int(message.get("Attributes", {}).get(RECEIVE_COUNT, "1"))
-        heartbeat = asyncio.create_task(self._keep_hidden(receipt))
-        try:
-            outcome = await self._process(message["Body"], attempt)
-        finally:
-            heartbeat.cancel()
-            await asyncio.gather(heartbeat, return_exceptions=True)
+        with log_context(message_id=message.get("MessageId"), attempt=attempt):
+            heartbeat = asyncio.create_task(self._keep_hidden(receipt))
+            try:
+                outcome = await self._process(message["Body"], attempt)
+            finally:
+                heartbeat.cancel()
+                await asyncio.gather(heartbeat, return_exceptions=True)
 
-        if outcome.retry:
-            return
-        try:
-            if outcome.dead_letter_reason is not None:
-                await asyncio.to_thread(
-                    self._dead_letter, message["Body"], outcome.dead_letter_reason
-                )
-            await asyncio.to_thread(self._delete, receipt)
-        except (BotoCoreError, ClientError) as e:
-            # The message reappears after the visibility timeout and is
-            # handled again, which is safe because handling is idempotent.
-            logger.warning("could not settle the message with SQS: %s", e)
+            if outcome.retry:
+                return
+            try:
+                if outcome.dead_letter_reason is not None:
+                    await asyncio.to_thread(
+                        self._dead_letter, message["Body"], outcome.dead_letter_reason
+                    )
+                await asyncio.to_thread(self._delete, receipt)
+            except (BotoCoreError, ClientError) as e:
+                logger.warning("could not settle the message with SQS: %s", e)
 
     async def _process(self, body: str, attempt: int) -> _Outcome:
         """Ingest every upload a message reports and decide the message's fate."""
@@ -272,42 +272,41 @@ class Worker:
     async def _ingest(self, key: str, attempt: int) -> None:
         """Index one uploaded object and record the result on its document row."""
         document_id = parse_key(key).document_id
-        async with self._sessionmaker() as session:
-            document = await session.get(Document, document_id)
-            if document is None or document.s3_key != key:
-                raise DocumentNotFoundError(f"no document row for {key}")
-            if document.status == DocumentStatus.READY:
-                logger.info(
-                    "document %s is already ready (repeat delivery)", document_id
-                )
-                return
-            document.status = DocumentStatus.PROCESSING
-            document.error = None
-            await session.commit()
+        with log_context(document_id=str(document_id)):
+            async with self._sessionmaker() as session:
+                document = await session.get(Document, document_id)
+                if document is None or document.s3_key != key:
+                    raise DocumentNotFoundError(f"no document row for {key}")
+                if document.status == DocumentStatus.READY:
+                    logger.info("document is already ready (repeat delivery)")
+                    return
+                document.status = DocumentStatus.PROCESSING
+                document.error = None
+                await session.commit()
 
-        logger.info("processing document %s (attempt %d)", document_id, attempt)
-        try:
-            chunk_count, content_hash = await self._index(document, key)
-        except PERMANENT_ERRORS as e:
-            await self._set_status(
-                document_id, DocumentStatus.FAILED, error=_describe(e)
-            )
-            raise
-        except Exception as e:
-            last = attempt >= self._config.max_receives
+            logger.info("processing document (attempt %d)", attempt)
+            try:
+                chunk_count, content_hash = await self._index(document, key)
+            except PERMANENT_ERRORS as e:
+                await self._set_status(
+                    document_id, DocumentStatus.FAILED, error=_describe(e)
+                )
+                raise
+            except Exception as e:
+                last = attempt >= self._config.max_receives
+                await self._set_status(
+                    document_id,
+                    DocumentStatus.FAILED if last else DocumentStatus.PROCESSING,
+                    error=f"attempt {attempt} of {self._config.max_receives}: {_describe(e)}",
+                )
+                raise
             await self._set_status(
                 document_id,
-                DocumentStatus.FAILED if last else DocumentStatus.PROCESSING,
-                error=f"attempt {attempt} of {self._config.max_receives}: {_describe(e)}",
+                DocumentStatus.READY,
+                chunk_count=chunk_count,
+                content_hash=content_hash,
             )
-            raise
-        await self._set_status(
-            document_id,
-            DocumentStatus.READY,
-            chunk_count=chunk_count,
-            content_hash=content_hash,
-        )
-        logger.info("document %s is ready with %d chunks", document_id, chunk_count)
+            logger.info("document is ready with %d chunks", chunk_count)
 
     async def _index(self, document: Document, key: str) -> tuple[int, str]:
         """Download, parse, chunk and write one document; return its chunk count and hash."""
@@ -496,11 +495,10 @@ async def _serve(settings: Settings) -> None:
 
 def main() -> None:
     """Run the ingestion worker until ECS stops the task (SIGTERM) or Ctrl+C."""
-    logging.basicConfig(
-        level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
-    )
+    settings = get_settings()
+    configure_logging(settings)
     try:
-        asyncio.run(_serve(get_settings()))
+        asyncio.run(_serve(settings))
     except (WorkerConfigError, PineconeNotConfiguredError) as e:
         sys.exit(f"worker not started: {e}")
     except KeyboardInterrupt:

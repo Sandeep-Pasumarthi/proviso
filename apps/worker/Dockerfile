@@ -33,7 +33,8 @@ COPY --chown=app:app data/policies/manifest.json data/policies/clauses.json /app
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
-    PROVISO_POLICIES_DIR=/app/data/policies
+    PROVISO_POLICIES_DIR=/app/data/policies \
+    OPENBLAS_NUM_THREADS=1
 
 USER app
 

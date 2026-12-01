@@ -45,6 +45,9 @@ class Settings(BaseSettings):
 
     policies_dir: Path = Path("data/policies")
 
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+    log_redaction: bool = True
+
 
 @lru_cache
 def get_settings() -> Settings:
