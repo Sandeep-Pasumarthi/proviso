@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PineconeDenseModel = Literal[
@@ -33,6 +33,14 @@ class Settings(BaseSettings):
     pinecone_dense_model: PineconeDenseModel = "llama-text-embed-v2"
     pinecone_cloud: Literal["aws", "gcp", "azure"] = "aws"
     pinecone_region: str = "us-east-1"
+
+    aws_region: str = "ap-south-1"
+    # Bucket that uploads go to. While unset, the API refuses uploads (503).
+    documents_bucket: str | None = None
+    max_upload_bytes: int = Field(default=25 * 1024 * 1024, gt=0)
+    # How long an upload form stays valid. S3 allows up to 7 days; agents
+    # attach files straight away, so this is capped at an hour.
+    upload_url_ttl_seconds: int = Field(default=900, gt=0, le=3600)
 
 
 @lru_cache

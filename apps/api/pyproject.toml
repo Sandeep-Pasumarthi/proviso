@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "asyncpg>=0.32.0",
+    "boto3>=1.44.16",
     "fastapi>=0.165.0",
     "proviso-core",
     "redis>=8.1.0",

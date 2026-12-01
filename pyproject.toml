@@ -37,6 +37,10 @@ testpaths = ["packages", "apps", "evals"]
 pythonpath = ["."]
 addopts = ["--import-mode=importlib"]
 
+[tool.alembic]
+# Migrations ship inside proviso-core, so containers can run them too.
+script_location = "proviso_core.db:migrations"
+
 [tool.ruff]
 target-version = "py312"
 
