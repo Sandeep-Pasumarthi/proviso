@@ -88,3 +88,24 @@ resource "aws_vpc_security_group_ingress_rule" "redis_from_api" {
   from_port                    = 6379
   to_port                      = 6379
 }
+
+resource "aws_security_group" "worker" {
+  name   = "${local.name}-worker"
+  vpc_id = module.vpc.vpc_id
+}
+
+# Outbound only: the worker pulls work from SQS and never accepts connections.
+resource "aws_vpc_security_group_egress_rule" "worker_all" {
+  security_group_id = aws_security_group.worker.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
+}
+
+# The worker records each document's status in Postgres.
+resource "aws_vpc_security_group_ingress_rule" "db_from_worker" {
+  security_group_id            = aws_security_group.db.id
+  referenced_security_group_id = aws_security_group.worker.id
+  ip_protocol                  = "tcp"
+  from_port                    = 5432
+  to_port                      = 5432
+}

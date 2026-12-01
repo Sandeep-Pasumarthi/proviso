@@ -9,3 +9,7 @@ output "ecr_worker_url" {
 output "github_deploy_role_arn" {
   value = aws_iam_role.github_deploy.arn
 }
+
+output "pinecone_secret_name" {
+  value = aws_secretsmanager_secret.pinecone_api_key.name
+}

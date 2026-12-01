@@ -12,24 +12,22 @@ concurrency:
 env:
   AWS_REGION: ap-south-1
   ENV_NAME: dev
-  ECR_REPOSITORY: proviso-api
   ECS_CLUSTER: proviso-dev
-  ECS_SERVICE: api
-  TASK_FAMILY: proviso-dev-api
 
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
 
-  image:
-    name: Build and push API image
+  images:
+    name: Build and push images
     needs: ci
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
     outputs:
-      image: ${{ steps.meta.outputs.image }}
+      api: ${{ steps.meta.outputs.api }}
+      worker: ${{ steps.meta.outputs.worker }}
     steps:
       - uses: actions/checkout@v6
 
@@ -39,37 +37,42 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
           mask-aws-account-id: false
 
-      - name: Work out the image name
+      - name: Work out the image names
         id: meta
         run: |
           account=$(aws sts get-caller-identity --query Account --output text)
           registry="$account.dkr.ecr.$AWS_REGION.amazonaws.com"
           echo "registry=$registry" >> "$GITHUB_OUTPUT"
-          echo "image=$registry/$ECR_REPOSITORY:$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          echo "api=$registry/proviso-api:$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          echo "worker=$registry/proviso-worker:$GITHUB_SHA" >> "$GITHUB_OUTPUT"
 
-      - name: Build and push (skipped if this commit's image already exists)
+      - name: Build and push (each skipped if this commit's image already exists)
         env:
           REGISTRY: ${{ steps.meta.outputs.registry }}
-          IMAGE: ${{ steps.meta.outputs.image }}
         run: |
-          if aws ecr describe-images --repository-name "$ECR_REPOSITORY" \
-               --image-ids imageTag="$GITHUB_SHA" > /dev/null 2>&1; then
-            echo "Image for $GITHUB_SHA is already in ECR; skipping the build."
-            exit 0
-          fi
           aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
-          docker build -f apps/api/Dockerfile -t "$IMAGE" .
-          docker push "$IMAGE"
+          for app in api worker; do
+            repo="proviso-$app"
+            image="$REGISTRY/$repo:$GITHUB_SHA"
+            if aws ecr describe-images --repository-name "$repo" \
+                 --image-ids imageTag="$GITHUB_SHA" > /dev/null 2>&1; then
+              echo "$repo:$GITHUB_SHA is already in ECR; skipping the build."
+              continue
+            fi
+            docker build -f "apps/$app/Dockerfile" -t "$image" .
+            docker push "$image"
+          done
 
   deploy:
     name: Deploy to dev
-    needs: image
+    needs: images
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
     env:
-      IMAGE: ${{ needs.image.outputs.image }}
+      API_IMAGE: ${{ needs.images.outputs.api }}
+      WORKER_IMAGE: ${{ needs.images.outputs.worker }}
     steps:
       - uses: actions/checkout@v6
 
@@ -82,44 +85,91 @@ jobs:
       - name: Check the environment is running
         id: env
         run: |
-          count=$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE" \
+          count=$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services api worker \
             --query "length(services[?status=='ACTIVE'])" --output text 2>/dev/null || echo 0)
-          if [ "$count" = "1" ]; then
+          if [ "$count" = "2" ]; then
             echo "up=true" >> "$GITHUB_OUTPUT"
           else
             echo "up=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::The $ENV_NAME environment is not running. The image is in ECR; after terraform apply, run this workflow manually to deploy it."
+            echo "::notice::The $ENV_NAME environment is not running (or predates the worker service). The images are in ECR; after terraform apply, run this workflow manually to deploy them."
           fi
 
-      - name: Deploy the API
+      - name: Register task definitions with the new images
+        id: td
         if: steps.env.outputs.up == 'true'
         run: |
-          aws ecs describe-task-definition --task-definition "$TASK_FAMILY" \
-            --query taskDefinition > current.json
+          shopt -s inherit_errexit
+          # Copy the newest revision (which carries Terraform's settings) and swap the image.
+          register() {
+            aws ecs describe-task-definition --task-definition "$1" \
+              --query taskDefinition > current.json
+            jq --arg image "$2" '
+              .containerDefinitions[0].image = $image
+              | del(.taskDefinitionArn, .revision, .status, .requiresAttributes,
+                    .compatibilities, .registeredAt, .registeredBy, .deregisteredAt)
+            ' current.json > next.json
+            aws ecs register-task-definition --cli-input-json file://next.json \
+              --query taskDefinition.taskDefinitionArn --output text
+          }
+          api=$(register "proviso-$ENV_NAME-api" "$API_IMAGE")
+          worker=$(register "proviso-$ENV_NAME-worker" "$WORKER_IMAGE")
+          echo "Registered $api and $worker"
+          echo "api=$api" >> "$GITHUB_OUTPUT"
+          echo "worker=$worker" >> "$GITHUB_OUTPUT"
 
-          jq --arg image "$IMAGE" '
-            .containerDefinitions[0].image = $image
-            | del(.taskDefinitionArn, .revision, .status, .requiresAttributes,
-                  .compatibilities, .registeredAt, .registeredBy, .deregisteredAt)
-          ' current.json > next.json
-
-          new_td=$(aws ecs register-task-definition --cli-input-json file://next.json \
-            --query taskDefinition.taskDefinitionArn --output text)
-          echo "Registered $new_td"
-
-          aws ecs update-service --cluster "$ECS_CLUSTER" --service "$ECS_SERVICE" \
-            --task-definition "$new_td" > /dev/null
-          echo "Waiting for the service to become stable..."
-          aws ecs wait services-stable --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE"
-
-          result=$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE" \
-            --query "services[0].deployments[?status=='PRIMARY'] | [0].[taskDefinition, rolloutState]" \
-            --output text)
-          echo "Primary deployment: $result"
-          if [ "$result" != "$(printf '%s\tCOMPLETED' "$new_td")" ]; then
-            echo "::error::The new version did not become the running version. The circuit breaker probably rolled it back; check the ECS service events."
+      - name: Migrate the database
+        if: steps.env.outputs.up == 'true'
+        env:
+          API_TD: ${{ steps.td.outputs.api }}
+        run: |
+          # A one-off task from the new API image, in the API service's subnets and
+          # security group: the database only accepts connections from those.
+          network=$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services api \
+            --query 'services[0].networkConfiguration' --output json)
+          overrides='{"containerOverrides":[{"name":"api","command":["python","-m","proviso_core.db.migrate"]}]}'
+          task=$(aws ecs run-task --cluster "$ECS_CLUSTER" --launch-type FARGATE \
+            --task-definition "$API_TD" --network-configuration "$network" \
+            --overrides "$overrides" --query 'tasks[0].taskArn' --output text)
+          if [ -z "$task" ] || [ "$task" = "None" ]; then
+            echo "::error::The migration task did not start."
             exit 1
           fi
+          echo "Started $task; waiting for it to finish..."
+          aws ecs wait tasks-stopped --cluster "$ECS_CLUSTER" --tasks "$task"
+          read -r code reason < <(aws ecs describe-tasks --cluster "$ECS_CLUSTER" --tasks "$task" \
+            --query 'tasks[0].[containers[0].exitCode, stoppedReason]' --output text)
+          if [ "$code" != "0" ]; then
+            echo "::error::Migration failed (exit code $code: $reason). See the CloudWatch log group /ecs/$ECS_CLUSTER/api."
+            exit 1
+          fi
+          echo "Database migrated."
+
+      - name: Deploy the services
+        if: steps.env.outputs.up == 'true'
+        env:
+          API_TD: ${{ steps.td.outputs.api }}
+          WORKER_TD: ${{ steps.td.outputs.worker }}
+        run: |
+          aws ecs update-service --cluster "$ECS_CLUSTER" --service api \
+            --task-definition "$API_TD" > /dev/null
+          aws ecs update-service --cluster "$ECS_CLUSTER" --service worker \
+            --task-definition "$WORKER_TD" > /dev/null
+          echo "Waiting for both services to become stable..."
+          aws ecs wait services-stable --cluster "$ECS_CLUSTER" --services api worker
+
+          failed=0
+          for service in api worker; do
+            if [ "$service" = api ]; then expected="$API_TD"; else expected="$WORKER_TD"; fi
+            result=$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$service" \
+              --query "services[0].deployments[?status=='PRIMARY'] | [0].[taskDefinition, rolloutState]" \
+              --output text)
+            echo "$service: $result"
+            if [ "$result" != "$(printf '%s\tCOMPLETED' "$expected")" ]; then
+              echo "::error::The new $service version did not become the running version. The circuit breaker probably rolled it back; check the ECS service events."
+              failed=1
+            fi
+          done
+          exit "$failed"
 
       - uses: actions/setup-node@v6
         if: steps.env.outputs.up == 'true'

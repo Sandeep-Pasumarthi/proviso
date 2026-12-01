@@ -71,12 +71,31 @@ data "aws_iam_policy_document" "github_deploy" {
     resources = ["arn:aws:ecs:${var.region}:${local.account_id}:service/proviso-*/*"]
   }
 
+  # Deploy runs database migrations as a one-off task from the API task definition.
+  statement {
+    sid       = "EcsRunMigrations"
+    actions   = ["ecs:RunTask"]
+    resources = ["arn:aws:ecs:${var.region}:${local.account_id}:task-definition/proviso-*-api:*"]
+    condition {
+      test     = "ArnLike"
+      variable = "ecs:cluster"
+      values   = ["arn:aws:ecs:${var.region}:${local.account_id}:cluster/proviso-*"]
+    }
+  }
+
+  statement {
+    sid       = "EcsWatchMigrations"
+    actions   = ["ecs:DescribeTasks"]
+    resources = ["arn:aws:ecs:${var.region}:${local.account_id}:task/proviso-*/*"]
+  }
+
   statement {
     sid     = "PassTaskRoles"
     actions = ["iam:PassRole"]
     resources = [
       "arn:aws:iam::${local.account_id}:role/proviso-*-task-execution",
       "arn:aws:iam::${local.account_id}:role/proviso-*-api-task",
+      "arn:aws:iam::${local.account_id}:role/proviso-*-worker-task",
     ]
     condition {
       test     = "StringEquals"

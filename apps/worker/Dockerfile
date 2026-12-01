@@ -29,9 +29,11 @@ RUN groupadd --system app && useradd --system --gid app --no-create-home app
 
 WORKDIR /app
 COPY --from=builder --chown=app:app /app/.venv /app/.venv
+COPY --chown=app:app data/policies/manifest.json data/policies/clauses.json /app/data/policies/
 
 ENV PATH="/app/.venv/bin:$PATH" \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PROVISO_POLICIES_DIR=/app/data/policies
 
 USER app
 

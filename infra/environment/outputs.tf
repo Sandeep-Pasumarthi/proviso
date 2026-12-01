@@ -33,3 +33,11 @@ output "documents_bucket" {
 output "ingest_queue_url" {
   value = aws_sqs_queue.ingest.url
 }
+
+output "ecs_worker_service" {
+  value = aws_ecs_service.worker.name
+}
+
+output "ingest_dlq_url" {
+  value = aws_sqs_queue.ingest_dlq.url
+}

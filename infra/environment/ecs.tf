@@ -29,8 +29,11 @@ resource "aws_iam_role_policy_attachment" "task_execution" {
 
 data "aws_iam_policy_document" "read_app_secrets" {
   statement {
-    actions   = ["secretsmanager:GetSecretValue"]
-    resources = [aws_secretsmanager_secret.database_url.arn]
+    actions = ["secretsmanager:GetSecretValue"]
+    resources = [
+      aws_secretsmanager_secret.database_url.arn,
+      data.aws_secretsmanager_secret.pinecone_api_key.arn,
+    ]
   }
 }
 
@@ -43,6 +46,23 @@ resource "aws_iam_role_policy" "task_execution_secrets" {
 resource "aws_iam_role" "api_task" {
   name               = "${local.name}-api-task"
   assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
+}
+
+data "aws_iam_policy_document" "api_task" {
+  statement {
+    sid     = "SignDocumentUploads"
+    actions = ["s3:PutObject"]
+    resources = [
+      "${aws_s3_bucket.documents.arn}/cases/*",
+      "${aws_s3_bucket.documents.arn}/policies/*",
+    ]
+  }
+}
+
+resource "aws_iam_role_policy" "api_task" {
+  name   = "sign-document-uploads"
+  role   = aws_iam_role.api_task.id
+  policy = data.aws_iam_policy_document.api_task.json
 }
 
 resource "aws_ecs_task_definition" "api" {
@@ -68,6 +88,8 @@ resource "aws_ecs_task_definition" "api" {
     environment = [
       { name = "PROVISO_ENV", value = var.env },
       { name = "PROVISO_REDIS_URL", value = "redis://${aws_elasticache_cluster.redis.cache_nodes[0].address}:6379/0" },
+      { name = "PROVISO_AWS_REGION", value = var.region },
+      { name = "PROVISO_DOCUMENTS_BUCKET", value = aws_s3_bucket.documents.bucket },
     ]
 
     secrets = [
