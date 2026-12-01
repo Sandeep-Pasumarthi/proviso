@@ -11,6 +11,20 @@ jobs:
   python:
     name: Python (lint, types, tests)
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: proviso
+          POSTGRES_PASSWORD: proviso
+          POSTGRES_DB: proviso
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U proviso -d proviso"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v6
 
