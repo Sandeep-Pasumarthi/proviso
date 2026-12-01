@@ -8,11 +8,13 @@ Developers can also use the Alembic CLI from the repo root (configured in
 pyproject.toml), for example ``uv run alembic revision -m "..."``.
 """
 
-import logging
 from typing import Final
 
 from alembic import command
 from alembic.config import Config
+
+from proviso_core.config import get_settings
+from proviso_core.logs import configure_logging
 
 SCRIPT_LOCATION: Final = "proviso_core.db:migrations"
 
@@ -45,9 +47,7 @@ def upgrade_to_head(database_url: str | None = None) -> None:
 
 def main() -> None:
     """Migrate the database in PROVISO_DATABASE_URL to the latest revision."""
-    logging.basicConfig(
-        level=logging.INFO, format="%(levelname)s %(name)s: %(message)s"
-    )
+    configure_logging(get_settings())
     upgrade_to_head()
 
 

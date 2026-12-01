@@ -19,6 +19,7 @@ methods (``client.indexes.*``) and the Documents API changed from 9.x.
 """
 
 import logging
+from datetime import date
 from typing import Any, Final
 
 from pinecone import Pinecone
@@ -31,6 +32,10 @@ POLICY_NAMESPACE: Final = "policies"
 CASE_NAMESPACE: Final = "cases"
 TEXT_FIELD: Final = "text"
 SPARSE_MODEL: Final = "pinecone-sparse-english-v0"
+# Chunk metadata the version filter reads; the worker's chunker writes them.
+PRODUCT_FIELD: Final = "product"
+EFFECTIVE_FROM_FIELD: Final = "effective_from"
+EFFECTIVE_TO_FIELD: Final = "effective_to"
 
 
 class PineconeNotConfiguredError(RuntimeError):
@@ -128,3 +133,37 @@ def ensure_index(client: Pinecone, settings: Settings) -> bool:
         deployment=index_deployment(settings),
     )
     return True
+
+
+def date_number(day: date) -> int:
+    """A date as the YYYYMMDD number stored in chunk metadata.
+
+    Pinecone's range operators ($lt, $gte, ...) only work on numbers, so dates
+    are stored as numbers that sort the same way the dates do.
+    """
+    return day.year * 10_000 + day.month * 100 + day.day
+
+
+def in_force_filter(product: str, on: date) -> dict[str, Any]:
+    """A filter for the policy chunks of the wording in force on a date.
+
+    The version rule: the wording in force on the policy period's start date
+    governs the claim. Chunks store an exclusive effective_to (the day after
+    the wording's last day, or 99991231 while it is still in force), so the
+    wording in force is the one with effective_from <= date < effective_to.
+
+    Args:
+        product: Product key, such as "health".
+        on: The policy period's start date.
+
+    Returns:
+        A filter for ``index.documents.search``.
+    """
+    day = date_number(on)
+    return {
+        "$and": [
+            {PRODUCT_FIELD: {"$eq": product}},
+            {EFFECTIVE_FROM_FIELD: {"$lte": day}},
+            {EFFECTIVE_TO_FIELD: {"$gt": day}},
+        ]
+    }

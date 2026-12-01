@@ -8,15 +8,24 @@ for ingestion.
 Usage, from the repo root:
     uv run python scripts/upload_documents.py API_URL case CASE_ID PDF [PDF ...]
     uv run python scripts/upload_documents.py API_URL policy PRODUCT VERSION PDF
+    uv run python scripts/upload_documents.py API_URL bulk
 
 API_URL is http://127.0.0.1:8000 locally, or https://<cloudfront-domain>/api.
+
+"bulk" uploads every case document under evals/cases/*/docs (skipping files a
+case already has ready) and every wording in data/policies/manifest.json, waits
+for the worker to finish them, and reports documents per minute.
 """
 
 import argparse
 import json
+import statistics
 import sys
+import time
 import uuid
 from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Final
 from urllib.error import HTTPError, URLError
@@ -28,9 +37,24 @@ API_TIMEOUT_S: Final = 30
 S3_TIMEOUT_S: Final = 300
 ERROR_DETAIL_CHARS: Final = 500
 
+CASES_DIR: Final = Path("evals/cases")
+MANIFEST: Final = Path("data/policies/manifest.json")
+POLL_INTERVAL_S: Final = 10
+BULK_TIMEOUT_S: Final = 3600
+FINISHED: Final = frozenset({"ready", "failed"})
+SLOWEST_SHOWN: Final = 5
+
 
 class UploadError(RuntimeError):
     """Raised when a file can't be read, or the API or S3 refuses an upload."""
+
+
+@dataclass(frozen=True, slots=True)
+class Job:
+    """One file to upload, and the API path that starts its upload."""
+
+    endpoint: str
+    pdf: Path
 
 
 def _post(url: str, body: bytes, content_type: str, timeout: float) -> bytes:
@@ -38,14 +62,31 @@ def _post(url: str, body: bytes, content_type: str, timeout: float) -> bytes:
     request = Request(
         url, data=body, method="POST", headers={"Content-Type": content_type}
     )
+    return _send(request, timeout)
+
+
+def _get_json(url: str) -> Any:
+    """GET a JSON document from the API; raise UploadError on failure."""
+    try:
+        return json.loads(_send(Request(url, method="GET"), API_TIMEOUT_S))
+    except ValueError as e:
+        raise UploadError(f"GET {url} did not return JSON") from e
+
+
+def _send(request: Request, timeout: float) -> bytes:
+    """Send a request and return the response body; raise UploadError on failure."""
     try:
         with urlopen(request, timeout=timeout) as response:
             return response.read()
     except HTTPError as e:
         detail = e.read().decode("utf-8", errors="replace")[:ERROR_DETAIL_CHARS]
-        raise UploadError(f"POST {url} returned {e.code}: {detail}") from e
+        raise UploadError(
+            f"{request.get_method()} {request.full_url} returned {e.code}: {detail}"
+        ) from e
     except (URLError, TimeoutError) as e:
-        raise UploadError(f"POST {url} failed: {e}") from e
+        raise UploadError(
+            f"{request.get_method()} {request.full_url} failed: {e}"
+        ) from e
 
 
 def _multipart(fields: dict[str, str], filename: str, data: bytes) -> tuple[bytes, str]:
@@ -111,6 +152,94 @@ def upload(api_url: str, endpoint: str, pdf: Path) -> dict[str, Any]:
     return document
 
 
+def _case_endpoint(case_id: str) -> str:
+    return f"/cases/{quote(case_id, safe='')}/documents"
+
+
+def _policy_endpoint(product: str, version: str) -> str:
+    return f"/policies/{quote(product, safe='')}/{quote(version, safe='')}/documents"
+
+
+def _bulk_jobs(api_url: str) -> list[Job]:
+    """Every case document not yet ready, then every wording in the manifest."""
+    jobs: list[Job] = []
+    for case_dir in sorted(p for p in CASES_DIR.iterdir() if (p / "docs").is_dir()):
+        existing = _get_json(f"{api_url}{_case_endpoint(case_dir.name)}")
+        ready = {d["filename"] for d in existing if d["status"] == "ready"}
+        jobs.extend(
+            Job(_case_endpoint(case_dir.name), pdf)
+            for pdf in sorted((case_dir / "docs").glob("*.pdf"))
+            if pdf.name not in ready
+        )
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    for product, details in manifest["products"].items():
+        for version, wording in details["versions"].items():
+            # Re-uploading a wording that is already indexed costs nothing:
+            # the worker sees the same content hash and skips it.
+            jobs.append(Job(_policy_endpoint(product, version), Path(wording["file"])))
+    return jobs
+
+
+def _wait(api_url: str, document_ids: list[str]) -> dict[str, dict[str, Any]]:
+    """Poll the documents until all are ready or failed, or the time limit passes."""
+    latest: dict[str, dict[str, Any]] = {}
+    pending = list(document_ids)
+    deadline = time.monotonic() + BULK_TIMEOUT_S
+    while pending and time.monotonic() < deadline:
+        time.sleep(POLL_INTERVAL_S)
+        for document_id in pending:
+            latest[document_id] = _get_json(f"{api_url}/documents/{document_id}")
+        pending = [d for d in pending if latest[d]["status"] not in FINISHED]
+        done = len(document_ids) - len(pending)
+        print(f"  {done}/{len(document_ids)} finished")
+    return latest
+
+
+def _report(documents: dict[str, dict[str, Any]]) -> int:
+    """Print the outcome and throughput; return how many didn't end ready."""
+    ready = [d for d in documents.values() if d["status"] == "ready"]
+    unfinished = [d for d in documents.values() if d["status"] != "ready"]
+    print(f"\nready: {len(ready)}   not ready: {len(unfinished)}")
+    if ready:
+        starts = [datetime.fromisoformat(d["created_at"]) for d in ready]
+        ends = [datetime.fromisoformat(d["updated_at"]) for d in ready]
+        minutes = (max(ends) - min(starts)).total_seconds() / 60
+        latencies = sorted(
+            ((end - start).total_seconds(), d["filename"])
+            for start, end, d in zip(starts, ends, ready, strict=True)
+        )
+        seconds = [latency for latency, _ in latencies]
+        print(f"chunks indexed: {sum(d['chunk_count'] or 0 for d in ready)}")
+        print(f"first upload to last ready: {minutes:.1f} min")
+        print(f"throughput: {len(ready) / max(minutes, 1 / 60):.1f} documents/min")
+        print(
+            f"upload to ready, per document: median {statistics.median(seconds):.0f} s,"
+            f" slowest {seconds[-1]:.0f} s"
+        )
+        for latency, filename in reversed(latencies[-SLOWEST_SHOWN:]):
+            print(f"  {latency:6.0f} s  {filename}")
+    for d in unfinished:
+        print(f"NOT READY {d['filename']} ({d['status']}): {d.get('error')}")
+    return len(unfinished)
+
+
+def bulk(api_url: str) -> int:
+    """Upload the whole golden set and wait for it; return the exit code."""
+    jobs = _bulk_jobs(api_url)
+    print(f"uploading {len(jobs)} documents")
+    uploaded: list[str] = []
+    failures = 0
+    for job in jobs:
+        try:
+            uploaded.append(upload(api_url, job.endpoint, job.pdf)["id"])
+        except UploadError as e:
+            failures += 1
+            print(f"FAILED {job.pdf}: {e}", file=sys.stderr)
+    print(f"uploaded {len(uploaded)}; waiting for the worker")
+    not_ready = _report(_wait(api_url, uploaded))
+    return 1 if failures or not_ready else 0
+
+
 def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     """Parse the command line."""
     parser = argparse.ArgumentParser(description="Upload PDFs through the Proviso API.")
@@ -125,24 +254,30 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     policy.add_argument("product")
     policy.add_argument("version")
     policy.add_argument("pdfs", nargs="+", type=Path)
+
+    kinds.add_parser("bulk", help="every case document and wording, with timing")
     return parser.parse_args(argv)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Upload every PDF given; return 1 if any failed, else 0."""
+    """Run the chosen mode; return 1 if anything failed, else 0."""
     args = _parse_args(argv)
-    if args.kind == "case":
-        endpoint = f"/cases/{quote(args.case_id, safe='')}/documents"
-    else:
-        endpoint = (
-            f"/policies/{quote(args.product, safe='')}"
-            f"/{quote(args.version, safe='')}/documents"
-        )
+    api_url = args.api_url.rstrip("/")
+    try:
+        if args.kind == "bulk":
+            return bulk(api_url)
+    except UploadError as e:
+        print(f"FAILED: {e}", file=sys.stderr)
+        return 1
 
+    if args.kind == "case":
+        endpoint = _case_endpoint(args.case_id)
+    else:
+        endpoint = _policy_endpoint(args.product, args.version)
     failures = 0
     for pdf in args.pdfs:
         try:
-            document = upload(args.api_url, endpoint, pdf)
+            document = upload(api_url, endpoint, pdf)
         except UploadError as e:
             failures += 1
             print(f"FAILED {pdf}: {e}", file=sys.stderr)
