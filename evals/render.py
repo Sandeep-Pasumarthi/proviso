@@ -28,6 +28,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
+from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import (
     Flowable,
@@ -67,6 +68,8 @@ HEADER_FILL = 0.92
 FIELD_LABEL_SHARE = 0.32
 MIN_COLUMN_CHARS = 6
 MAX_COLUMN_CHARS = 40
+# ReportLab's default LEFTPADDING + RIGHTPADDING for a table cell, in points.
+CELL_PADDING = 12
 
 SCAN_DPI = 150
 SCAN_MAX_TILT_DEGREES = 1.2
@@ -98,7 +101,24 @@ def _markup(text: str) -> str:
 
 
 def _column_widths(columns: list[str], rows: list[list[str]]) -> list[float]:
-    """Share the frame width between columns in proportion to their longest cell."""
+    """Give every column room for its widest word, then share the rest by content.
+
+    Sharing the width by character count alone left short columns narrower than
+    one word, so ReportLab split words and amounts across lines ("12,3" / "25").
+    Each column now first gets the width of its widest word (the header in
+    bold), and the remaining width is shared in proportion to its longest cell.
+
+    Raises:
+        ValueError: If the columns' widest words don't fit in the frame together.
+    """
+    floors = [
+        max(
+            _widest_word(name, CELL_BOLD),
+            *(_widest_word(row[i], CELL) for row in rows),
+        )
+        + CELL_PADDING
+        for i, name in enumerate(columns)
+    ]
     lengths = [
         min(
             MAX_COLUMN_CHARS,
@@ -106,8 +126,25 @@ def _column_widths(columns: list[str], rows: list[list[str]]) -> list[float]:
         )
         for i, name in enumerate(columns)
     ]
+    spare = FRAME_WIDTH - sum(floors)
+    if spare < 0:
+        raise ValueError(
+            f"columns {columns} need {sum(floors):.0f} pt; "
+            f"the frame is {FRAME_WIDTH:.0f} pt"
+        )
     total = sum(lengths)
-    return [FRAME_WIDTH * length / total for length in lengths]
+    return [
+        floor + spare * length / total
+        for floor, length in zip(floors, lengths, strict=True)
+    ]
+
+
+def _widest_word(text: str, style: ParagraphStyle) -> float:
+    """Width in points of the widest word in text, set in the given style."""
+    return max(
+        (stringWidth(word, style.fontName, style.fontSize) for word in text.split()),
+        default=0.0,
+    )
 
 
 def _grid_style(header: bool) -> TableStyle:

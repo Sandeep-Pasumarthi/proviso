@@ -415,10 +415,10 @@
     "cases": 20,
     "missing": 0,
     "digests": {
-      "dev_digest": "0fddab523f216df7b561f6fc6000fbd6ad0f36364545defa6197119e766409ee",
-      "test_digest": "0afbed32ca13ae5c624a9e96e22b5156be029a75d755a109e5386a4e8046e175",
-      "references_digest": "9add797d5ca7a7ee2097478d7cbf7917f0970ea9526d47e0e431922473431ae8"
+      "dev_digest": "0dacdf60139c3516ee62286c4d2d818185c0b80f51b066d2385b0502fc12b68d",
+      "test_digest": "d4a93a04c819357e7af767e984e932438208b4b4cfd7303da87062e005cc2bbe",
+      "references_digest": "b65d81cfe88bc6d3ef585f56175999bdef01eb28186fffc258a777c221049b1b"
     },
-    "scored_at": "2026-11-29T10:51:07+00:00"
+    "scored_at": "2026-12-01T05:16:58+00:00"
   }
 }

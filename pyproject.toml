@@ -26,7 +26,6 @@ dev = [
     "httpx2>=2.16.2",
     "langchain-openrouter>=0.3.0",
     "pillow>=13.0.0",
-    "pymupdf>=2.2",
     "pyright>=1.1.414",
     "pytest>=9.2.0",
     "reportlab>=5.1.2",
@@ -37,6 +36,10 @@ dev = [
 testpaths = ["packages", "apps", "evals"]
 pythonpath = ["."]
 addopts = ["--import-mode=importlib"]
+
+[tool.alembic]
+# Migrations ship inside proviso-core, so containers can run them too.
+script_location = "proviso_core.db:migrations"
 
 [tool.ruff]
 target-version = "py312"
