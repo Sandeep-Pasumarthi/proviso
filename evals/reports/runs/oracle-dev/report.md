@@ -2,8 +2,8 @@
 
 - Predictions: `evals/stubs/oracle.jsonl` (sha256 a7c5c2de604c)
 - Split: dev (20 cases, 0 without a prediction)
-- Split digests: dev_digest 0fddab523f21, test_digest 0afbed32ca13, references_digest 9add797d5ca7
-- Scored at: 2026-11-29T10:51:07+00:00
+- Split digests: dev_digest 0dacdf60139c, test_digest d4a93a04c819, references_digest 9add797d5ca7
+- Scored at: 2026-12-01T04:38:34+00:00
 
 ## Metrics (95% intervals)
 
