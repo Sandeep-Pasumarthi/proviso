@@ -127,6 +127,8 @@ def parse_pdf(data: bytes, ocr: OcrEngine) -> ParsedDocument:
     Raises:
         DocumentParseError: If the bytes are not a readable PDF, the PDF is
             password-protected, or it has no pages or too many.
+        OcrImageTooLargeError: If a rendered page image exceeds Textract's size
+            limit (permanent; retrying won't help).
         OcrError: If an image-only page could not be OCRed.
     """
     if not data:

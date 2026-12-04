@@ -5,6 +5,12 @@ from collections.abc import Callable
 import pymupdf
 import pytest
 
+from proviso_worker.ocr import (
+    TEXTRACT_MAX_IMAGE_BYTES,
+    OcrError,
+    OcrImageTooLargeError,
+    TextractOcr,
+)
 from proviso_worker.parsing import (
     DocumentParseError,
     normalize_line,
@@ -151,3 +157,20 @@ def test_short_documents_keep_every_line() -> None:
 
     assert removed == 0
     assert kept == pages
+
+
+class _UnusedTextractClient:
+    """Fails the test if Textract is called for an over-size image."""
+
+    def detect_document_text(self, **kwargs: object) -> dict[str, object]:
+        raise AssertionError("Textract must not be called for an over-size image")
+
+
+def test_oversized_image_raises_ocr_image_too_large_error() -> None:
+    ocr = TextractOcr(_UnusedTextractClient())
+    oversized = b"\x00" * (TEXTRACT_MAX_IMAGE_BYTES + 1)
+
+    with pytest.raises(OcrImageTooLargeError) as exc_info:
+        ocr.image_to_text(oversized)
+
+    assert isinstance(exc_info.value, OcrError)

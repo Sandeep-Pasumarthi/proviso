@@ -17,11 +17,15 @@ from pathlib import Path
 from typing import Any
 
 import pymupdf
+import pytest
 from botocore.exceptions import ClientError
+from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from proviso_core.db.models import Document, DocumentKind, DocumentStatus
-from proviso_core.vectorstore import CASE_NAMESPACE
+from proviso_core.vectorstore import case_namespace, case_source_id
+from proviso_worker import pipeline
+from proviso_worker.ocr import OcrEngine, OcrImageTooLargeError
 from proviso_worker.pipeline import CHUNK_INDEX_FIELD, SOURCE_ID_FIELD, Record
 from proviso_worker.worker import Worker, WorkerConfig
 
@@ -97,6 +101,13 @@ class NoOcr:
         raise AssertionError("OCR was not expected")
 
 
+class TooLargeOcr:
+    """Simulates a rendered page image that exceeds Textract's byte limit."""
+
+    def image_to_text(self, image: bytes) -> str:
+        raise OcrImageTooLargeError("page image is too large")
+
+
 @dataclass
 class Harness:
     """A worker with fakes, and helpers to set up and inspect documents."""
@@ -141,10 +152,19 @@ class Harness:
             document.status = DocumentStatus.UPLOADING
             await session.commit()
 
+    async def delete(self, document_id: uuid.UUID) -> None:
+        """Remove a document row, as after a nightly database wipe."""
+        async with self.sessionmaker() as session:
+            await session.execute(delete(Document).where(Document.id == document_id))
+            await session.commit()
+
 
 @asynccontextmanager
 async def _harness(
-    database_url: str, store: FakeStore | None = None, heartbeat_interval_s: float = 60
+    database_url: str,
+    store: FakeStore | None = None,
+    ocr: OcrEngine | None = None,
+    heartbeat_interval_s: float = 60,
 ) -> AsyncIterator[Harness]:
     engine = create_async_engine(database_url)
     sessionmaker = async_sessionmaker(engine, expire_on_commit=False)
@@ -163,7 +183,7 @@ async def _harness(
         s3=s3,
         sessionmaker=sessionmaker,
         store=store,
-        ocr=NoOcr(),
+        ocr=ocr or NoOcr(),
         config=config,
     )
     try:
@@ -179,6 +199,18 @@ def _pdf(*pages: str) -> bytes:
         page = pdf.new_page()
         for line_number, line in enumerate(text.splitlines()):
             page.insert_text((72, 100 + 16 * line_number), line, fontsize=11)
+    data = pdf.tobytes()
+    pdf.close()
+    return data
+
+
+def _image_only_pdf() -> bytes:
+    """A one-page scanned PDF with no text layer so parsing invokes OCR."""
+    pdf = pymupdf.open()
+    page = pdf.new_page()
+    pixmap = pymupdf.Pixmap(pymupdf.csGRAY, pymupdf.IRect(0, 0, 200, 280), False)
+    pixmap.clear_with(230)
+    page.insert_image(page.rect, pixmap=pixmap)
     data = pdf.tobytes()
     pdf.close()
     return data
@@ -227,11 +259,11 @@ def test_case_document_is_indexed_and_marked_ready(database_url: str) -> None:
             await h.worker.handle(message)
 
             row = await h.get(document.id)
-            records = h.store.namespaces[CASE_NAMESPACE]
+            records = h.store.namespaces[case_namespace("C001")]
             assert row.status == "ready"
             assert row.chunk_count == len(records) == 2
             assert row.content_hash is not None
-            first = records[f"{document.id}#0000"]
+            first = records[f"{case_source_id('C001', 'C001-D01')}#0000"]
             assert first["doc_id"] == "C001-D01"
             assert first["doc_type"] == "discharge_summary"
             assert first["document_id"] == str(document.id)
@@ -248,14 +280,41 @@ def test_processing_twice_writes_the_same_records(database_url: str) -> None:
                 "C001", "C001-D01.pdf", DISCHARGE_SUMMARY
             )
             await h.worker.handle(_message(document.s3_key))
-            first_run = dict(h.store.namespaces[CASE_NAMESPACE])
+            namespace = case_namespace("C001")
+            first_run = dict(h.store.namespaces[namespace])
 
             await h.reset(document.id)
             await h.worker.handle(_message(document.s3_key))
 
             assert h.store.calls == 2
-            assert h.store.namespaces[CASE_NAMESPACE] == first_run
+            assert h.store.namespaces[namespace] == first_run
             assert (await h.get(document.id)).chunk_count == len(first_run)
+
+    asyncio.run(scenario())
+
+
+def test_reingesting_after_database_wipe_overwrites(database_url: str) -> None:
+    async def scenario() -> None:
+        async with _harness(database_url) as h:
+            first = await h.add_case_document("C001", "C001-D01.pdf", DISCHARGE_SUMMARY)
+            await h.worker.handle(_message(first.s3_key))
+            namespace = case_namespace("C001")
+            first_count = len(h.store.namespaces[namespace])
+
+            await h.delete(first.id)
+            second = await h.add_case_document(
+                "C001", "C001-D01.pdf", DISCHARGE_SUMMARY
+            )
+            await h.worker.handle(_message(second.s3_key))
+
+            assert first.id != second.id
+            assert h.store.calls == 2
+            assert list(h.store.namespaces) == [namespace]
+            assert len(h.store.namespaces[namespace]) == first_count == 2
+            assert all(
+                record["document_id"] == str(second.id)
+                for record in h.store.namespaces[namespace].values()
+            )
 
     asyncio.run(scenario())
 
@@ -266,10 +325,11 @@ def test_leftover_chunks_from_a_longer_run_are_removed(database_url: str) -> Non
             document = await h.add_case_document(
                 "C001", "C001-D01.pdf", DISCHARGE_SUMMARY
             )
-            stored = h.store.namespaces[CASE_NAMESPACE]
-            stored[f"{document.id}#0007"] = {
-                "_id": f"{document.id}#0007",
-                SOURCE_ID_FIELD: str(document.id),
+            source_id = case_source_id("C001", "C001-D01")
+            stored = h.store.namespaces[case_namespace("C001")]
+            stored[f"{source_id}#0007"] = {
+                "_id": f"{source_id}#0007",
+                SOURCE_ID_FIELD: source_id,
                 CHUNK_INDEX_FIELD: 7,
             }
             stored["other#0007"] = {
@@ -280,7 +340,7 @@ def test_leftover_chunks_from_a_longer_run_are_removed(database_url: str) -> Non
 
             await h.worker.handle(_message(document.s3_key))
 
-            assert f"{document.id}#0007" not in stored
+            assert f"{source_id}#0007" not in stored
             assert "other#0007" in stored
             assert len(stored) == 3
 
@@ -391,5 +451,51 @@ def test_heartbeat_extends_visibility_while_processing(database_url: str) -> Non
 
             assert message["ReceiptHandle"] in h.sqs.visibility_extensions
             assert (await h.get(document.id)).status == "ready"
+
+    asyncio.run(scenario())
+
+
+def test_format_version_change_reindexes_same_bytes(
+    database_url: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def scenario() -> None:
+        async with _harness(database_url) as h:
+            first = await h.add_case_document("C001", "C001-D01.pdf", DISCHARGE_SUMMARY)
+            await h.worker.handle(_message(first.s3_key))
+            first_row = await h.get(first.id)
+            assert h.store.calls == 1
+
+            monkeypatch.setattr(pipeline, "INDEX_FORMAT_VERSION", 3)
+            second = await h.add_case_document(
+                "C001", "C001-D01.pdf", DISCHARGE_SUMMARY
+            )
+            await h.worker.handle(_message(second.s3_key))
+
+            second_row = await h.get(second.id)
+            assert second_row.status == "ready"
+            assert second_row.chunk_count == 2
+            assert second_row.content_hash != first_row.content_hash
+            assert h.store.calls == 2
+
+    asyncio.run(scenario())
+
+
+def test_ocr_image_too_large_goes_straight_to_the_dlq(database_url: str) -> None:
+    async def scenario() -> None:
+        async with _harness(database_url, ocr=TooLargeOcr()) as h:
+            document = await h.add_case_document(
+                "C001", "huge-scan.pdf", _image_only_pdf()
+            )
+            message = _message(document.s3_key, attempt=1)
+            await h.worker.handle(message)
+
+            row = await h.get(document.id)
+            assert row.status == "failed"
+            assert (row.error or "").startswith("OcrImageTooLargeError")
+            [(body, reason)] = h.sqs.dead_letters
+            assert body == message["Body"]
+            assert reason.startswith("OcrImageTooLargeError")
+            assert h.sqs.deleted == [message["ReceiptHandle"]]
+            assert h.store.calls == 0
 
     asyncio.run(scenario())

@@ -10,6 +10,8 @@ from proviso_core.config import Settings
 from proviso_core.vectorstore import (
     TEXT_FIELD,
     PineconeNotConfiguredError,
+    case_namespace,
+    case_source_id,
     ensure_index,
     get_client,
 )
@@ -79,3 +81,30 @@ def test_ensure_index_leaves_existing_index_alone() -> None:
 def test_unknown_dense_model_is_rejected() -> None:
     with pytest.raises(ValidationError):
         Settings.model_validate({"pinecone_dense_model": "llama-text-embed-v9"})
+
+
+@pytest.mark.parametrize("case_id", ["C018", "case_1-a", "a" * 64])
+def test_case_namespace_accepts_valid_case_ids(case_id: str) -> None:
+    assert case_namespace(case_id) == f"case-{case_id}"
+
+
+@pytest.mark.parametrize("case_id", ["", "C0/18", "C#1", "-C018", "a" * 65])
+def test_case_namespace_rejects_invalid_case_ids(case_id: str) -> None:
+    with pytest.raises(ValueError, match="invalid case_id"):
+        case_namespace(case_id)
+
+
+def test_case_source_id_accepts_valid_ids() -> None:
+    assert case_source_id("C018", "C018-D08") == "C018/C018-D08"
+
+
+@pytest.mark.parametrize("case_id", ["", "C0/18", "C#1", "a" * 65])
+def test_case_source_id_rejects_invalid_case_ids(case_id: str) -> None:
+    with pytest.raises(ValueError, match="invalid case_id"):
+        case_source_id(case_id, "C018-D08")
+
+
+@pytest.mark.parametrize("doc_id", ["", "bad#name", "C018/D08", "-doc", "a" * 65])
+def test_case_source_id_rejects_invalid_doc_ids(doc_id: str) -> None:
+    with pytest.raises(ValueError, match="invalid doc_id"):
+        case_source_id("C018", doc_id)

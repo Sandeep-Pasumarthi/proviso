@@ -18,9 +18,10 @@ import re
 from bisect import bisect_left, bisect_right
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import timedelta
 from typing import Final
 
+from proviso_core.vectorstore import date_number
 from proviso_worker.doctype import DocType
 from proviso_worker.masking import mask_insurer
 from proviso_worker.parsing import ParsedDocument
@@ -121,9 +122,9 @@ def chunk_policy(document: ParsedDocument, policy: PolicyVersion) -> list[Chunk]
     starts = _locate_clauses(joined, policy.clauses)
     by_id = {clause.id: clause for clause in policy.clauses}
     definitions = _definition_patterns(policy.clauses)
-    effective_from = _as_number(policy.effective_from)
+    effective_from = date_number(policy.effective_from)
     effective_to = (
-        _as_number(policy.effective_to + timedelta(days=1))
+        date_number(policy.effective_to + timedelta(days=1))
         if policy.effective_to
         else OPEN_ENDED
     )
@@ -383,8 +384,3 @@ def _definition_patterns(
         )
         patterns.append((clause.id, re.compile(pattern)))
     return patterns
-
-
-def _as_number(day: date) -> int:
-    """A date as a YYYYMMDD number."""
-    return day.year * 10000 + day.month * 100 + day.day

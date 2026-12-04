@@ -1,11 +1,14 @@
+"""Liveness and readiness endpoints for the Proviso API."""
+
 import asyncio
+from typing import Final
 
 from fastapi import APIRouter, Request, Response, status
 from sqlalchemy import text
 
 router = APIRouter(tags=["health"])
 
-CHECK_TIMEOUT_SECONDS = 2
+CHECK_TIMEOUT_SECONDS: Final = 2
 
 
 @router.get("/health")

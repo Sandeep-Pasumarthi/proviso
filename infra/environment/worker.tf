@@ -14,9 +14,12 @@ resource "aws_iam_role" "worker_task" {
 
 data "aws_iam_policy_document" "worker_task" {
   statement {
-    sid       = "ReadUploadedDocuments"
-    actions   = ["s3:GetObject"]
-    resources = ["${aws_s3_bucket.documents.arn}/*"]
+    sid     = "ReadUploadedDocuments"
+    actions = ["s3:GetObject"]
+    resources = [
+      "${aws_s3_bucket.documents.arn}/cases/*",
+      "${aws_s3_bucket.documents.arn}/policies/*",
+    ]
   }
 
   statement {
@@ -70,6 +73,8 @@ resource "aws_ecs_task_definition" "worker" {
     name      = "worker"
     image     = "${data.aws_ecr_repository.worker.repository_url}:${var.worker_image_tag}"
     essential = true
+    # Lets an OCR job finish or release its message after SIGTERM.
+    stopTimeout = 120
 
     environment = [
       { name = "PROVISO_ENV", value = var.env },

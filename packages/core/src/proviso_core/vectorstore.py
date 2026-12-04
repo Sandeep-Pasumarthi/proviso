@@ -1,9 +1,11 @@
 """Pinecone document index: the schema, the client and idempotent creation.
 
 Proviso keeps every chunk in one Pinecone document index per environment
-(``proviso-local`` on a laptop, ``proviso-dev`` in AWS). Policy wordings and
-case documents go in separate namespaces, because a retrieval query always
-targets one or the other, never both.
+(``proviso-local`` on a laptop, ``proviso-dev`` in AWS). Policy wordings live
+in the ``policies`` namespace and each case lives in its own
+``case-{case_id}`` namespace, because a retrieval query always targets either
+wordings or one case, never both, and per-case namespaces give physical
+isolation.
 
 The index name, dense model, cloud and region come from Settings. The
 namespaces, the text field and the sparse model stay here as constants: the
@@ -19,6 +21,7 @@ methods (``client.indexes.*``) and the Documents API changed from 9.x.
 """
 
 import logging
+import re
 from datetime import date
 from typing import Any, Final
 
@@ -29,7 +32,14 @@ from proviso_core.config import Settings
 logger = logging.getLogger(__name__)
 
 POLICY_NAMESPACE: Final = "policies"
-CASE_NAMESPACE: Final = "cases"
+KNOWN_PRODUCTS: Final = frozenset({"health", "motor"})
+# Each case has its own namespace ("case-C018"): isolation is physical, and a
+# case's chunks can be deleted in one call. See case_namespace().
+CASE_NAMESPACE_PREFIX: Final = "case-"
+# Case and document IDs become part of namespaces and record IDs
+# ("C018/C018-D08#0003"), so they must not contain "/" or "#".
+CASE_ID_PATTERN: Final = r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+DOC_ID_PATTERN: Final = r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
 TEXT_FIELD: Final = "text"
 SPARSE_MODEL: Final = "pinecone-sparse-english-v0"
 # Chunk metadata the version filter reads; the worker's chunker writes them.
@@ -135,6 +145,47 @@ def ensure_index(client: Pinecone, settings: Settings) -> bool:
     return True
 
 
+def case_namespace(case_id: str) -> str:
+    """The Pinecone namespace holding one case's chunks.
+
+    Args:
+        case_id: The case, such as "C018".
+
+    Returns:
+        The namespace, such as "case-C018".
+
+    Raises:
+        ValueError: If case_id doesn't match CASE_ID_PATTERN.
+    """
+    if not re.fullmatch(CASE_ID_PATTERN, case_id):
+        raise ValueError(f"invalid case_id {case_id!r}")
+    return f"{CASE_NAMESPACE_PREFIX}{case_id}"
+
+
+def case_source_id(case_id: str, doc_id: str) -> str:
+    """The stable source of a case document's chunks.
+
+    Built from IDs the handler sees, not from the database row, so re-ingesting
+    the same file after the nightly database wipe overwrites its chunks instead
+    of adding a second copy.
+
+    Args:
+        case_id: The case, such as "C018".
+        doc_id: The document within the case, such as "C018-D08".
+
+    Returns:
+        The source, such as "C018/C018-D08".
+
+    Raises:
+        ValueError: If either ID doesn't match its pattern.
+    """
+    if not re.fullmatch(CASE_ID_PATTERN, case_id):
+        raise ValueError(f"invalid case_id {case_id!r}")
+    if not re.fullmatch(DOC_ID_PATTERN, doc_id):
+        raise ValueError(f"invalid doc_id {doc_id!r}")
+    return f"{case_id}/{doc_id}"
+
+
 def date_number(day: date) -> int:
     """A date as the YYYYMMDD number stored in chunk metadata.
 
@@ -158,7 +209,12 @@ def in_force_filter(product: str, on: date) -> dict[str, Any]:
 
     Returns:
         A filter for ``index.documents.search``.
+
+    Raises:
+        ValueError: If product is not in KNOWN_PRODUCTS.
     """
+    if product not in KNOWN_PRODUCTS:
+        raise ValueError(f"unknown product {product!r}")
     day = date_number(on)
     return {
         "$and": [

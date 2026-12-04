@@ -7,10 +7,12 @@ at those anchors, so chunk boundaries and clause IDs are exactly the ones the
 SOPs, the labels and the eval harness use.
 """
 
+import itertools
 import json
-from datetime import date
+from collections.abc import Mapping
+from datetime import date, timedelta
 from pathlib import Path
-from typing import Final
+from typing import Any, Final
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -61,6 +63,77 @@ class _Catalogue(BaseModel):
     clauses: list[ClauseEntry]
 
 
+class _ManifestVersionDates(BaseModel):
+    effective_from: date
+    effective_to: date | None
+
+
+class _ManifestProduct(BaseModel):
+    versions: dict[str, _ManifestVersionDates]
+
+
+class _Manifest(BaseModel):
+    products: dict[str, _ManifestProduct]
+
+
+def validate_manifest(manifest: Mapping[str, Any]) -> None:
+    """Check that every product's wording versions are contiguous and non-overlapping.
+
+    Sorted by ``effective_from``, each version's inclusive ``effective_to`` plus
+    one day must equal the next version's ``effective_from``, and only the last
+    version of a product may be open-ended (``effective_to`` is ``None``).
+
+    Args:
+        manifest: Parsed JSON object from ``manifest.json``.
+
+    Raises:
+        CatalogueError: If the manifest is malformed, a version ends before it
+            starts, two versions overlap or leave a gap, or a non-last version
+            is open-ended.
+    """
+    try:
+        parsed = _Manifest.model_validate(manifest)
+    except ValidationError as e:
+        raise CatalogueError(f"invalid {MANIFEST_FILE} structure") from e
+
+    for product, product_entry in parsed.products.items():
+        ordered = sorted(
+            product_entry.versions.items(),
+            key=lambda item: (item[1].effective_from, item[0]),
+        )
+        for version, dates in ordered:
+            if (
+                dates.effective_to is not None
+                and dates.effective_to < dates.effective_from
+            ):
+                raise CatalogueError(
+                    f"{product} {version}: effective_to ({dates.effective_to}) "
+                    f"is before effective_from ({dates.effective_from})"
+                )
+        for (prev_version, prev_dates), (
+            curr_version,
+            curr_dates,
+        ) in itertools.pairwise(ordered):
+            if prev_dates.effective_to is None:
+                raise CatalogueError(
+                    f"{product} {prev_version} is open-ended before {curr_version} "
+                    f"({curr_dates.effective_from}); only the last version may be open-ended"
+                )
+            expected_next = prev_dates.effective_to + timedelta(days=1)
+            if curr_dates.effective_from < expected_next:
+                raise CatalogueError(
+                    f"{product} {prev_version} and {curr_version} overlap: "
+                    f"{prev_version} ends {prev_dates.effective_to}, "
+                    f"{curr_version} starts {curr_dates.effective_from}"
+                )
+            if curr_dates.effective_from > expected_next:
+                raise CatalogueError(
+                    f"{product} {prev_version} and {curr_version} have a gap: "
+                    f"{prev_version} ends {prev_dates.effective_to}, "
+                    f"{curr_version} starts {curr_dates.effective_from}"
+                )
+
+
 def load_policy_version(
     policies_dir: Path, product: str, version: str
 ) -> PolicyVersion:
@@ -75,8 +148,9 @@ def load_policy_version(
         The wording's metadata and its clauses.
 
     Raises:
-        CatalogueError: If either file is unreadable or malformed, the wording
-            is not in the manifest, or it has no catalogued clauses.
+        CatalogueError: If either file is unreadable or malformed, any product's
+            version effective dates fail validation, the wording is not in the
+            manifest, or it has no catalogued clauses.
     """
     try:
         manifest = json.loads(
@@ -89,6 +163,8 @@ def load_policy_version(
         raise CatalogueError(
             f"cannot read the policy catalogue in {policies_dir}"
         ) from e
+
+    validate_manifest(manifest)
 
     try:
         entry = manifest["products"][product]

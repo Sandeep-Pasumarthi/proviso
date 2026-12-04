@@ -13,3 +13,7 @@ output "github_deploy_role_arn" {
 output "pinecone_secret_name" {
   value = aws_secretsmanager_secret.pinecone_api_key.name
 }
+
+output "upload_api_key_secret_name" {
+  value = aws_secretsmanager_secret.upload_api_key.name
+}

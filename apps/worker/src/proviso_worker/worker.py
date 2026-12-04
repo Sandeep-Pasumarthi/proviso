@@ -5,9 +5,9 @@ The worker long-polls the ingest queue and handles one message at a time:
 1. S3's one-off test event is deleted.
 2. The object key names the document row. A row that is already ready means a
    repeat delivery (SQS delivers at least once), so the message is deleted.
-3. The row is marked processing, and the PDF is downloaded and hashed. If the
-   same bytes are already indexed for the same case or wording, they aren't
-   indexed again.
+3. The row is marked processing, and the PDF is downloaded and fingerprinted
+   (stored in ``content_hash``). If a ready row for the same case or wording
+   already has the same index fingerprint, it isn't indexed again.
 4. The PDF is parsed and chunked, the chunks replace the source's records in
    Pinecone, the row is marked ready, and only then is the message deleted.
 
@@ -30,7 +30,6 @@ Run it with ``python -m proviso_worker.worker`` (the container's command).
 """
 
 import asyncio
-import hashlib
 import json
 import logging
 import signal
@@ -53,9 +52,14 @@ from proviso_core.logs import configure_logging, log_context
 from proviso_core.vectorstore import PineconeNotConfiguredError
 from proviso_worker.chunking import CatalogueMismatchError
 from proviso_worker.events import EventError, parse_key, uploaded_keys
-from proviso_worker.ocr import OcrEngine, TextractOcr
+from proviso_worker.ocr import OcrEngine, OcrImageTooLargeError, TextractOcr
 from proviso_worker.parsing import DocumentParseError
-from proviso_worker.pipeline import InvalidDocumentError, NoTextError, plan_document
+from proviso_worker.pipeline import (
+    InvalidDocumentError,
+    NoTextError,
+    index_fingerprint,
+    plan_document,
+)
 from proviso_worker.policy_catalogue import CatalogueError
 from proviso_worker.store import ChunkStore, PineconeChunkStore
 
@@ -93,6 +97,7 @@ PERMANENT_ERRORS: Final[tuple[type[Exception], ...]] = (
     DocumentNotFoundError,
     ObjectError,
     DocumentParseError,
+    OcrImageTooLargeError,
     CatalogueError,
     CatalogueMismatchError,
     NoTextError,
@@ -309,17 +314,25 @@ class Worker:
             logger.info("document is ready with %d chunks", chunk_count)
 
     async def _index(self, document: Document, key: str) -> tuple[int, str]:
-        """Download, parse, chunk and write one document; return its chunk count and hash."""
+        """Download, parse, chunk and write one document; return its chunk count and index fingerprint.
+
+        The returned fingerprint is stored in the document's ``content_hash`` column.
+        """
         data = await asyncio.to_thread(self._download, key)
-        content_hash = hashlib.sha256(data).hexdigest()
-        copy = await self._indexed_copy(document, content_hash)
+        fingerprint = await asyncio.to_thread(
+            index_fingerprint,
+            document,
+            data,
+            policies_dir=self._config.policies_dir,
+        )
+        copy = await self._indexed_copy(document, fingerprint)
         if copy is not None:
             logger.info(
-                "document %s has the same content as %s; not indexing it again",
+                "document %s has the same index fingerprint as %s; not indexing it again",
                 document.id,
                 copy.id,
             )
-            return copy.chunk_count or 0, content_hash
+            return copy.chunk_count or 0, fingerprint
 
         plan = await asyncio.to_thread(
             plan_document,
@@ -331,12 +344,12 @@ class Worker:
         await asyncio.to_thread(
             self._store.replace, plan.namespace, plan.source_id, plan.records
         )
-        return len(plan.records), content_hash
+        return len(plan.records), fingerprint
 
     async def _indexed_copy(
         self, document: Document, content_hash: str
     ) -> Document | None:
-        """A ready document with the same bytes for the same case or wording, if any."""
+        """A ready document with the same index fingerprint (``content_hash``) for the same case or wording, if any."""
         query = select(Document).where(
             Document.content_hash == content_hash,
             Document.status == DocumentStatus.READY,

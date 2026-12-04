@@ -21,6 +21,10 @@ class OcrError(RuntimeError):
     """Raised when OCR fails. The input may be fine, so the caller can retry later."""
 
 
+class OcrImageTooLargeError(OcrError):
+    """Raised when a page image exceeds Textract's size limit. Permanent; retrying won't help."""
+
+
 class OcrEngine(Protocol):
     """Anything that turns one page image into text."""
 
@@ -70,10 +74,11 @@ class TextractOcr:
             The detected lines, joined with newlines, in Textract's reading order.
 
         Raises:
-            OcrError: If the image is too large or the Textract call fails.
+            OcrImageTooLargeError: If the image exceeds TEXTRACT_MAX_IMAGE_BYTES.
+            OcrError: If the Textract call fails.
         """
         if len(image) > TEXTRACT_MAX_IMAGE_BYTES:
-            raise OcrError(
+            raise OcrImageTooLargeError(
                 f"page image is {len(image)} bytes; Textract accepts at most "
                 f"{TEXTRACT_MAX_IMAGE_BYTES}"
             )

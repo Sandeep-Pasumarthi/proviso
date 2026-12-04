@@ -22,7 +22,8 @@ resource "aws_db_instance" "main" {
   publicly_accessible    = false
   multi_az               = false
 
-  backup_retention_period = 1
+  # Data is wiped nightly; skips the initial backup on each morning create.
+  backup_retention_period = 0
   skip_final_snapshot     = true
   deletion_protection     = false
   apply_immediately       = true

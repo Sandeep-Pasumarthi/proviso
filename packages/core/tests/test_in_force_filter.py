@@ -54,3 +54,15 @@ def test_start_date_selects_exactly_one_health_wording(
 def test_dates_before_any_wording_select_nothing() -> None:
     condition = in_force_filter("health", date(2019, 12, 31))
     assert not any(_matches(condition, m) for m in (HEALTH_V1, HEALTH_V2))
+
+
+def test_motor_product_is_accepted() -> None:
+    condition = in_force_filter("motor", date(2024, 10, 1))
+    selected = [m for m in (HEALTH_V1, HEALTH_V2, MOTOR_V1) if _matches(condition, m)]
+    assert selected == [MOTOR_V1]
+
+
+@pytest.mark.parametrize("product", ["", "travel", "HEALTH", "home"])
+def test_unknown_product_raises(product: str) -> None:
+    with pytest.raises(ValueError, match="unknown product"):
+        in_force_filter(product, date(2024, 10, 1))

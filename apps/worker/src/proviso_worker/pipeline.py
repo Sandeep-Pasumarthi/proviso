@@ -6,19 +6,27 @@ worker runs it in a thread and tests run it without any AWS or Pinecone.
 Record IDs are ``{source_id}#{chunk index}``, so processing the same input
 again writes the same IDs and overwrites rather than duplicates:
 
-* a case document's source is its document ID, so each upload has its own chunks;
+* a case document's source is ``{case_id}/{doc_id}`` (where ``doc_id`` is the
+  filename stem), so re-uploading the same file (same name) replaces its
+  chunks ("last upload with the same name wins");
 * a policy wording's source is its product and version ("health:v2"), so a
   corrected wording for the same version replaces the old one's chunks
   instead of sitting next to them.
 """
 
+import hashlib
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Final
 
 from proviso_core.db.models import Document, DocumentKind
-from proviso_core.vectorstore import CASE_NAMESPACE, POLICY_NAMESPACE, TEXT_FIELD
+from proviso_core.vectorstore import (
+    POLICY_NAMESPACE,
+    TEXT_FIELD,
+    case_namespace,
+    case_source_id,
+)
 from proviso_worker.chunking import (
     Chunk,
     MetadataValue,
@@ -28,7 +36,20 @@ from proviso_worker.chunking import (
 from proviso_worker.doctype import infer_doc_type
 from proviso_worker.ocr import OcrEngine
 from proviso_worker.parsing import parse_pdf
-from proviso_worker.policy_catalogue import load_policy_version
+from proviso_worker.policy_catalogue import (
+    CLAUSES_FILE,
+    MANIFEST_FILE,
+    CatalogueError,
+    load_policy_version,
+)
+
+# Bump whenever chunking, record IDs, namespaces or chunk metadata change so
+# the worker re-indexes documents whose bytes have not changed.
+# 2 = per-case namespaces.
+INDEX_FORMAT_VERSION: Final = 2
+# 64-bit big-endian length prefix framed before every hashed part so different
+# part boundaries can never produce the same digest.
+_LENGTH_PREFIX_BYTES: Final = 8
 
 # Metadata the worker adds to every record, on top of the chunker's.
 SOURCE_ID_FIELD: Final = "source_id"
@@ -61,6 +82,44 @@ class IndexPlan:
     records: list[Record]
 
 
+def index_fingerprint(document: Document, data: bytes, *, policies_dir: Path) -> str:
+    """Compute a sha256 fingerprint of everything that determines a document's chunks.
+
+    Combines ``INDEX_FORMAT_VERSION`` and ``data``, plus the raw bytes of
+    ``manifest.json`` and ``clauses.json`` for policy documents so any catalogue
+    edit re-indexes them. Hashing the whole catalogue files is deliberate: there
+    are only 4 wordings, so any catalogue edit re-indexes all of them. Case
+    documents do not read the catalogue.
+
+    Args:
+        document: The document's row (only ``kind`` is inspected).
+        data: The PDF's raw bytes.
+        policies_dir: Folder holding manifest.json and clauses.json.
+
+    Returns:
+        64-character lowercase sha256 hex digest.
+
+    Raises:
+        CatalogueError: If ``document`` is a policy wording and a catalogue file
+            is missing or unreadable.
+    """
+    parts = [str(INDEX_FORMAT_VERSION).encode("ascii"), data]
+    if document.kind == DocumentKind.POLICY:
+        try:
+            parts.append((policies_dir / MANIFEST_FILE).read_bytes())
+            parts.append((policies_dir / CLAUSES_FILE).read_bytes())
+        except OSError as e:
+            raise CatalogueError(
+                f"cannot read the policy catalogue in {policies_dir}"
+            ) from e
+
+    digest = hashlib.sha256()
+    for part in parts:
+        digest.update(len(part).to_bytes(_LENGTH_PREFIX_BYTES, "big"))
+        digest.update(part)
+    return digest.hexdigest()
+
+
 def plan_document(
     document: Document, data: bytes, *, ocr: OcrEngine, policies_dir: Path
 ) -> IndexPlan:
@@ -80,20 +139,28 @@ def plan_document(
         CatalogueError: If a wording's product and version aren't catalogued.
         CatalogueMismatchError: If a wording doesn't match its catalogue.
         NoTextError: If no chunk has any text.
-        InvalidDocumentError: If the row lacks its case or product and version.
+        InvalidDocumentError: If the row lacks its case or product and version,
+            or has an invalid case_id or filename stem.
+        OcrImageTooLargeError: If a rendered page image exceeds Textract's size
+            limit (permanent; retrying won't help).
         OcrError: If OCR fails; this one may succeed on a retry.
     """
     parsed = parse_pdf(data, ocr)
     if document.kind == DocumentKind.CASE:
         if document.case_id is None:
             raise InvalidDocumentError(f"case document {document.id} has no case_id")
+        doc_id = Path(document.filename).stem
+        try:
+            namespace = case_namespace(document.case_id)
+            source_id = case_source_id(document.case_id, doc_id)
+        except ValueError as e:
+            raise InvalidDocumentError(f"document {document.id}: {e}") from e
         chunks = chunk_case_document(
             parsed,
             case_id=document.case_id,
-            doc_id=Path(document.filename).stem,
+            doc_id=doc_id,
             doc_type=infer_doc_type(parsed.pages[0].text),
         )
-        namespace, source_id = CASE_NAMESPACE, str(document.id)
     else:
         if document.product is None or document.version is None:
             raise InvalidDocumentError(
