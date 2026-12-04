@@ -19,6 +19,7 @@ for the worker to finish them, and reports documents per minute.
 
 import argparse
 import json
+import os
 import statistics
 import sys
 import time
@@ -31,6 +32,10 @@ from typing import Any, Final
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
+
+API_KEY_ENV: Final = "PROVISO_UPLOAD_API_KEY"
+API_KEY_HEADER: Final = "X-Proviso-Key"
+LOCAL_HOSTS: Final = frozenset({"localhost", "127.0.0.1"})
 
 API_TIMEOUT_S: Final = 30
 # Long enough for a 25 MB file on a slow connection.
@@ -57,17 +62,36 @@ class Job:
     pdf: Path
 
 
-def _post(url: str, body: bytes, content_type: str, timeout: float) -> bytes:
+def _api_headers(api_key: str | None) -> dict[str, str]:
+    """Headers sent on requests to the Proviso API (never to S3)."""
+    return {API_KEY_HEADER: api_key} if api_key else {}
+
+
+def _is_local_url(api_url: str) -> bool:
+    """Return True when the API URL targets localhost or 127.0.0.1."""
+    return urlparse(api_url).hostname in LOCAL_HOSTS
+
+
+def _post(
+    url: str,
+    body: bytes,
+    content_type: str,
+    timeout: float,
+    headers: dict[str, str] | None = None,
+) -> bytes:
     """POST a body and return the response body; raise UploadError on failure."""
-    request = Request(
-        url, data=body, method="POST", headers={"Content-Type": content_type}
-    )
+    request_headers = {"Content-Type": content_type}
+    if headers:
+        request_headers.update(headers)
+    request = Request(url, data=body, method="POST", headers=request_headers)
     return _send(request, timeout)
 
 
-def _get_json(url: str) -> Any:
+def _get_json(url: str, api_key: str | None = None) -> Any:
     """GET a JSON document from the API; raise UploadError on failure."""
-    body = _send(Request(url, method="GET"), API_TIMEOUT_S)
+    body = _send(
+        Request(url, method="GET", headers=_api_headers(api_key)), API_TIMEOUT_S
+    )
     try:
         return json.loads(body)
     except ValueError as e:
@@ -114,13 +138,16 @@ def _multipart(fields: dict[str, str], filename: str, data: bytes) -> tuple[byte
     return b"".join(parts), f"multipart/form-data; boundary={boundary}"
 
 
-def upload(api_url: str, endpoint: str, pdf: Path) -> dict[str, Any]:
+def upload(
+    api_url: str, endpoint: str, pdf: Path, api_key: str | None = None
+) -> dict[str, Any]:
     """Upload one PDF through the API.
 
     Args:
         api_url: Base URL of the API, such as "http://127.0.0.1:8000".
         endpoint: Upload path, such as "/cases/C001/documents".
         pdf: The file to upload.
+        api_key: Shared secret sent to the API in X-Proviso-Key, if configured.
 
     Returns:
         The document record the API created.
@@ -139,6 +166,7 @@ def upload(api_url: str, endpoint: str, pdf: Path) -> dict[str, Any]:
         json.dumps({"filename": pdf.name}).encode(),
         "application/json",
         API_TIMEOUT_S,
+        headers=_api_headers(api_key),
     )
     try:
         created = json.loads(reply)
@@ -149,6 +177,7 @@ def upload(api_url: str, endpoint: str, pdf: Path) -> dict[str, Any]:
         raise UploadError("unexpected reply from the API") from e
 
     payload, content_type = _multipart(fields, pdf.name, data)
+    # Never forward the API key to the S3 presigned POST.
     _post(url, payload, content_type, S3_TIMEOUT_S)
     return document
 
@@ -161,11 +190,11 @@ def _policy_endpoint(product: str, version: str) -> str:
     return f"/policies/{quote(product, safe='')}/{quote(version, safe='')}/documents"
 
 
-def _bulk_jobs(api_url: str) -> list[Job]:
+def _bulk_jobs(api_url: str, api_key: str | None = None) -> list[Job]:
     """Every case document not yet ready, then every wording in the manifest."""
     jobs: list[Job] = []
     for case_dir in sorted(p for p in CASES_DIR.iterdir() if (p / "docs").is_dir()):
-        existing = _get_json(f"{api_url}{_case_endpoint(case_dir.name)}")
+        existing = _get_json(f"{api_url}{_case_endpoint(case_dir.name)}", api_key)
         ready = {d["filename"] for d in existing if d["status"] == "ready"}
         jobs.extend(
             Job(_case_endpoint(case_dir.name), pdf)
@@ -181,7 +210,9 @@ def _bulk_jobs(api_url: str) -> list[Job]:
     return jobs
 
 
-def _wait(api_url: str, document_ids: list[str]) -> dict[str, dict[str, Any]]:
+def _wait(
+    api_url: str, document_ids: list[str], api_key: str | None = None
+) -> dict[str, dict[str, Any]]:
     """Poll the documents until all are ready or failed, or the time limit passes."""
     latest: dict[str, dict[str, Any]] = {}
     pending = list(document_ids)
@@ -189,7 +220,9 @@ def _wait(api_url: str, document_ids: list[str]) -> dict[str, dict[str, Any]]:
     while pending and time.monotonic() < deadline:
         time.sleep(POLL_INTERVAL_S)
         for document_id in pending:
-            latest[document_id] = _get_json(f"{api_url}/documents/{document_id}")
+            latest[document_id] = _get_json(
+                f"{api_url}/documents/{document_id}", api_key
+            )
         pending = [d for d in pending if latest[d]["status"] not in FINISHED]
         done = len(document_ids) - len(pending)
         print(f"  {done}/{len(document_ids)} finished")
@@ -224,20 +257,20 @@ def _report(documents: dict[str, dict[str, Any]]) -> int:
     return len(unfinished)
 
 
-def bulk(api_url: str) -> int:
+def bulk(api_url: str, api_key: str | None = None) -> int:
     """Upload the whole golden set and wait for it; return the exit code."""
-    jobs = _bulk_jobs(api_url)
+    jobs = _bulk_jobs(api_url, api_key)
     print(f"uploading {len(jobs)} documents")
     uploaded: list[str] = []
     failures = 0
     for job in jobs:
         try:
-            uploaded.append(upload(api_url, job.endpoint, job.pdf)["id"])
+            uploaded.append(upload(api_url, job.endpoint, job.pdf, api_key)["id"])
         except UploadError as e:
             failures += 1
             print(f"FAILED {job.pdf}: {e}", file=sys.stderr)
     print(f"uploaded {len(uploaded)}; waiting for the worker")
-    not_ready = _report(_wait(api_url, uploaded))
+    not_ready = _report(_wait(api_url, uploaded, api_key))
     return 1 if failures or not_ready else 0
 
 
@@ -274,9 +307,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Run the chosen mode; return 1 if anything failed, else 0."""
     args = _parse_args(argv)
     api_url = args.api_url
+    api_key = os.environ.get(API_KEY_ENV) or None
+    if api_key is None and not _is_local_url(api_url):
+        print(
+            f"FAILED: {API_KEY_ENV} must be set when targeting a non-local API URL",
+            file=sys.stderr,
+        )
+        return 1
     try:
         if args.kind == "bulk":
-            return bulk(api_url)
+            return bulk(api_url, api_key)
     except UploadError as e:
         print(f"FAILED: {e}", file=sys.stderr)
         return 1
@@ -288,7 +328,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     failures = 0
     for pdf in args.pdfs:
         try:
-            document = upload(api_url, endpoint, pdf)
+            document = upload(api_url, endpoint, pdf, api_key)
         except UploadError as e:
             failures += 1
             print(f"FAILED {pdf}: {e}", file=sys.stderr)

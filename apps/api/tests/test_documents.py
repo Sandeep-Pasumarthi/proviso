@@ -5,18 +5,21 @@ import base64
 import json
 import uuid
 from collections.abc import Iterator
+from typing import Final
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+from proviso_api.auth import API_KEY_HEADER
 from proviso_api.main import create_app
 from proviso_core.config import get_settings
 from proviso_core.db.models import Document, DocumentKind, DocumentStatus
 
-BUCKET = "proviso-test-documents"
-MAX_BYTES = 1000
+BUCKET: Final = "proviso-test-documents"
+MAX_BYTES: Final = 1000
+API_KEY: Final = "test-upload-api-key"
 
 
 @pytest.fixture
@@ -25,13 +28,14 @@ def client(database_url: str, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestC
     monkeypatch.setenv("PROVISO_DOCUMENTS_BUCKET", BUCKET)
     monkeypatch.setenv("PROVISO_AWS_REGION", "ap-south-1")
     monkeypatch.setenv("PROVISO_MAX_UPLOAD_BYTES", str(MAX_BYTES))
+    monkeypatch.setenv("PROVISO_UPLOAD_API_KEY", API_KEY)
     # Signing is local computation, so fake keys work and nothing reaches AWS.
     monkeypatch.setenv("AWS_ACCESS_KEY_ID", "testing")
     monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "testing")
     monkeypatch.delenv("AWS_SESSION_TOKEN", raising=False)
     monkeypatch.delenv("AWS_PROFILE", raising=False)
     get_settings.cache_clear()
-    with TestClient(create_app()) as test_client:
+    with TestClient(create_app(), headers={API_KEY_HEADER: API_KEY}) as test_client:
         yield test_client
 
 
@@ -123,11 +127,11 @@ def test_unknown_document_is_404(client: TestClient) -> None:
 def test_uploads_are_refused_without_a_bucket(
     database_url: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    # An empty value also overrides any bucket set in .env.
     monkeypatch.setenv("PROVISO_DOCUMENTS_BUCKET", "")
+    monkeypatch.setenv("PROVISO_UPLOAD_API_KEY", API_KEY)
     get_settings.cache_clear()
 
-    with TestClient(create_app()) as test_client:
+    with TestClient(create_app(), headers={API_KEY_HEADER: API_KEY}) as test_client:
         response = test_client.post("/cases/C001/documents", json={"filename": "a.pdf"})
 
     assert response.status_code == 503

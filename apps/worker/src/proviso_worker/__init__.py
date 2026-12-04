@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from proviso-worker!")
+"""Proviso ingestion worker: PDF parsing, chunking and vector indexing."""

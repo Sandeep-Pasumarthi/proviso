@@ -47,6 +47,12 @@ jobs:
       - name: Pytest
         run: uv run pytest
 
+      - name: Eval design check
+        run: uv run python -m evals.design check
+
+      - name: Eval content check
+        run: uv run python -m evals.content check
+
   web:
     name: Web (lint, build)
     runs-on: ubuntu-latest

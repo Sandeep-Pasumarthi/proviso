@@ -33,6 +33,7 @@ data "aws_iam_policy_document" "read_app_secrets" {
     resources = [
       aws_secretsmanager_secret.database_url.arn,
       data.aws_secretsmanager_secret.pinecone_api_key.arn,
+      data.aws_secretsmanager_secret.upload_api_key.arn,
     ]
   }
 }
@@ -94,6 +95,7 @@ resource "aws_ecs_task_definition" "api" {
 
     secrets = [
       { name = "PROVISO_DATABASE_URL", valueFrom = aws_secretsmanager_secret.database_url.arn },
+      { name = "PROVISO_UPLOAD_API_KEY", valueFrom = data.aws_secretsmanager_secret.upload_api_key.arn },
     ]
 
     logConfiguration = {

@@ -15,15 +15,29 @@ resource "aws_ecr_lifecycle_policy" "app" {
   repository = each.value.name
 
   policy = jsonencode({
-    rules = [{
-      rulePriority = 1
-      description  = "Keep the last 20 images"
-      selection = {
-        tagStatus   = "any"
-        countType   = "imageCountMoreThan"
-        countNumber = 20
-      }
-      action = { type = "expire" }
-    }]
+    rules = [
+      # Never expire the bootstrap tag: the morning terraform apply starts from it.
+      {
+        rulePriority = 1
+        description  = "Keep the bootstrap image"
+        selection = {
+          tagStatus      = "tagged"
+          tagPatternList = ["bootstrap"]
+          countType      = "imageCountMoreThan"
+          countNumber    = 1
+        }
+        action = { type = "expire" }
+      },
+      {
+        rulePriority = 2
+        description  = "Keep the last 20 images"
+        selection = {
+          tagStatus   = "any"
+          countType   = "imageCountMoreThan"
+          countNumber = 20
+        }
+        action = { type = "expire" }
+      },
+    ]
   })
 }

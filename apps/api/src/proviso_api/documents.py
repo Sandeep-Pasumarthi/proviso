@@ -17,10 +17,11 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from proviso_api.auth import require_api_key
 from proviso_api.uploads import UploadSigner
 from proviso_core.db.models import Document, DocumentKind, DocumentStatus
 
-router = APIRouter(tags=["documents"])
+router = APIRouter(tags=["documents"], dependencies=[Depends(require_api_key)])
 
 CASE_ID_PATTERN: Final = r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
 PRODUCT_PATTERN: Final = r"^[a-z][a-z0-9_]{0,31}$"

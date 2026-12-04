@@ -12,3 +12,7 @@ data "aws_ecr_repository" "worker" {
 data "aws_secretsmanager_secret" "pinecone_api_key" {
   name = "proviso/pinecone-api-key"
 }
+
+data "aws_secretsmanager_secret" "upload_api_key" {
+  name = "proviso/upload-api-key"
+}

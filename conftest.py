@@ -20,7 +20,7 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from proviso_core.config import get_settings
+from proviso_core.config import Settings, get_settings
 from proviso_core.db.migrate import upgrade_to_head
 
 TEST_DATABASE: Final = "proviso_test"
@@ -52,10 +52,35 @@ async def _empty_documents(database_url: str) -> None:
         await engine.dispose()
 
 
+@pytest.fixture(autouse=True)
+def ignore_dotenv(
+    request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch
+) -> Iterator[None]:
+    """Keep tests independent of a developer's .env file.
+
+    Settings reads .env by default, which can leak local credentials or config
+    into tests and mask missing test setup. Tests that need real credentials
+    (such as live index checks) opt out with ``@pytest.mark.uses_dotenv``.
+    """
+    if request.node.get_closest_marker("uses_dotenv") is not None:
+        yield
+        return
+    monkeypatch.setitem(Settings.model_config, "env_file", None)
+    get_settings.cache_clear()
+    try:
+        yield
+    finally:
+        get_settings.cache_clear()
+
+
 @pytest.fixture(scope="session")
 def test_database_url() -> str:
     """URL of a migrated test database, or skip (fail in CI) if Postgres is down."""
-    url = make_url(get_settings().database_url)
+    raw_url = (
+        os.environ.get("PROVISO_DATABASE_URL")
+        or Settings.model_validate({}).database_url
+    )
+    url = make_url(raw_url)
     admin_url = url.set(database="postgres").render_as_string(hide_password=False)
     try:
         asyncio.run(_create_database_if_missing(admin_url))

@@ -37,6 +37,8 @@ class Settings(BaseSettings):
 
     aws_region: str = "ap-south-1"
     documents_bucket: str | None = None
+    # Shared secret for document API routes (X-Proviso-Key); required outside local env.
+    upload_api_key: SecretStr | None = None
     max_upload_bytes: int = Field(default=25 * 1024 * 1024, gt=0)
     upload_url_ttl_seconds: int = Field(default=900, gt=0, le=3600)
 
