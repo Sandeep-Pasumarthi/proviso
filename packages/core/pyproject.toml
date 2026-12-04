@@ -11,6 +11,7 @@ dependencies = [
     "alembic>=1.20.1",
     "asyncpg>=0.32.0",
     "en-core-web-sm",
+    "httpx2>=2.16.2",
     "pinecone>=10.3,<11",
     "presidio-analyzer>=2.2.366",
     "presidio-anonymizer>=2.2.366",

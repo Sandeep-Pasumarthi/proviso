@@ -28,6 +28,14 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:5173"]
 
     openrouter_api_key: SecretStr | None = None
+    # Cross-encoder reranker model served through OpenRouter's /api/v1/rerank endpoint.
+    rerank_model: str = "cohere/rerank-4-fast"
+    # Provider allow-list sent to OpenRouter with zero data retention enabled.
+    rerank_providers: list[str] = ["azure"]
+    # Per-attempt HTTP timeout for rerank requests, in seconds.
+    rerank_timeout_s: float = Field(default=10, gt=0)
+    # Local disk cache and usage-counter directory (git-ignored).
+    cache_dir: Path = Path(".cache")
     pinecone_api_key: SecretStr | None = None
     # One index per environment (and per embedding experiment), so local runs never touch AWS dev data.
     pinecone_index: str = "proviso-local"
