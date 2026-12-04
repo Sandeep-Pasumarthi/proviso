@@ -1,0 +1,4816 @@
+{
+  "methodology": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 0,
+    "confidence": 0.95,
+    "evidence_recall_caveat": "Evidence recall@3/5 is a sanity check shown beside its random-order baseline, not a selection criterion.",
+    "gold_conditioned": true,
+    "paired_bootstrap_resamples": 10000,
+    "pooling_rule": "Per-query rankings are deduplicated to each clause's or page's best rank (front-matter chunks retain their rank slot as sentinels) and merged across a case's queries in file order via round-robin.",
+    "primary_metric": "recall@10",
+    "reference_row": "rrf",
+    "secondary_metric": "mrr"
+  },
+  "runs": [
+    {
+      "case_ids": [
+        "C001",
+        "C002",
+        "C005",
+        "C006",
+        "C008",
+        "C009",
+        "C010",
+        "C012",
+        "C013",
+        "C014",
+        "C017",
+        "C018",
+        "C019",
+        "C020",
+        "C022",
+        "C023",
+        "C025",
+        "C026",
+        "C029",
+        "C030"
+      ],
+      "config": {
+        "boost_weight": 2.0,
+        "candidates": 40,
+        "dense_model": "llama-text-embed-v2",
+        "index_name": "proviso-dev",
+        "latency_measured": "laptop to Pinecone us-east-1; rerank latency only from non-cached calls",
+        "n_cases": 20,
+        "n_queries": 84,
+        "query_file": "evals/queries/dev.jsonl",
+        "query_file_sha256": "d43a2b0c5d622ae476d76d7636f5541e9d90e1de341f825787f797313c9a9d5e",
+        "rerank_cost_usd": 0.5236,
+        "rerank_model": "cohere/rerank-4-fast",
+        "rerank_providers": [
+          "azure"
+        ],
+        "rerank_real_calls": 214,
+        "rrf_k": 60,
+        "run_date_utc": "2026-12-04",
+        "sparse_model": "pinecone-sparse-english-v0",
+        "split_digests": {
+          "dev_digest": "0dacdf60139c3516ee62286c4d2d818185c0b80f51b066d2385b0502fc12b68d",
+          "references_digest": "b65d81cfe88bc6d3ef585f56175999bdef01eb28186fffc258a777c221049b1b",
+          "test_digest": "d4a93a04c819357e7af767e984e932438208b4b4cfd7303da87062e005cc2bbe"
+        },
+        "top_k": 8,
+        "vetoed_ids_dropped": [
+          "C013-q2",
+          "C017-q3",
+          "C019-q1",
+          "C026-q1"
+        ]
+      },
+      "is_headline": true,
+      "oracle_ceiling": {
+        "recall@10": 1.0,
+        "recall@5": 0.98125
+      },
+      "random_evidence_baseline": {
+        "evidence_recall@3": 0.41536255411255407,
+        "evidence_recall@5": 0.6922709235209236
+      },
+      "rows": [
+        {
+          "case_list": "dense",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.6666666666666666,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.3333333333333333,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.75,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.02040816326530612,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.5,
+              "mrr": 0.5,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 0.3333333333333333
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.2857142857142857,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.125,
+              "recall@5": 0.125,
+              "recall@50": 0.125
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.75,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 1.0,
+              "recall@10": 0.6,
+              "recall@5": 0.6,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.02,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 0.6,
+              "recall@5": 0.4,
+              "recall@50": 0.8
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.08333333333333333,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            }
+          ],
+          "is_reranked": false,
+          "latency_ms": {
+            "n": 84,
+            "note": null,
+            "p50_ms": 277.8,
+            "p95_ms": 385.265
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.52,
+              "low": 0.44119047619047624,
+              "n": 20,
+              "value": 0.4811309523809523
+            },
+            "evidence_recall@5": {
+              "high": 0.8262500000000002,
+              "low": 0.7086309523809524,
+              "n": 20,
+              "value": 0.7700595238095238
+            },
+            "mrr": {
+              "high": 0.601,
+              "low": 0.3790408163265306,
+              "n": 20,
+              "value": 0.4895204081632653
+            },
+            "recall@10": {
+              "high": 0.7983333333333333,
+              "low": 0.4883333333333333,
+              "n": 20,
+              "value": 0.6495833333333334
+            },
+            "recall@5": {
+              "high": 0.7233333333333334,
+              "low": 0.42041666666666666,
+              "n": 20,
+              "value": 0.5729166666666667
+            },
+            "recall@50": {
+              "high": 0.99,
+              "low": 0.7816666666666666,
+              "n": 20,
+              "value": 0.89625
+            }
+          },
+          "policy_list": "dense",
+          "queries": "all",
+          "row": "dense",
+          "use_boost": false,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.1428921568627451,
+              "losses": 2,
+              "low": 0.0009407251272602061,
+              "mean_diff": 0.06723462281318447,
+              "mean_reference": 0.4222857853500808,
+              "mean_row": 0.4895204081632653,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "B better",
+              "ties": 14,
+              "verdict": "better",
+              "wins": 4
+            },
+            "recall@10": {
+              "high": 0.10833333333333332,
+              "losses": 0,
+              "low": 0.0,
+              "mean_diff": 0.041666666666666664,
+              "mean_reference": 0.6079166666666667,
+              "mean_row": 0.6495833333333334,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 18,
+              "verdict": "no detectable difference",
+              "wins": 2
+            }
+          }
+        },
+        {
+          "case_list": "sparse",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.6666666666666666,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.3333333333333333,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.5,
+              "recall@50": 0.75
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.25,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.020833333333333332,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.125,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.0,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.14285714285714285,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.125,
+              "recall@5": 0.125,
+              "recall@50": 0.375
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.6,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 0.5
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.25,
+              "recall@10": 0.75,
+              "recall@5": 0.25,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 0.6,
+              "recall@5": 0.6,
+              "recall@50": 0.6
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.03225806451612903,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 0.6,
+              "recall@5": 0.4,
+              "recall@50": 0.8
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.03571428571428571,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            }
+          ],
+          "is_reranked": false,
+          "latency_ms": {
+            "n": 84,
+            "note": null,
+            "p50_ms": 254.15,
+            "p95_ms": 277.01000000000005
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.5280952380952381,
+              "low": 0.4329761904761905,
+              "n": 20,
+              "value": 0.4839880952380953
+            },
+            "evidence_recall@5": {
+              "high": 0.8423809523809525,
+              "low": 0.7247619047619047,
+              "n": 20,
+              "value": 0.7867261904761904
+            },
+            "mrr": {
+              "high": 0.4943212365591398,
+              "low": 0.2980654761904762,
+              "n": 20,
+              "value": 0.3940236175115207
+            },
+            "recall@10": {
+              "high": 0.7766666666666666,
+              "low": 0.47041666666666665,
+              "n": 20,
+              "value": 0.6245833333333334
+            },
+            "recall@5": {
+              "high": 0.68125,
+              "low": 0.3570833333333333,
+              "n": 20,
+              "value": 0.51875
+            },
+            "recall@50": {
+              "high": 0.9487500000000001,
+              "low": 0.7766666666666666,
+              "n": 20,
+              "value": 0.8679166666666667
+            }
+          },
+          "policy_list": "sparse",
+          "queries": "all",
+          "row": "sparse",
+          "use_boost": false,
+          "vs_rrf": {
+            "mrr": {
+              "high": -0.0012765862158817015,
+              "losses": 5,
+              "low": -0.06554329209689741,
+              "mean_diff": -0.028262167838560098,
+              "mean_reference": 0.4222857853500808,
+              "mean_row": 0.3940236175115207,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "A better",
+              "ties": 14,
+              "verdict": "worse",
+              "wins": 1
+            },
+            "recall@10": {
+              "high": 0.05,
+              "losses": 0,
+              "low": 0.0,
+              "mean_diff": 0.016666666666666666,
+              "mean_reference": 0.6079166666666667,
+              "mean_row": 0.6245833333333334,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 19,
+              "verdict": "no detectable difference",
+              "wins": 1
+            }
+          }
+        },
+        {
+          "case_list": "bm25",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.3333333333333333,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.75,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.025,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.08333333333333333,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.14285714285714285,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.125,
+              "recall@5": 0.125,
+              "recall@50": 0.375
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.6,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.25,
+              "recall@10": 0.5,
+              "recall@5": 0.25,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 1.0,
+              "recall@10": 0.6,
+              "recall@5": 0.6,
+              "recall@50": 0.8
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.043478260869565216,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.6,
+              "recall@5": 0.4,
+              "recall@50": 0.8
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.058823529411764705,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            }
+          ],
+          "is_reranked": false,
+          "latency_ms": {
+            "n": 84,
+            "note": null,
+            "p50_ms": 259.29999999999995,
+            "p95_ms": 286.76000000000005
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.5280952380952381,
+              "low": 0.4329761904761905,
+              "n": 20,
+              "value": 0.4839880952380953
+            },
+            "evidence_recall@5": {
+              "high": 0.8354761904761905,
+              "low": 0.7157142857142857,
+              "n": 20,
+              "value": 0.7783928571428571
+            },
+            "mrr": {
+              "high": 0.5018968456947996,
+              "low": 0.3105562659846547,
+              "n": 20,
+              "value": 0.40636508951406647
+            },
+            "recall@10": {
+              "high": 0.7416666666666667,
+              "low": 0.4145833333333333,
+              "n": 20,
+              "value": 0.57875
+            },
+            "recall@5": {
+              "high": 0.6570833333333332,
+              "low": 0.3358333333333333,
+              "n": 20,
+              "value": 0.4895833333333333
+            },
+            "recall@50": {
+              "high": 0.9800000000000001,
+              "low": 0.8329166666666667,
+              "n": 20,
+              "value": 0.9154166666666667
+            }
+          },
+          "policy_list": "bm25",
+          "queries": "all",
+          "row": "bm25",
+          "use_boost": false,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.0014047323589790727,
+              "losses": 2,
+              "low": -0.045174571805006586,
+              "mean_diff": -0.01592069583601434,
+              "mean_reference": 0.4222857853500808,
+              "mean_row": 0.40636508951406647,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 16,
+              "verdict": "no detectable difference",
+              "wins": 2
+            },
+            "recall@10": {
+              "high": 0.0,
+              "losses": 2,
+              "low": -0.075,
+              "mean_diff": -0.029166666666666664,
+              "mean_reference": 0.6079166666666667,
+              "mean_row": 0.57875,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 18,
+              "verdict": "no detectable difference",
+              "wins": 0
+            }
+          }
+        },
+        {
+          "case_list": "fused",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.6666666666666666,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.3333333333333333,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.75,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.023255813953488372,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.16666666666666666,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.0,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.14285714285714285,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.125,
+              "recall@5": 0.125,
+              "recall@50": 0.375
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.6,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 0.5
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 1.0,
+              "recall@10": 0.6,
+              "recall@5": 0.6,
+              "recall@50": 0.6
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.030303030303030304,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 0.6,
+              "recall@5": 0.4,
+              "recall@50": 0.8
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.058823529411764705,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            }
+          ],
+          "is_reranked": false,
+          "latency_ms": {
+            "n": 84,
+            "note": null,
+            "p50_ms": 278.7,
+            "p95_ms": 385.665
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.52,
+              "low": 0.42428571428571427,
+              "n": 20,
+              "value": 0.4739880952380952
+            },
+            "evidence_recall@5": {
+              "high": 0.8345833333333333,
+              "low": 0.7151190476190477,
+              "n": 20,
+              "value": 0.7783928571428571
+            },
+            "mrr": {
+              "high": 0.5181818181818182,
+              "low": 0.32897856817145466,
+              "n": 20,
+              "value": 0.4222857853500808
+            },
+            "recall@10": {
+              "high": 0.7620833333333333,
+              "low": 0.44875,
+              "n": 20,
+              "value": 0.6079166666666667
+            },
+            "recall@5": {
+              "high": 0.7033333333333334,
+              "low": 0.38333333333333336,
+              "n": 20,
+              "value": 0.54375
+            },
+            "recall@50": {
+              "high": 0.96,
+              "low": 0.7858333333333334,
+              "n": 20,
+              "value": 0.8804166666666667
+            }
+          },
+          "policy_list": "fused",
+          "queries": "all",
+          "row": "rrf",
+          "use_boost": false,
+          "vs_rrf": null
+        },
+        {
+          "case_list": "reranked",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.6666666666666666,
+              "recall@50": null
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.3333333333333333,
+              "recall@50": null
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 1.0,
+              "recall@10": 0.75,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.14285714285714285,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.14285714285714285,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.125,
+              "recall@5": 0.125,
+              "recall@50": null
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.6,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.25,
+              "recall@10": 0.5,
+              "recall@5": 0.25,
+              "recall@50": null
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.6,
+              "recall@5": 0.4,
+              "recall@50": null
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.09090909090909091,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.6,
+              "recall@5": 0.4,
+              "recall@50": null
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.06666666666666667,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            }
+          ],
+          "is_reranked": true,
+          "latency_ms": {
+            "n": 80,
+            "note": null,
+            "p50_ms": 923.25,
+            "p95_ms": 1304.92
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.5078571428571428,
+              "low": 0.41422619047619047,
+              "n": 20,
+              "value": 0.46398809523809526
+            },
+            "evidence_recall@5": {
+              "high": 0.8283333333333334,
+              "low": 0.7070833333333334,
+              "n": 20,
+              "value": 0.7700595238095238
+            },
+            "mrr": {
+              "high": 0.6545454545454545,
+              "low": 0.3737337662337662,
+              "n": 20,
+              "value": 0.5108549783549783
+            },
+            "recall@10": {
+              "high": 0.76625,
+              "low": 0.45875000000000005,
+              "n": 20,
+              "value": 0.6120833333333333
+            },
+            "recall@5": {
+              "high": 0.6720833333333334,
+              "low": 0.3504166666666667,
+              "n": 20,
+              "value": 0.50875
+            },
+            "recall@50": null
+          },
+          "policy_list": "reranked",
+          "queries": "all",
+          "row": "rrf-rerank",
+          "use_boost": false,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.2060064935064935,
+              "losses": 5,
+              "low": -0.02843551797040169,
+              "mean_diff": 0.08856919300489752,
+              "mean_reference": 0.4222857853500808,
+              "mean_row": 0.5108549783549783,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 7,
+              "verdict": "no detectable difference",
+              "wins": 8
+            },
+            "recall@10": {
+              "high": 0.05,
+              "losses": 1,
+              "low": -0.0375,
+              "mean_diff": 0.004166666666666666,
+              "mean_reference": 0.6079166666666667,
+              "mean_row": 0.6120833333333333,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 18,
+              "verdict": "no detectable difference",
+              "wins": 1
+            }
+          }
+        },
+        {
+          "case_list": "fused",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.6666666666666666,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.3333333333333333,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.75,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.022727272727272728,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.16666666666666666,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.0,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.14285714285714285,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.125,
+              "recall@5": 0.125,
+              "recall@50": 0.375
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.6,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 0.5
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 1.0,
+              "recall@10": 0.6,
+              "recall@5": 0.6,
+              "recall@50": 0.6
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.030303030303030304,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 0.6,
+              "recall@5": 0.4,
+              "recall@50": 0.8
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.058823529411764705,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            }
+          ],
+          "is_reranked": false,
+          "latency_ms": {
+            "n": 84,
+            "note": null,
+            "p50_ms": 286.35,
+            "p95_ms": 408.335
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.52,
+              "low": 0.42428571428571427,
+              "n": 20,
+              "value": 0.4739880952380952
+            },
+            "evidence_recall@5": {
+              "high": 0.8345833333333333,
+              "low": 0.7151190476190477,
+              "n": 20,
+              "value": 0.7783928571428571
+            },
+            "mrr": {
+              "high": 0.5181818181818182,
+              "low": 0.3288992869875223,
+              "n": 20,
+              "value": 0.42225935828877004
+            },
+            "recall@10": {
+              "high": 0.7620833333333333,
+              "low": 0.44875,
+              "n": 20,
+              "value": 0.6079166666666667
+            },
+            "recall@5": {
+              "high": 0.67375,
+              "low": 0.36375,
+              "n": 20,
+              "value": 0.51875
+            },
+            "recall@50": {
+              "high": 0.96,
+              "low": 0.7858333333333334,
+              "n": 20,
+              "value": 0.8804166666666667
+            }
+          },
+          "policy_list": "fused",
+          "queries": "all",
+          "row": "rrf-boost",
+          "use_boost": true,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.0,
+              "losses": 1,
+              "low": -7.928118393234658e-05,
+              "mean_diff": -2.6427061310782192e-05,
+              "mean_reference": 0.4222857853500808,
+              "mean_row": 0.42225935828877004,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 19,
+              "verdict": "no detectable difference",
+              "wins": 0
+            },
+            "recall@10": {
+              "high": 0.0,
+              "losses": 0,
+              "low": 0.0,
+              "mean_diff": 0.0,
+              "mean_reference": 0.6079166666666667,
+              "mean_row": 0.6079166666666667,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 20,
+              "verdict": "no detectable difference",
+              "wins": 0
+            }
+          }
+        },
+        {
+          "case_list": "reranked",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.6666666666666666,
+              "recall@50": null
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.3333333333333333,
+              "recall@50": null
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 1.0,
+              "recall@10": 0.75,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.1,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.14285714285714285,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.125,
+              "recall@5": 0.125,
+              "recall@50": null
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.6,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.25,
+              "recall@10": 0.5,
+              "recall@5": 0.25,
+              "recall@50": null
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 1.0,
+              "recall@10": 0.6,
+              "recall@5": 0.6,
+              "recall@50": null
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.09090909090909091,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.6,
+              "recall@5": 0.4,
+              "recall@50": null
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.07142857142857142,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            }
+          ],
+          "is_reranked": true,
+          "latency_ms": {
+            "n": 80,
+            "note": null,
+            "p50_ms": 920.15,
+            "p95_ms": 1234.32
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.5078571428571428,
+              "low": 0.41422619047619047,
+              "n": 20,
+              "value": 0.46398809523809526
+            },
+            "evidence_recall@5": {
+              "high": 0.8283333333333334,
+              "low": 0.7070833333333334,
+              "n": 20,
+              "value": 0.7700595238095238
+            },
+            "mrr": {
+              "high": 0.6829004329004329,
+              "low": 0.38775974025974025,
+              "n": 20,
+              "value": 0.5339502164502165
+            },
+            "recall@10": {
+              "high": 0.76625,
+              "low": 0.45875000000000005,
+              "n": 20,
+              "value": 0.6120833333333333
+            },
+            "recall@5": {
+              "high": 0.68125,
+              "low": 0.3570833333333333,
+              "n": 20,
+              "value": 0.51875
+            },
+            "recall@50": null
+          },
+          "policy_list": "reranked",
+          "queries": "all",
+          "row": "rrf-boost-rerank",
+          "use_boost": true,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.21749999999999997,
+              "losses": 4,
+              "low": 0.01280079473649925,
+              "mean_diff": 0.11166443110013562,
+              "mean_reference": 0.4222857853500808,
+              "mean_row": 0.5339502164502165,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "B better",
+              "ties": 8,
+              "verdict": "better",
+              "wins": 8
+            },
+            "recall@10": {
+              "high": 0.05,
+              "losses": 1,
+              "low": -0.0375,
+              "mean_diff": 0.004166666666666666,
+              "mean_reference": 0.6079166666666667,
+              "mean_row": 0.6120833333333333,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 18,
+              "verdict": "no detectable difference",
+              "wins": 1
+            }
+          }
+        },
+        {
+          "case_list": "fused",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.6,
+              "mrr": 0.041666666666666664,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.06666666666666667,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.1111111111111111,
+              "recall@10": 0.5,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.25,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 0.2,
+              "recall@10": 0.25,
+              "recall@5": 0.25,
+              "recall@50": 0.75
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.125,
+              "recall@10": 0.5,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.09090909090909091,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.125,
+              "recall@10": 1.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.047619047619047616,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.14285714285714285,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.3333333333333333,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.25,
+              "recall@5": 0.25,
+              "recall@50": 0.25
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 1.0,
+              "recall@10": 0.4,
+              "recall@5": 0.4,
+              "recall@50": 0.6
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.2,
+              "recall@5": 0.2,
+              "recall@50": 0.4
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            }
+          ],
+          "is_reranked": false,
+          "latency_ms": {
+            "n": 20,
+            "note": null,
+            "p50_ms": 299.25,
+            "p95_ms": 589.79
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.48880952380952375,
+              "low": 0.39714285714285713,
+              "n": 20,
+              "value": 0.4456547619047619
+            },
+            "evidence_recall@5": {
+              "high": 0.8300000000000001,
+              "low": 0.7056547619047618,
+              "n": 20,
+              "value": 0.7700595238095238
+            },
+            "mrr": {
+              "high": 0.2684722222222222,
+              "low": 0.06789862914862914,
+              "n": 20,
+              "value": 0.15289862914862914
+            },
+            "recall@10": {
+              "high": 0.375,
+              "low": 0.1,
+              "n": 20,
+              "value": 0.22999999999999998
+            },
+            "recall@5": {
+              "high": 0.2525,
+              "low": 0.0325,
+              "n": 20,
+              "value": 0.13
+            },
+            "recall@50": {
+              "high": 0.7008333333333333,
+              "low": 0.32333333333333336,
+              "n": 20,
+              "value": 0.5166666666666667
+            }
+          },
+          "policy_list": "fused",
+          "queries": "complaint",
+          "row": "complaint-rrf",
+          "use_boost": false,
+          "vs_rrf": {
+            "mrr": {
+              "high": -0.1949091905966051,
+              "losses": 18,
+              "low": -0.34018939393939396,
+              "mean_diff": -0.2693871562014517,
+              "mean_reference": 0.4222857853500808,
+              "mean_row": 0.15289862914862914,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "A better",
+              "ties": 1,
+              "verdict": "worse",
+              "wins": 1
+            },
+            "recall@10": {
+              "high": -0.25166666666666665,
+              "losses": 15,
+              "low": -0.5125,
+              "mean_diff": -0.3779166666666667,
+              "mean_reference": 0.6079166666666667,
+              "mean_row": 0.22999999999999998,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "A better",
+              "ties": 5,
+              "verdict": "worse",
+              "wins": 0
+            }
+          }
+        },
+        {
+          "case_list": "reranked",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.6,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.125,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 1.0,
+              "recall@10": 0.75,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.14285714285714285,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.6,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.5,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.5,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.4,
+              "recall@5": 0.4,
+              "recall@50": null
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.2,
+              "recall@5": 0.2,
+              "recall@50": null
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            }
+          ],
+          "is_reranked": true,
+          "latency_ms": {
+            "n": 19,
+            "note": null,
+            "p50_ms": 1048.6,
+            "p95_ms": 1530.33
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.47541666666666665,
+              "low": 0.3815476190476191,
+              "n": 20,
+              "value": 0.4289880952380952
+            },
+            "evidence_recall@5": {
+              "high": 0.7983333333333333,
+              "low": 0.6642857142857144,
+              "n": 20,
+              "value": 0.7333928571428572
+            },
+            "mrr": {
+              "high": 0.5125,
+              "low": 0.14375,
+              "n": 20,
+              "value": 0.32291666666666663
+            },
+            "recall@10": {
+              "high": 0.45666666666666667,
+              "low": 0.12166666666666667,
+              "n": 20,
+              "value": 0.2841666666666667
+            },
+            "recall@5": {
+              "high": 0.425,
+              "low": 0.1,
+              "n": 20,
+              "value": 0.255
+            },
+            "recall@50": null
+          },
+          "policy_list": "reranked",
+          "queries": "complaint",
+          "row": "complaint-rrf-rerank",
+          "use_boost": false,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.07471033868092693,
+              "losses": 13,
+              "low": -0.26991279069767443,
+              "mean_diff": -0.09936911868341416,
+              "mean_reference": 0.4222857853500808,
+              "mean_row": 0.32291666666666663,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 2,
+              "verdict": "no detectable difference",
+              "wins": 5
+            },
+            "recall@10": {
+              "high": -0.18166666666666667,
+              "losses": 12,
+              "low": -0.4774999999999999,
+              "mean_diff": -0.32375,
+              "mean_reference": 0.6079166666666667,
+              "mean_row": 0.2841666666666667,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "A better",
+              "ties": 8,
+              "verdict": "worse",
+              "wins": 0
+            }
+          }
+        }
+      ],
+      "stem": "dev"
+    },
+    {
+      "case_ids": [
+        "C001",
+        "C002",
+        "C005",
+        "C006",
+        "C008",
+        "C009",
+        "C010",
+        "C012",
+        "C013",
+        "C014",
+        "C017",
+        "C018",
+        "C019",
+        "C020",
+        "C022",
+        "C023",
+        "C025",
+        "C026",
+        "C029",
+        "C030"
+      ],
+      "config": {
+        "boost_weight": 2.0,
+        "candidates": 40,
+        "dense_model": "llama-text-embed-v2",
+        "index_name": "proviso-dev",
+        "latency_measured": "laptop to Pinecone us-east-1; rerank latency only from non-cached calls",
+        "n_cases": 20,
+        "n_queries": 80,
+        "query_file": "evals/queries/dev.sol.jsonl",
+        "query_file_sha256": "30e687f94dbd6b934ca4fa6dbd0ffd36d66dac45904e60eb3fcf8126b32aaad3",
+        "rerank_cost_usd": 0.3432,
+        "rerank_model": "cohere/rerank-4-fast",
+        "rerank_providers": [
+          "azure"
+        ],
+        "rerank_real_calls": 156,
+        "rrf_k": 60,
+        "run_date_utc": "2026-12-04",
+        "sparse_model": "pinecone-sparse-english-v0",
+        "split_digests": {
+          "dev_digest": "0dacdf60139c3516ee62286c4d2d818185c0b80f51b066d2385b0502fc12b68d",
+          "references_digest": "b65d81cfe88bc6d3ef585f56175999bdef01eb28186fffc258a777c221049b1b",
+          "test_digest": "d4a93a04c819357e7af767e984e932438208b4b4cfd7303da87062e005cc2bbe"
+        },
+        "top_k": 8,
+        "vetoed_ids_dropped": [
+          "C010-q3",
+          "C013-q2",
+          "C017-q2",
+          "C019-q1"
+        ]
+      },
+      "is_headline": false,
+      "oracle_ceiling": {
+        "recall@10": 1.0,
+        "recall@5": 0.98125
+      },
+      "random_evidence_baseline": {
+        "evidence_recall@3": 0.41536255411255407,
+        "evidence_recall@5": 0.6922709235209236
+      },
+      "rows": [
+        {
+          "case_list": "dense",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.6666666666666666,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.2,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.5,
+              "recall@50": 0.75
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.25,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.025,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.14285714285714285,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.2857142857142857,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.25,
+              "recall@5": 0.25,
+              "recall@50": 0.25
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.6666666666666666,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.75,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 1.0,
+              "recall@10": 0.8,
+              "recall@5": 0.6,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.16666666666666666,
+              "recall@10": 1.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.6,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.047619047619047616,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            }
+          ],
+          "is_reranked": false,
+          "latency_ms": {
+            "n": 80,
+            "note": null,
+            "p50_ms": 287.25,
+            "p95_ms": 540.3899999999999
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.5242857142857142,
+              "low": 0.4400595238095238,
+              "n": 20,
+              "value": 0.482797619047619
+            },
+            "evidence_recall@5": {
+              "high": 0.8232142857142858,
+              "low": 0.7143452380952381,
+              "n": 20,
+              "value": 0.7700595238095238
+            },
+            "mrr": {
+              "high": 0.5821428571428571,
+              "low": 0.3474404761904762,
+              "n": 20,
+              "value": 0.4666071428571429
+            },
+            "recall@10": {
+              "high": 0.8916666666666666,
+              "low": 0.5983333333333334,
+              "n": 20,
+              "value": 0.7525000000000001
+            },
+            "recall@5": {
+              "high": 0.6933333333333334,
+              "low": 0.38916666666666666,
+              "n": 20,
+              "value": 0.5433333333333333
+            },
+            "recall@50": {
+              "high": 1.0,
+              "low": 0.8625,
+              "n": 20,
+              "value": 0.95
+            }
+          },
+          "policy_list": "dense",
+          "queries": "all",
+          "row": "dense",
+          "use_boost": false,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.10047619047619047,
+              "losses": 5,
+              "low": -0.05428571428571429,
+              "mean_diff": 0.01751750700280112,
+              "mean_reference": 0.44908963585434175,
+              "mean_row": 0.4666071428571429,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 12,
+              "verdict": "no detectable difference",
+              "wins": 3
+            },
+            "recall@10": {
+              "high": 0.06666666666666668,
+              "losses": 1,
+              "low": -0.019999999999999997,
+              "mean_diff": 0.019166666666666672,
+              "mean_reference": 0.7333333333333333,
+              "mean_row": 0.7525000000000001,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 17,
+              "verdict": "no detectable difference",
+              "wins": 2
+            }
+          }
+        },
+        {
+          "case_list": "sparse",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.6666666666666666,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 0.16666666666666666,
+              "recall@10": 0.5,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.3333333333333333,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.034482758620689655,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.2857142857142857,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.25,
+              "recall@5": 0.25,
+              "recall@50": 0.25
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.6666666666666666,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 0.5
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.75,
+              "recall@50": 0.75
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 0.8,
+              "recall@5": 0.6,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.1111111111111111,
+              "recall@10": 1.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.6,
+              "recall@5": 0.4,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.03571428571428571,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            }
+          ],
+          "is_reranked": false,
+          "latency_ms": {
+            "n": 80,
+            "note": null,
+            "p50_ms": 255.85000000000002,
+            "p95_ms": 347.95
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.5142857142857142,
+              "low": 0.43029761904761904,
+              "n": 20,
+              "value": 0.472797619047619
+            },
+            "evidence_recall@5": {
+              "high": 0.8423809523809525,
+              "low": 0.7316666666666667,
+              "n": 20,
+              "value": 0.7883928571428571
+            },
+            "mrr": {
+              "high": 0.5222222222222223,
+              "low": 0.33368226600985224,
+              "n": 20,
+              "value": 0.425732074438971
+            },
+            "recall@10": {
+              "high": 0.8066666666666666,
+              "low": 0.5125,
+              "n": 20,
+              "value": 0.6616666666666666
+            },
+            "recall@5": {
+              "high": 0.6791666666666667,
+              "low": 0.37083333333333335,
+              "n": 20,
+              "value": 0.525
+            },
+            "recall@50": {
+              "high": 1.0,
+              "low": 0.825,
+              "n": 20,
+              "value": 0.925
+            }
+          },
+          "policy_list": "sparse",
+          "queries": "all",
+          "row": "sparse",
+          "use_boost": false,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.021340432724814066,
+              "losses": 2,
+              "low": -0.08055555555555556,
+              "mean_diff": -0.023357561415370747,
+              "mean_reference": 0.44908963585434175,
+              "mean_row": 0.425732074438971,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 15,
+              "verdict": "no detectable difference",
+              "wins": 3
+            },
+            "recall@10": {
+              "high": -0.016666666666666666,
+              "losses": 4,
+              "low": -0.14333333333333334,
+              "mean_diff": -0.07166666666666667,
+              "mean_reference": 0.7333333333333333,
+              "mean_row": 0.6616666666666666,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "A better",
+              "ties": 16,
+              "verdict": "worse",
+              "wins": 0
+            }
+          }
+        },
+        {
+          "case_list": "bm25",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.2,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.034482758620689655,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.2857142857142857,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.25,
+              "recall@5": 0.25,
+              "recall@50": 0.25
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.6666666666666666,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.75,
+              "recall@50": 0.75
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 0.8,
+              "recall@5": 0.6,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.2,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.6,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.030303030303030304,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            }
+          ],
+          "is_reranked": false,
+          "latency_ms": {
+            "n": 80,
+            "note": null,
+            "p50_ms": 259.1,
+            "p95_ms": 273.71999999999997
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.5307142857142857,
+              "low": 0.44994047619047617,
+              "n": 20,
+              "value": 0.4911309523809524
+            },
+            "evidence_recall@5": {
+              "high": 0.85,
+              "low": 0.7382738095238095,
+              "n": 20,
+              "value": 0.7967261904761905
+            },
+            "mrr": {
+              "high": 0.5283908045977012,
+              "low": 0.3533542319749216,
+              "n": 20,
+              "value": 0.4399059561128527
+            },
+            "recall@10": {
+              "high": 0.8166666666666667,
+              "low": 0.5275000000000001,
+              "n": 20,
+              "value": 0.6733333333333333
+            },
+            "recall@5": {
+              "high": 0.7108333333333333,
+              "low": 0.4333333333333333,
+              "n": 20,
+              "value": 0.5683333333333334
+            },
+            "recall@50": {
+              "high": 1.0,
+              "low": 0.8625,
+              "n": 20,
+              "value": 0.95
+            }
+          },
+          "policy_list": "bm25",
+          "queries": "all",
+          "row": "bm25",
+          "use_boost": false,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.021958874458874462,
+              "losses": 3,
+              "low": -0.04699290060851927,
+              "mean_diff": -0.00918367974148907,
+              "mean_reference": 0.44908963585434175,
+              "mean_row": 0.4399059561128527,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 15,
+              "verdict": "no detectable difference",
+              "wins": 2
+            },
+            "recall@10": {
+              "high": 0.016666666666666666,
+              "losses": 4,
+              "low": -0.145,
+              "mean_diff": -0.06,
+              "mean_reference": 0.7333333333333333,
+              "mean_row": 0.6733333333333333,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 15,
+              "verdict": "no detectable difference",
+              "wins": 1
+            }
+          }
+        },
+        {
+          "case_list": "fused",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.6666666666666666,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.25,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.3333333333333333,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.029411764705882353,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.2857142857142857,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.25,
+              "recall@5": 0.25,
+              "recall@50": 0.25
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.75,
+              "recall@50": 0.75
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 0.8,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.6,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.03571428571428571,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            }
+          ],
+          "is_reranked": false,
+          "latency_ms": {
+            "n": 80,
+            "note": null,
+            "p50_ms": 296.0,
+            "p95_ms": 563.26
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.5242857142857142,
+              "low": 0.4400595238095238,
+              "n": 20,
+              "value": 0.482797619047619
+            },
+            "evidence_recall@5": {
+              "high": 0.8366666666666667,
+              "low": 0.722202380952381,
+              "n": 20,
+              "value": 0.7800595238095238
+            },
+            "mrr": {
+              "high": 0.5333333333333333,
+              "low": 0.3627450980392157,
+              "n": 20,
+              "value": 0.44908963585434175
+            },
+            "recall@10": {
+              "high": 0.875,
+              "low": 0.5791666666666667,
+              "n": 20,
+              "value": 0.7333333333333333
+            },
+            "recall@5": {
+              "high": 0.7833333333333333,
+              "low": 0.4958333333333333,
+              "n": 20,
+              "value": 0.6366666666666666
+            },
+            "recall@50": {
+              "high": 1.0,
+              "low": 0.8625,
+              "n": 20,
+              "value": 0.95
+            }
+          },
+          "policy_list": "fused",
+          "queries": "all",
+          "row": "rrf",
+          "use_boost": false,
+          "vs_rrf": null
+        },
+        {
+          "case_list": "reranked",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.6666666666666666,
+              "recall@50": null
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.25,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": null
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.5714285714285714,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 1.0,
+              "recall@10": 0.5,
+              "recall@5": 0.25,
+              "recall@50": null
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": null
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.2857142857142857,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.25,
+              "recall@5": 0.25,
+              "recall@50": null
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.6,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 0.6666666666666666,
+              "recall@50": null
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.8,
+              "recall@5": 0.4,
+              "recall@50": null
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.25,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.6,
+              "recall@50": null
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            }
+          ],
+          "is_reranked": true,
+          "latency_ms": {
+            "n": 60,
+            "note": null,
+            "p50_ms": 910.55,
+            "p95_ms": 1218.05
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.5232738095238095,
+              "low": 0.43827380952380957,
+              "n": 20,
+              "value": 0.482797619047619
+            },
+            "evidence_recall@5": {
+              "high": 0.8235714285714286,
+              "low": 0.6967261904761906,
+              "n": 20,
+              "value": 0.7629166666666667
+            },
+            "mrr": {
+              "high": 0.675,
+              "low": 0.425,
+              "n": 20,
+              "value": 0.55
+            },
+            "recall@10": {
+              "high": 0.8375,
+              "low": 0.5416666666666667,
+              "n": 20,
+              "value": 0.6941666666666666
+            },
+            "recall@5": {
+              "high": 0.7525000000000001,
+              "low": 0.45166666666666666,
+              "n": 20,
+              "value": 0.6
+            },
+            "recall@50": null
+          },
+          "policy_list": "reranked",
+          "queries": "all",
+          "row": "rrf-rerank",
+          "use_boost": false,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.21666666666666665,
+              "losses": 4,
+              "low": -0.01722689075630252,
+              "mean_diff": 0.10091036414565827,
+              "mean_reference": 0.44908963585434175,
+              "mean_row": 0.55,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 9,
+              "verdict": "no detectable difference",
+              "wins": 7
+            },
+            "recall@10": {
+              "high": 0.0,
+              "losses": 3,
+              "low": -0.08666666666666666,
+              "mean_diff": -0.03916666666666666,
+              "mean_reference": 0.7333333333333333,
+              "mean_row": 0.6941666666666666,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 17,
+              "verdict": "no detectable difference",
+              "wins": 0
+            }
+          }
+        },
+        {
+          "case_list": "fused",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.6666666666666666,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.25,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.3333333333333333,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.02857142857142857,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.2857142857142857,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.25,
+              "recall@5": 0.25,
+              "recall@50": 0.25
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.75,
+              "recall@5": 0.75,
+              "recall@50": 0.75
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 0.8,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.6,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.03571428571428571,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            }
+          ],
+          "is_reranked": false,
+          "latency_ms": {
+            "n": 80,
+            "note": null,
+            "p50_ms": 300.0,
+            "p95_ms": 536.345
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.5242857142857142,
+              "low": 0.4400595238095238,
+              "n": 20,
+              "value": 0.482797619047619
+            },
+            "evidence_recall@5": {
+              "high": 0.8366666666666667,
+              "low": 0.722202380952381,
+              "n": 20,
+              "value": 0.7800595238095238
+            },
+            "mrr": {
+              "high": 0.5333333333333333,
+              "low": 0.3626190476190476,
+              "n": 20,
+              "value": 0.44904761904761903
+            },
+            "recall@10": {
+              "high": 0.875,
+              "low": 0.5791666666666667,
+              "n": 20,
+              "value": 0.7333333333333333
+            },
+            "recall@5": {
+              "high": 0.7541666666666667,
+              "low": 0.4691666666666666,
+              "n": 20,
+              "value": 0.6116666666666666
+            },
+            "recall@50": {
+              "high": 1.0,
+              "low": 0.8625,
+              "n": 20,
+              "value": 0.95
+            }
+          },
+          "policy_list": "fused",
+          "queries": "all",
+          "row": "rrf-boost",
+          "use_boost": true,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.0,
+              "losses": 1,
+              "low": -0.0001260504201680673,
+              "mean_diff": -4.20168067226891e-05,
+              "mean_reference": 0.44908963585434175,
+              "mean_row": 0.44904761904761903,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 19,
+              "verdict": "no detectable difference",
+              "wins": 0
+            },
+            "recall@10": {
+              "high": 0.0,
+              "losses": 0,
+              "low": 0.0,
+              "mean_diff": 0.0,
+              "mean_reference": 0.7333333333333333,
+              "mean_row": 0.7333333333333333,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 20,
+              "verdict": "no detectable difference",
+              "wins": 0
+            }
+          }
+        },
+        {
+          "case_list": "reranked",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 0.6666666666666666,
+              "recall@5": 0.6666666666666666,
+              "recall@50": null
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.25,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": null
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.5714285714285714,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 1.0,
+              "recall@10": 0.5,
+              "recall@5": 0.25,
+              "recall@50": null
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.3333333333333333,
+              "recall@50": null
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.2857142857142857,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.5,
+              "recall@10": 0.25,
+              "recall@5": 0.25,
+              "recall@50": null
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.6,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 1.0,
+              "recall@10": 0.8,
+              "recall@5": 0.6,
+              "recall@50": null
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.25,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 0.6,
+              "recall@50": null
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            }
+          ],
+          "is_reranked": true,
+          "latency_ms": {
+            "n": 60,
+            "note": null,
+            "p50_ms": 954.35,
+            "p95_ms": 1305.165
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.5232738095238095,
+              "low": 0.43827380952380957,
+              "n": 20,
+              "value": 0.482797619047619
+            },
+            "evidence_recall@5": {
+              "high": 0.8235714285714286,
+              "low": 0.6967261904761906,
+              "n": 20,
+              "value": 0.7629166666666667
+            },
+            "mrr": {
+              "high": 0.7125,
+              "low": 0.4375,
+              "n": 20,
+              "value": 0.575
+            },
+            "recall@10": {
+              "high": 0.8375,
+              "low": 0.5416666666666667,
+              "n": 20,
+              "value": 0.6941666666666666
+            },
+            "recall@5": {
+              "high": 0.7758333333333333,
+              "low": 0.4758333333333333,
+              "n": 20,
+              "value": 0.6266666666666667
+            },
+            "recall@50": null
+          },
+          "policy_list": "reranked",
+          "queries": "all",
+          "row": "rrf-boost-rerank",
+          "use_boost": true,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.22916666666666666,
+              "losses": 3,
+              "low": 0.027976190476190477,
+              "mean_diff": 0.12591036414565826,
+              "mean_reference": 0.44908963585434175,
+              "mean_row": 0.575,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "B better",
+              "ties": 10,
+              "verdict": "better",
+              "wins": 7
+            },
+            "recall@10": {
+              "high": 0.0,
+              "losses": 3,
+              "low": -0.08666666666666666,
+              "mean_diff": -0.03916666666666666,
+              "mean_reference": 0.7333333333333333,
+              "mean_row": 0.6941666666666666,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 17,
+              "verdict": "no detectable difference",
+              "wins": 0
+            }
+          }
+        },
+        {
+          "case_list": "fused",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.6,
+              "mrr": 0.041666666666666664,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.06666666666666667,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.6666666666666666
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.1111111111111111,
+              "recall@10": 0.5,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.25,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 0.2,
+              "recall@10": 0.25,
+              "recall@5": 0.25,
+              "recall@50": 0.75
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.125,
+              "recall@10": 0.5,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.09090909090909091,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.125,
+              "recall@10": 1.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.047619047619047616,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.14285714285714285,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.3333333333333333,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": 1.0
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.25,
+              "recall@5": 0.25,
+              "recall@50": 0.25
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 1.0,
+              "recall@10": 0.4,
+              "recall@5": 0.4,
+              "recall@50": 0.6
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.2,
+              "recall@5": 0.2,
+              "recall@50": 0.4
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": 0.0
+            }
+          ],
+          "is_reranked": false,
+          "latency_ms": {
+            "n": 20,
+            "note": null,
+            "p50_ms": 513.4,
+            "p95_ms": 672.41
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.48880952380952375,
+              "low": 0.39714285714285713,
+              "n": 20,
+              "value": 0.4456547619047619
+            },
+            "evidence_recall@5": {
+              "high": 0.8300000000000001,
+              "low": 0.7056547619047618,
+              "n": 20,
+              "value": 0.7700595238095238
+            },
+            "mrr": {
+              "high": 0.2684722222222222,
+              "low": 0.06789862914862914,
+              "n": 20,
+              "value": 0.15289862914862914
+            },
+            "recall@10": {
+              "high": 0.375,
+              "low": 0.1,
+              "n": 20,
+              "value": 0.22999999999999998
+            },
+            "recall@5": {
+              "high": 0.2525,
+              "low": 0.0325,
+              "n": 20,
+              "value": 0.13
+            },
+            "recall@50": {
+              "high": 0.7008333333333333,
+              "low": 0.32333333333333336,
+              "n": 20,
+              "value": 0.5166666666666667
+            }
+          },
+          "policy_list": "fused",
+          "queries": "complaint",
+          "row": "complaint-rrf",
+          "use_boost": false,
+          "vs_rrf": {
+            "mrr": {
+              "high": -0.21994514472455648,
+              "losses": 18,
+              "low": -0.36770074696545285,
+              "mean_diff": -0.2961910067057126,
+              "mean_reference": 0.44908963585434175,
+              "mean_row": 0.15289862914862914,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "A better",
+              "ties": 1,
+              "verdict": "worse",
+              "wins": 1
+            },
+            "recall@10": {
+              "high": -0.35416666666666663,
+              "losses": 16,
+              "low": -0.6533333333333333,
+              "mean_diff": -0.5033333333333333,
+              "mean_reference": 0.7333333333333333,
+              "mean_row": 0.22999999999999998,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "A better",
+              "ties": 4,
+              "verdict": "worse",
+              "wins": 0
+            }
+          }
+        },
+        {
+          "case_list": "reranked",
+          "cases": [
+            {
+              "case_id": "C001",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.6,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C002",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.125,
+              "recall@10": 0.3333333333333333,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C005",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C006",
+              "evidence_recall@3": 0.42857142857142855,
+              "evidence_recall@5": 0.7142857142857143,
+              "mrr": 0.5,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C008",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C009",
+              "evidence_recall@3": 0.375,
+              "evidence_recall@5": 0.625,
+              "mrr": 1.0,
+              "recall@10": 0.75,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C010",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 0.5,
+              "recall@5": 0.5,
+              "recall@50": null
+            },
+            {
+              "case_id": "C012",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C013",
+              "evidence_recall@3": 0.5,
+              "evidence_recall@5": 0.8333333333333334,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C014",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C017",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C018",
+              "evidence_recall@3": 0.14285714285714285,
+              "evidence_recall@5": 0.42857142857142855,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C019",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.6,
+              "mrr": 1.0,
+              "recall@10": 1.0,
+              "recall@5": 1.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C020",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C022",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.5,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C023",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.5,
+              "mrr": 0.3333333333333333,
+              "recall@10": 0.4,
+              "recall@5": 0.4,
+              "recall@50": null
+            },
+            {
+              "case_id": "C025",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C026",
+              "evidence_recall@3": 0.4,
+              "evidence_recall@5": 0.8,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            },
+            {
+              "case_id": "C029",
+              "evidence_recall@3": 0.3333333333333333,
+              "evidence_recall@5": 0.6666666666666666,
+              "mrr": 0.5,
+              "recall@10": 0.2,
+              "recall@5": 0.2,
+              "recall@50": null
+            },
+            {
+              "case_id": "C030",
+              "evidence_recall@3": 0.6,
+              "evidence_recall@5": 1.0,
+              "mrr": 0.0,
+              "recall@10": 0.0,
+              "recall@5": 0.0,
+              "recall@50": null
+            }
+          ],
+          "is_reranked": true,
+          "latency_ms": {
+            "n": 0,
+            "note": "n/a (cached)",
+            "p50_ms": null,
+            "p95_ms": null
+          },
+          "metrics": {
+            "evidence_recall@3": {
+              "high": 0.47541666666666665,
+              "low": 0.3815476190476191,
+              "n": 20,
+              "value": 0.4289880952380952
+            },
+            "evidence_recall@5": {
+              "high": 0.7983333333333333,
+              "low": 0.6642857142857144,
+              "n": 20,
+              "value": 0.7333928571428572
+            },
+            "mrr": {
+              "high": 0.5125,
+              "low": 0.14375,
+              "n": 20,
+              "value": 0.32291666666666663
+            },
+            "recall@10": {
+              "high": 0.45666666666666667,
+              "low": 0.12166666666666667,
+              "n": 20,
+              "value": 0.2841666666666667
+            },
+            "recall@5": {
+              "high": 0.425,
+              "low": 0.1,
+              "n": 20,
+              "value": 0.255
+            },
+            "recall@50": null
+          },
+          "policy_list": "reranked",
+          "queries": "complaint",
+          "row": "complaint-rrf-rerank",
+          "use_boost": false,
+          "vs_rrf": {
+            "mrr": {
+              "high": 0.05446428571428571,
+              "losses": 13,
+              "low": -0.30178571428571427,
+              "mean_diff": -0.12617296918767507,
+              "mean_reference": 0.44908963585434175,
+              "mean_row": 0.32291666666666663,
+              "metric": "mrr",
+              "n": 20,
+              "raw_verdict": "no detectable difference",
+              "ties": 2,
+              "verdict": "no detectable difference",
+              "wins": 5
+            },
+            "recall@10": {
+              "high": -0.2783333333333333,
+              "losses": 14,
+              "low": -0.62,
+              "mean_diff": -0.4491666666666666,
+              "mean_reference": 0.7333333333333333,
+              "mean_row": 0.2841666666666667,
+              "metric": "recall@10",
+              "n": 20,
+              "raw_verdict": "A better",
+              "ties": 5,
+              "verdict": "worse",
+              "wins": 1
+            }
+          }
+        }
+      ],
+      "stem": "dev.sol"
+    }
+  ]
+}
