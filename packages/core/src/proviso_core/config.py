@@ -55,6 +55,21 @@ class Settings(BaseSettings):
 
     policies_dir: Path = Path("data/policies")
 
+    # Agent models (OpenRouter IDs). The fallback is used only on provider outages, never on bad output.
+    agent_model: str = "anthropic/claude-sonnet-5.5"
+    agent_fallback_model: str = "openai/gpt-6.2-sol"
+    grader_model: str = "anthropic/claude-haiku-5.5"
+    # Hard cap on LangGraph super-steps per run (the library default is far too high to act as a guard).
+    agent_recursion_limit: int = Field(default=50, gt=0)
+    # Wall-clock budget per run; issues still open at the deadline are flagged, not failed.
+    agent_deadline_s: float = Field(default=300, gt=0)
+    # Cases at or under this many tokens are loaded whole; larger cases are searched per issue.
+    agent_max_case_tokens: int = Field(default=25_000, gt=0)
+    # Token budget for the case digest that stands in for the full case in search mode.
+    agent_digest_tokens: int = Field(default=8_000, gt=0)
+    # Query rewrites allowed per issue when the graded evidence is insufficient.
+    agent_max_rewrites: int = Field(default=1, ge=0, le=3)
+
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     log_redaction: bool = True
 

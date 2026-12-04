@@ -1,15 +1,16 @@
 """Scoped Pinecone retrieval for policy wordings and case documents.
 
-Every read from the Pinecone document index goes through ``search_policy`` or
-``search_case`` here so the two scoping rules cannot be bypassed:
+Every read from the Pinecone document index goes through ``search_policy``,
+``search_case``, ``hybrid_search_policy``, ``hybrid_search_case`` or
+``load_case_chunks`` here so the two scoping rules cannot be bypassed:
 
 1. **Policy wording version scoping:** ``search_policy`` checks the policy
    manifest for the wording in force on ``policy_start_date`` before touching
    Pinecone. If no wording was in force on that date it returns
    :class:`NoWordingInForce` without issuing a search; otherwise it queries
    :data:`POLICY_NAMESPACE` with :func:`in_force_filter`.
-2. **Per-case isolation:** ``search_case`` requires a keyword-only ``case_id``
-   with no default and queries only that case's namespace
+2. **Per-case isolation:** ``search_case`` and ``load_case_chunks`` require a
+   keyword-only ``case_id`` with no default and read only that case's namespace
    (``case-{case_id}``).
 
 Query text is forwarded verbatim without stripping, lowercasing or rewriting so
@@ -55,6 +56,7 @@ IDENTIFIER_BM25_WEIGHT: Final = 2.0
 ALL_SIGNALS: Final[tuple[Signal, ...]] = ("dense", "sparse", "bm25")
 SEARCH_TIMEOUT_S: Final = 30.0
 MANIFEST_FILE: Final = "manifest.json"
+CASE_FETCH_PAGE_SIZE: Final = 100
 _MAX_FETCH_PAGES: Final = 20
 
 # Documented regex fragments for identifier_terms(), ordered most-specific first
@@ -270,6 +272,14 @@ class Reranking(Protocol):
         *,
         top_n: int,
     ) -> RerankResult: ...
+
+
+class CaseIsolationError(RuntimeError):
+    """Raised when a fetched chunk's ``case_id`` metadata differs from the requested case."""
+
+
+class CaseLoadIncompleteError(RuntimeError):
+    """Raised when case pagination reaches the page cap and may be partial."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -551,6 +561,77 @@ def search_case(
         include_fields=CASE_INCLUDE_FIELDS,
         filter_=None,
     )
+
+
+def load_case_chunks(*, index: SearchIndex, case_id: str) -> list[Hit]:
+    """Load every chunk of a single case in reading order.
+
+    Used when a case file fits under the whole-case token cap so the agent sees
+    every chunk instead of relying on top-k search. Isolation is enforced both
+    by scoping the fetch to ``case-{case_id}`` with a ``case_id`` filter and by
+    verifying every returned chunk's ``case_id`` metadata in memory.
+
+    Args:
+        index: Pinecone index handle (or test fake).
+        case_id: Case identifier, such as ``"C018"`` (keyword-only, required).
+
+    Returns:
+        Deduplicated :class:`Hit` objects sorted in reading order
+        ``(doc_id, page_start, part or 0, id)`` with ``rank`` ``1..n``.
+        ``score`` is ``0.0`` (from :func:`_to_hit`) because filtered fetches
+        have no relevance score. Returns ``[]`` if the case has no chunks.
+
+    Raises:
+        ValueError: If ``case_id`` is invalid.
+        CaseLoadIncompleteError: If pagination hits :data:`_MAX_FETCH_PAGES`
+            with a next-page token still present.
+        CaseIsolationError: If any fetched chunk's ``case_id`` metadata does
+            not match ``case_id``.
+    """
+    namespace = case_namespace(case_id)
+    started = time.perf_counter()
+    docs, truncated = _fetch_all_pages(
+        index=index,
+        namespace=namespace,
+        filter_={"case_id": {"$eq": case_id}},
+        include_fields=CASE_INCLUDE_FIELDS,
+        limit=CASE_FETCH_PAGE_SIZE,
+    )
+    if truncated:
+        raise CaseLoadIncompleteError(
+            f"case {case_id!r} exceeded fetch page cap ({_MAX_FETCH_PAGES} pages, "
+            f"{len(docs)} chunks fetched)"
+        )
+
+    by_id: dict[str, Hit] = {}
+    for doc in docs:
+        hit = _to_hit(doc, rank=1)
+        actual_case_id = hit.metadata.get("case_id")
+        if actual_case_id != case_id:
+            raise CaseIsolationError(
+                f"chunk {hit.id!r} has case_id {actual_case_id!r}, expected {case_id!r}"
+            )
+        by_id.setdefault(hit.id, hit)
+
+    ordered = sorted(
+        by_id.values(),
+        key=lambda hit: (
+            hit.doc_id or "",
+            hit.page_start if hit.page_start is not None else 0,
+            hit.part or 0,
+            hit.id,
+        ),
+    )
+    hits = [replace(hit, rank=rank) for rank, hit in enumerate(ordered, start=1)]
+    elapsed_ms = (time.perf_counter() - started) * 1000.0
+    logger.debug(
+        "load case chunks namespace=%s case_id=%s chunks=%d elapsed_ms=%.1f",
+        namespace,
+        case_id,
+        len(hits),
+        elapsed_ms,
+    )
+    return hits
 
 
 def hybrid_search_policy(
@@ -898,7 +979,19 @@ def _expand_policy_parents(
                 version_filter,
             ]
         }
-        docs = _fetch_all_pages(index=index, parent_filter=parent_filter)
+        docs, truncated = _fetch_all_pages(
+            index=index,
+            namespace=POLICY_NAMESPACE,
+            filter_=parent_filter,
+            include_fields=POLICY_INCLUDE_FIELDS,
+        )
+        if truncated:
+            logger.warning(
+                "parent fetch stopped at the page cap; parent chunks may be incomplete "
+                "pages=%d documents=%d",
+                _MAX_FETCH_PAGES,
+                len(docs),
+            )
         if not docs:
             continue
         raw_hits = [_to_hit(doc, rank=1) for doc in docs]
@@ -912,17 +1005,22 @@ def _expand_policy_parents(
 def _fetch_all_pages(
     *,
     index: SearchIndex,
-    parent_filter: Mapping[str, Any],
-) -> list[_SearchMatch]:
+    namespace: str,
+    filter_: Mapping[str, Any] | None,
+    include_fields: Sequence[str],
+    limit: int | None = None,
+) -> tuple[list[_SearchMatch], bool]:
     docs: list[_SearchMatch] = []
     pagination_token: str | None = None
     seen_tokens: set[str] = set()
+    truncated = False
     for _ in range(_MAX_FETCH_PAGES):
         response = index.documents.fetch(
-            namespace=POLICY_NAMESPACE,
-            filter=parent_filter,
-            include_fields=POLICY_INCLUDE_FIELDS,
+            namespace=namespace,
+            filter=filter_,
+            include_fields=include_fields,
             pagination_token=pagination_token,
+            limit=limit,
             timeout=SEARCH_TIMEOUT_S,
         )
         docs.extend(response.documents.values())
@@ -934,13 +1032,8 @@ def _fetch_all_pages(
         seen_tokens.add(next_token)
         pagination_token = next_token
     else:
-        logger.warning(
-            "parent fetch stopped at the page cap; parent chunks may be incomplete "
-            "pages=%d documents=%d",
-            _MAX_FETCH_PAGES,
-            len(docs),
-        )
-    return docs
+        truncated = True
+    return docs, truncated
 
 
 def _validate_query_and_args(query: str, signal: Signal, top_k: int) -> None:
