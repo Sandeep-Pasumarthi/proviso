@@ -21,8 +21,9 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import logging
+import re
 from collections import defaultdict
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import replace
 from typing import Final, Literal, TypedDict
 
@@ -33,6 +34,7 @@ from pydantic import BaseModel, ConfigDict
 from proviso_core.agent.config import PROMPTS
 from proviso_core.agent.deps import AgentContext
 from proviso_core.agent.facts import ExtractedFacts, to_case_facts
+from proviso_core.agent.grounding import get_wording_catalogue, strip_identifiers
 from proviso_core.agent.prompts import load_prompt
 from proviso_core.agent.state import (
     CaseChunk,
@@ -68,6 +70,8 @@ MOTOR_SOP_FILE: Final = "motor-claims.md"
 
 MAX_ISSUES: Final = 5
 MAX_QUERIES_PER_LIST: Final = 3
+_MIN_STRIPPED_WORDS: Final = 2
+_WORD_RUN_RE: Final = re.compile(r"\w+")
 
 ComplaintType = Literal[
     "rejection",
@@ -378,6 +382,11 @@ def _build_source_text(chunks: Sequence[CaseChunk], facts: CaseFacts) -> str:
     return "\n".join(parts)
 
 
+def _never_grounded(_term: str) -> bool:
+    """Default grounding predicate when no policy wording catalogue is supplied."""
+    return False
+
+
 def _filter_queries(
     raw_queries: Sequence[str],
     *,
@@ -385,20 +394,34 @@ def _filter_queries(
     list_kind: Literal["policy", "case"],
     source_text: str,
     flags: set[str],
+    is_policy_grounded: Callable[[str], bool],
 ) -> tuple[str, ...]:
-    """Strip, cap and identifier-guard one query list for an issue."""
-    cleaned = [query.strip() for query in raw_queries if query.strip()]
-    if len(cleaned) > MAX_QUERIES_PER_LIST:
-        cleaned = cleaned[:MAX_QUERIES_PER_LIST]
-        flags.add(f"plan:{list_kind}_queries_truncated:{issue_id}")
-
+    """Guard identifiers, strip unverified terms, deduplicate and cap one query list."""
     kept: list[str] = []
-    for query in cleaned:
-        identifiers = identifier_terms(query)
-        if any(term not in source_text for term in identifiers):
-            flags.add(f"plan:invented_identifier:{issue_id}")
+    seen: set[str] = set()
+    for raw_query in raw_queries:
+        query = raw_query.strip()
+        if not query:
             continue
-        kept.append(query)
+        terms = identifier_terms(query)
+        unverified = [
+            term
+            for term in terms
+            if term not in source_text
+            and not (list_kind == "policy" and is_policy_grounded(term))
+        ]
+        if unverified:
+            flags.add(f"plan:invented_identifier:{issue_id}")
+            query = strip_identifiers(query, unverified)
+            if len(_WORD_RUN_RE.findall(query)) < _MIN_STRIPPED_WORDS:
+                continue
+        if query not in seen:
+            seen.add(query)
+            kept.append(query)
+
+    if len(kept) > MAX_QUERIES_PER_LIST:
+        kept = kept[:MAX_QUERIES_PER_LIST]
+        flags.add(f"plan:{list_kind}_queries_truncated:{issue_id}")
     return tuple(kept)
 
 
@@ -407,16 +430,21 @@ def validate_plan(
     case_mode: CaseMode,
     chunk_ids: Collection[str],
     source_text: str,
+    *,
+    is_policy_grounded: Callable[[str], bool] = _never_grounded,
 ) -> tuple[list[Issue], list[str]]:
     """Validate and normalise a model-proposed :class:`IssuePlan` in code.
 
     Enforces:
     - At most :data:`MAX_ISSUES` issues (extra dropped with ``"plan:truncated"``).
     - Issue IDs ``I1..In`` in order; zero surviving issues adds ``"plan:no_issues"``.
-    - Stripped, non-empty queries, at most :data:`MAX_QUERIES_PER_LIST` per list.
-    - Identifier guard: any query containing an identifier from
-      :func:`identifier_terms` that does not appear verbatim in ``source_text``
-      is dropped and flagged ``"plan:invented_identifier:{issue_id}"``.
+    - Identifier guard: any identifier from :func:`identifier_terms` that does
+      not appear verbatim in ``source_text`` (or, for policy queries only, pass
+      ``is_policy_grounded``) is stripped with :func:`strip_identifiers` and
+      flagged ``"plan:invented_identifier:{issue_id}"``. A stripped query with
+      fewer than :data:`_MIN_STRIPPED_WORDS` words remaining is dropped.
+    - Surviving queries are deduplicated preserving order, then capped at
+      :data:`MAX_QUERIES_PER_LIST` per list.
     - Any issue left with no policy query is dropped and flagged.
     - Whole mode forces ``case_queries=()`` and drops unknown ``case_refs``
       (flagged). Search mode forces ``case_refs=()`` and flags an issue with no
@@ -427,6 +455,9 @@ def validate_plan(
         case_mode: Active case mode (``"whole"`` or ``"search"``).
         chunk_ids: Valid case chunk IDs currently loaded in state.
         source_text: All loaded case chunk text plus verified fact values.
+        is_policy_grounded: Predicate returning ``True`` when an identifier is
+            grounded in the case's governing policy wording(s). Consulted for
+            policy queries only; case queries always require ``source_text``.
 
     Returns:
         A ``(issues, flags)`` pair with validated :class:`Issue` objects and
@@ -449,6 +480,7 @@ def validate_plan(
             list_kind="policy",
             source_text=source_text,
             flags=flags,
+            is_policy_grounded=is_policy_grounded,
         )
         if not policy_queries:
             flags.add(f"plan:no_policy_query:{issue_id}")
@@ -478,6 +510,7 @@ def validate_plan(
                 list_kind="case",
                 source_text=source_text,
                 flags=flags,
+                is_policy_grounded=is_policy_grounded,
             )
             if not case_queries:
                 flags.add(f"plan:no_case_query:{issue_id}")
@@ -695,7 +728,15 @@ async def plan_issues(
 
     chunk_ids = {chunk.id for chunk in chunks}
     source_text = _build_source_text(chunks, facts)
-    issues, flags = validate_plan(plan, case_mode, chunk_ids, source_text)
+    catalogue = get_wording_catalogue(context.settings.policies_dir)
+    wordings = facts.policy.wordings
+    issues, flags = validate_plan(
+        plan,
+        case_mode,
+        chunk_ids,
+        source_text,
+        is_policy_grounded=lambda term: catalogue.is_grounded(term, wordings),
+    )
 
     logger.info(
         "issues planned",

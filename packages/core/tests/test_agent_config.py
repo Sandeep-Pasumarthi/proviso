@@ -91,7 +91,7 @@ def test_all_registered_prompts_load_with_stable_sha256() -> None:
 
     prompts_dir = Path(prompts_pkg.__file__).parent
     for key, ref in PROMPTS.items():
-        assert ref == PromptRef(name=key, version=1)
+        assert ref.name == key and ref.version >= 1
         loaded_first = load_prompt(ref)
         loaded_second = load_prompt(ref)
 

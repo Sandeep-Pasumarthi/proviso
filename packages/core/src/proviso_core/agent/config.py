@@ -70,7 +70,7 @@ PROMPTS: Final[Mapping[str, PromptRef]] = MappingProxyType(
     {
         "extract_facts": PromptRef(name="extract_facts", version=1),
         "plan_issues": PromptRef(name="plan_issues", version=1),
-        "grade_evidence": PromptRef(name="grade_evidence", version=1),
+        "grade_evidence": PromptRef(name="grade_evidence", version=3),
         "rewrite_queries": PromptRef(name="rewrite_queries", version=1),
     }
 )

@@ -11,8 +11,10 @@ Targets LangGraph 1.2's ``Runtime[AgentContext]`` injection for ``Send`` targets
 from __future__ import annotations
 
 import asyncio
+import functools
 import logging
-from collections.abc import Sequence
+import re
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Final, TypedDict
 
@@ -22,11 +24,13 @@ from pydantic import BaseModel, ConfigDict
 
 from proviso_core.agent.config import PROMPTS
 from proviso_core.agent.deps import AgentContext
+from proviso_core.agent.grounding import get_wording_catalogue, strip_identifiers
 from proviso_core.agent.prompts import load_prompt
 from proviso_core.agent.state import (
     CaseMode,
     EvidenceItem,
     EvidenceSource,
+    GoverningWording,
     Grade,
     IssueOutcome,
     IssueStatus,
@@ -46,6 +50,8 @@ logger = logging.getLogger(__name__)
 TOP_K_PER_QUERY: Final = 8
 MAX_GRADE_CHUNKS: Final = 16
 MAX_QUERIES_PER_SOURCE: Final = 3
+_MIN_STRIPPED_WORDS: Final = 2
+_WORD_RUN_RE: Final = re.compile(r"\w+")
 _MS_PER_SECOND: Final = 1_000.0
 _CLOSING_CHUNK_TAG: Final = "</chunk>"
 _ESCAPED_CLOSING_CHUNK_TAG: Final = "</chunk_>"
@@ -198,28 +204,40 @@ def _clean_queries(queries: Sequence[str], *, limit: int) -> list[str]:
     return cleaned
 
 
+def _never_grounded(_term: str) -> bool:
+    """Default grounding predicate when no policy wording catalogue is supplied."""
+    return False
+
+
 def guard_rewrite(
     original: Sequence[str],
     issue_title: str,
     rewritten: Sequence[str],
+    *,
+    is_grounded: Callable[[str], bool] = _never_grounded,
 ) -> tuple[list[str], list[str]]:
     """Enforce identifier preservation on LLM-rewritten search queries.
 
     Extracts literal identifiers with :func:`proviso_core.retrieval.identifier_terms`
     over ``original`` and ``issue_title``, then:
 
-    1. Strips, drops blanks and deduplicates ``rewritten``.
-    2. Drops any rewritten query containing an identifier not present in the originals
-       or title (invented identifier).
-    3. Caps surviving queries at :data:`MAX_QUERIES_PER_SOURCE`.
+    1. Strips and drops blank entries in ``rewritten``.
+    2. Allows identifiers present in the originals/title or grounded via
+       ``is_grounded``; strips any other identifier with :func:`strip_identifiers`
+       (recording :data:`NOTE_REWRITE_INVENTED`) and drops the query only if
+       fewer than :data:`_MIN_STRIPPED_WORDS` words remain.
+    3. Deduplicates preserving order and caps surviving queries at
+       :data:`MAX_QUERIES_PER_SOURCE`.
     4. Falls back to cleaned ``original`` queries if nothing survives.
-    5. Appends any missing original identifiers (space-joined) to the first surviving
-       query so identifiers are never silently dropped.
+    5. Appends any missing expected identifiers (``"; "``-joined) to the first query,
+       including after a fallback, so identifiers are never silently dropped.
 
     Args:
         original: Queries tried before this rewrite.
         issue_title: Disputed issue title providing allowed and expected identifiers.
         rewritten: Candidate rewritten queries returned by the model.
+        is_grounded: Optional predicate returning ``True`` for identifiers
+            grounded in the governing policy wording(s).
 
     Returns:
         ``(queries, notes)`` where ``queries`` are the guarded queries (at most
@@ -242,11 +260,20 @@ def guard_rewrite(
 
     for raw in rewritten:
         stripped = raw.strip()
-        if not stripped or stripped in seen_queries:
+        if not stripped:
             continue
         query_ids = identifier_terms(stripped)
-        if any(term.casefold() not in expected_cf for term in query_ids):
+        disallowed = [
+            term
+            for term in query_ids
+            if term.casefold() not in expected_cf and not is_grounded(term)
+        ]
+        if disallowed:
             invented_seen = True
+            stripped = strip_identifiers(stripped, disallowed)
+            if len(_WORD_RUN_RE.findall(stripped)) < _MIN_STRIPPED_WORDS:
+                continue
+        if stripped in seen_queries:
             continue
         seen_queries.add(stripped)
         kept.append(stripped)
@@ -258,7 +285,11 @@ def guard_rewrite(
 
     if not kept:
         notes.append(NOTE_REWRITE_FALLBACK)
-        return _clean_queries(original, limit=MAX_QUERIES_PER_SOURCE), notes
+        # The capped originals can still lack identifiers (from the title or a 4th+
+        # query), so the fallback goes through the same restoration step below.
+        kept = _clean_queries(original, limit=MAX_QUERIES_PER_SOURCE)
+        if not kept:
+            return kept, notes
 
     present_cf: set[str] = {
         term.casefold() for query in kept for term in identifier_terms(query)
@@ -267,7 +298,9 @@ def guard_rewrite(
         ident for ident in expected_ids if ident.casefold() not in present_cf
     ]
     if missing_ids:
-        kept[0] = f"{kept[0]} {' '.join(missing_ids)}"
+        # "; " keeps a restored bare clause ("4.1(ii)") from fusing with a trailing
+        # clause keyword ("exclusion 4.1(ii)") into a different identifier.
+        kept[0] = f"{kept[0]}; {'; '.join(missing_ids)}"
         notes.append(NOTE_REWRITE_RESTORED)
 
     return _clean_queries(kept, limit=MAX_QUERIES_PER_SOURCE), notes
@@ -300,14 +333,36 @@ def _select_candidates(
     return candidates, policy_count, case_count
 
 
+def format_wordings(wordings: Sequence[GoverningWording]) -> str:
+    """Name the governing wordings for a prompt, such as ``health v1 (base)``.
+
+    Args:
+        wordings: Wordings in force for the case, in order.
+
+    Returns:
+        ``"; "``-joined names, or ``"none selected"`` when there are none.
+    """
+    if not wordings:
+        return "none selected"
+    return "; ".join(f"{w.product} {w.version} ({w.kind})" for w in wordings)
+
+
 def _build_grade_messages(
     issue_title: str,
     candidates: Sequence[_PooledCandidate],
+    wordings: Sequence[GoverningWording] = (),
 ) -> list[BaseMessage]:
-    """Build system and user messages for one batch grading call."""
+    """Build system and user messages for one batch grading call.
+
+    The issue line comes first; the next names the wording in force (chosen in code
+    from the policy period start) so the grader never asks for another version.
+    """
     prompt = load_prompt(PROMPTS["grade_evidence"])
     rendered = render_chunks([(item.source, item.hit) for item in candidates])
-    user_text = f"Issue: {issue_title}\n\n{rendered}"
+    user_text = (
+        f"Issue: {issue_title}\n"
+        f"Policy wording in force: {format_wordings(wordings)}\n\n{rendered}"
+    )
     return [
         SystemMessage(content=prompt.text),
         HumanMessage(content=user_text),
@@ -644,7 +699,9 @@ async def investigate_issue(
             sufficient = False
             last_missing = NOTE_NO_RESULTS
         else:
-            grade_messages = _build_grade_messages(issue.title, candidates)
+            grade_messages = _build_grade_messages(
+                issue.title, candidates, policy.wordings
+            )
             grade_result = await context.models.structured(
                 "grader", GradeResult
             ).ainvoke(grade_messages)
@@ -759,10 +816,14 @@ async def investigate_issue(
 
         attempt_rewrite_notes: list[str] = []
         if policy_active:
+            catalogue = get_wording_catalogue(context.settings.policies_dir)
             current_policy_queries, policy_notes = guard_rewrite(
                 current_policy_queries,
                 issue.title,
                 rewrite_result.policy_queries,
+                is_grounded=functools.partial(
+                    catalogue.is_grounded, wordings=policy.wordings
+                ),
             )
             attempt_rewrite_notes.extend(policy_notes)
         else:

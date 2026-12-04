@@ -33,6 +33,7 @@ from proviso_core.agent.llm import (
     is_outage,
 )
 from proviso_core.config import Settings
+from proviso_core.usage import bind_run_id
 
 
 class _SampleOutput(BaseModel):
@@ -181,7 +182,10 @@ def test_valid_output_returned_sync_and_async_with_usage_logged(
     secret_prompt = "CONFIDENTIAL_CLAIMANT_NAME_9911"
 
     sync_result = runnable.invoke([HumanMessage(content=secret_prompt)])
-    async_result = asyncio.run(runnable.ainvoke([HumanMessage(content=secret_prompt)]))
+    with bind_run_id("run-llm-42"):
+        async_result = asyncio.run(
+            runnable.ainvoke([HumanMessage(content=secret_prompt)])
+        )
 
     assert sync_result == expected
     assert async_result == expected
@@ -205,6 +209,7 @@ def test_valid_output_returned_sync_and_async_with_usage_logged(
     first = usage_lines[0]
     assert set(first.keys()) == {
         "ts",
+        "run_id",
         "kind",
         "role",
         "model",
@@ -218,6 +223,8 @@ def test_valid_output_returned_sync_and_async_with_usage_logged(
         "latency_ms",
         "repair",
     }
+    assert first["run_id"] is None
+    assert usage_lines[1]["run_id"] == "run-llm-42"
     assert first["kind"] == "llm"
     assert first["role"] == "agent"
     assert first["model"] == "anthropic/claude-sonnet-5.5"

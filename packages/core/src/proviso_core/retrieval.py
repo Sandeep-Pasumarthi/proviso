@@ -61,10 +61,11 @@ _MAX_FETCH_PAGES: Final = 20
 
 # Documented regex fragments for identifier_terms(), ordered most-specific first
 # so compound references ("Clause 4.1(ii)") are captured whole without overlap.
-_CLAUSE_KEYWORDS: Final = (
+CLAUSE_KEYWORDS_PATTERN: Final = (
     r"(?:General\s+Exceptions?|Sub-clauses?|Sub-sections?|Clauses?|Sections?|"
     r"Conditions?|Exclusions?|Exceptions?|Notes?|Endorsements?|IMT\.?)"
 )
+_CLAUSE_KEYWORDS: Final = CLAUSE_KEYWORDS_PATTERN
 _CAPITALIZED_CLAUSE_KEYWORDS: Final = (
     r"(?:General\s+Exceptions?|GENERAL\s+EXCEPTIONS?|Sub-[Cc]lauses?|SUB-CLAUSES?|"
     r"Sub-[Ss]ections?|SUB-SECTIONS?|Clauses?|CLAUSES?|Sections?|SECTIONS?|"
@@ -117,6 +118,12 @@ _DATE_RE: Final = (
 )
 # 6. ICD-10 diagnosis codes: "S52.5", "E11.9".
 _ICD10_RE: Final = r"(?<![A-Za-z0-9])[A-Z]\d{2}\.[0-9A-Za-z]{1,4}(?![A-Za-z0-9])"
+
+_CLAUSE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
+    re.compile(_NAMED_CLAUSE_RE),
+    re.compile(_NAMED_CLAUSE_ROMAN_RE),
+    re.compile(_BARE_CLAUSE_RE),
+)
 
 _IDENTIFIER_PATTERN: Final = re.compile(
     "|".join(
@@ -387,6 +394,23 @@ def identifier_terms(query: str) -> list[str]:
     )
 
 
+def is_clause_reference(term: str) -> bool:
+    """Return whether ``term`` fully matches a policy clause reference pattern.
+
+    Returns ``True`` for named clause references (``Section 7.1``, ``clause 12``,
+    ``IMT 22``, ``Condition IV``, ``Exclusion (c)``) and bare multi-part clause
+    references (``4.1(ii)``, ``6.2.i``). Reference numbers, dates and ICD-10
+    codes return ``False``.
+
+    Args:
+        term: Candidate identifier substring, typically from :func:`identifier_terms`.
+
+    Returns:
+        ``True`` if ``term`` fully matches one of the clause patterns, else ``False``.
+    """
+    return any(pattern.fullmatch(term) is not None for pattern in _CLAUSE_PATTERNS)
+
+
 @dataclass(frozen=True, slots=True)
 class _VersionWindow:
     version: str
@@ -553,7 +577,7 @@ def search_case(
     """
     _validate_query_and_args(query, signal, top_k)
     namespace = case_namespace(case_id)
-    return _run_search(
+    hits = _run_search(
         index=index,
         namespace=namespace,
         query=query,
@@ -562,6 +586,14 @@ def search_case(
         include_fields=CASE_INCLUDE_FIELDS,
         filter_=None,
     )
+    # Defence in depth, as in load_case_chunks: the namespace already scopes the search.
+    for hit in hits:
+        actual = hit.metadata.get("case_id")
+        if actual != case_id:
+            raise CaseIsolationError(
+                f"chunk {hit.id!r} has case_id {actual!r}, expected {case_id!r}"
+            )
+    return hits
 
 
 def load_case_chunks(*, index: SearchIndex, case_id: str) -> list[Hit]:

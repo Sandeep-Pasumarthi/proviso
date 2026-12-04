@@ -261,8 +261,8 @@ def test_validate_plan_strips_caps_queries_and_enforces_identifier_guard() -> No
                 case_refs=["C001/C001-D01#0000"],
             ),
             PlannedIssue(
-                title="Issue whose only policy query invents a clause",
-                policy_queries=["Clause 77.7 non-existent"],
+                title="Issue whose only policy query invents a clause with too few words left",
+                policy_queries=["Clause 77.7 exclusion"],
                 case_queries=["discharge summary"],
                 case_refs=[],
             ),
@@ -283,9 +283,11 @@ def test_validate_plan_strips_caps_queries_and_enforces_identifier_guard() -> No
     assert issue.policy_queries == (
         "Clause 4.1(ii) pre-existing disease",
         "waiting period 2025-11-01",
+        "invented exclusion",
     )
     assert issue.case_queries == (
         "PGI/HLT/2025/318742 admission",
+        "invented ref",
         "discharge summary",
     )
     assert issue.case_refs == ()
@@ -353,7 +355,7 @@ def test_validate_plan_all_issues_dropped_emits_no_issues_flag() -> None:
         issues=[
             PlannedIssue(
                 title="Bad issue",
-                policy_queries=["Clause 99.9 made up"],
+                policy_queries=["Clause 99.9 exclusion"],
                 case_queries=[],
                 case_refs=[],
             )
@@ -371,6 +373,120 @@ def test_validate_plan_all_issues_dropped_emits_no_issues_flag() -> None:
     assert "plan:no_issues" in flags
     assert "plan:no_policy_query:I1" in flags
     assert "plan:invented_identifier:I1" in flags
+
+
+def test_validate_plan_strips_invented_policy_number_and_preserves_issue() -> None:
+    plan = IssuePlan(
+        complaint_type="delay",
+        issues=[
+            PlannedIssue(
+                title="Delay in claim settlement",
+                policy_queries=["PGI/HLT/9999/000001 claim settlement delay interest"],
+                case_queries=[],
+                case_refs=[],
+            )
+        ],
+    )
+
+    issues, flags = validate_plan(
+        plan,
+        case_mode="whole",
+        chunk_ids=set(),
+        source_text="Claim settlement delayed beyond 30 days.",
+    )
+
+    assert len(issues) == 1
+    assert issues[0].policy_queries == ("claim settlement delay interest",)
+    assert flags == ["plan:invented_identifier:I1"]
+
+
+def test_validate_plan_deduplicates_stripped_queries_before_cap() -> None:
+    plan = IssuePlan(
+        complaint_type="rejection",
+        issues=[
+            PlannedIssue(
+                title="Waiting period check",
+                policy_queries=[
+                    "Clause 99.9 waiting period",
+                    "Clause 88.8 waiting period",
+                    "room rent limit",
+                    "cataract sub-limit",
+                ],
+                case_queries=[],
+                case_refs=[],
+            )
+        ],
+    )
+
+    issues, flags = validate_plan(
+        plan,
+        case_mode="whole",
+        chunk_ids=set(),
+        source_text="no clauses here",
+    )
+
+    assert len(issues) == 1
+    assert issues[0].policy_queries == (
+        "waiting period",
+        "room rent limit",
+        "cataract sub-limit",
+    )
+    assert flags == ["plan:invented_identifier:I1"]
+
+
+def test_plan_issues_grounds_policy_clause_refs_but_strips_case_clause_refs(
+    tmp_path: Path,
+) -> None:
+    _, sops_dir = _setup_dirs(tmp_path)
+    real_policies_dir = REPO_ROOT / "data" / "policies"
+    chunk = _chunk(
+        "C001/C001-D01#0000",
+        text="Claimant seeks settlement delay interest after hospitalisation.",
+    )
+    facts = _sample_facts("health")
+    scripted_plan = IssuePlan(
+        complaint_type="delay",
+        issues=[
+            PlannedIssue(
+                title="Claim settlement timeline",
+                policy_queries=["Section 7.1 claim settlement timeline"],
+                case_queries=["Section 7.1 discharge summary"],
+                case_refs=[],
+            )
+        ],
+    )
+    models = _ScriptedModelFactory({IssuePlan: scripted_plan})
+    settings = Settings(
+        _env_file=None,  # type: ignore[call-arg]
+        policies_dir=real_policies_dir,
+        sops_dir=sops_dir,
+    )
+    ctx = AgentContext(
+        settings=settings,
+        index=_UnusedIndex(),
+        reranker=None,
+        models=models,
+        policy_lookup=DocumentPolicyLookup(real_policies_dir),
+        clock=lambda: 0.0,
+        deadline=300.0,
+    )
+    state: CaseState = {
+        "case_id": "C001",
+        "case_mode": "search",
+        "case_chunks": [chunk],
+        "facts": facts,
+    }
+
+    update = asyncio.run(plan_issues(state, Runtime(context=ctx)))
+
+    assert len(update["issues"]) == 1
+    # Policy query keeps "Section 7.1" grounded in health v2 wording.
+    assert update["issues"][0].policy_queries == (
+        "Section 7.1 claim settlement timeline",
+    )
+    # Case query is not wording-grounded, so "Section 7.1" is stripped and flagged.
+    assert update["issues"][0].case_queries == ("discharge summary",)
+    assert update["flags"] == ["plan:invented_identifier:I1"]
 
 
 @pytest.mark.parametrize(

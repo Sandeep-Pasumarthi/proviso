@@ -386,7 +386,7 @@ def test_guard_rewrite_restores_identifier_dropped_by_query_cap() -> None:
     )
 
     assert len(queries) == MAX_QUERIES_PER_SOURCE
-    assert queries[0] == "named ailments waiting period Clause 4.1(ii)"
+    assert queries[0] == "named ailments waiting period; Clause 4.1(ii)"
     assert notes == [NOTE_REWRITE_RESTORED]
 
 
@@ -398,7 +398,7 @@ def test_guard_rewrite_restores_dropped_identifiers() -> None:
     )
 
     assert queries == [
-        "named ailments waiting period Clause 4.1(ii) S52.5 CLM-HL-25-04217",
+        "named ailments waiting period; Clause 4.1(ii); S52.5; CLM-HL-25-04217",
         "specified disease exclusion",
     ]
     assert notes == [NOTE_REWRITE_RESTORED]
@@ -414,7 +414,30 @@ def test_guard_rewrite_drops_invented_identifiers() -> None:
         ],
     )
 
-    assert queries == ["Clause 4.1(ii) specified disease waiting period"]
+    assert queries == [
+        "fabricated exclusion",
+        "Clause 4.1(ii) specified disease waiting period",
+    ]
+    assert notes == [NOTE_REWRITE_INVENTED]
+
+
+def test_guard_rewrite_keeps_grounded_new_clause_and_strips_ungrounded() -> None:
+    queries, notes = guard_rewrite(
+        original=["Clause 4.1(ii) waiting period"],
+        issue_title="Waiting period dispute",
+        rewritten=[
+            "Section 7.1 investigation evaluation",
+            "Clause 99.9 invented exclusion",
+            "Clause 4.1(ii) waiting period",
+        ],
+        is_grounded=lambda term: term == "Section 7.1",
+    )
+
+    assert queries == [
+        "Section 7.1 investigation evaluation",
+        "invented exclusion",
+        "Clause 4.1(ii) waiting period",
+    ]
     assert notes == [NOTE_REWRITE_INVENTED]
 
 
@@ -422,7 +445,7 @@ def test_guard_rewrite_falls_back_to_originals_when_nothing_remains() -> None:
     queries, notes = guard_rewrite(
         original=["Clause 4.1(ii) waiting period", "named ailments"],
         issue_title="Waiting period dispute",
-        rewritten=["Clause 9.9 fabricated exclusion", "   "],
+        rewritten=["Clause 9.9 exclusion", "   "],
     )
 
     assert queries == ["Clause 4.1(ii) waiting period", "named ailments"]
@@ -789,13 +812,114 @@ def test_rewrite_guard_notes_recorded_when_model_drops_or_invents_identifier(
 
     assert seen_queries == [
         "Clause 4.1(ii) waiting period",
-        "named ailments waiting period Clause 4.1(ii)",
+        "invented exclusion; Clause 4.1(ii)",
+        "named ailments waiting period",
     ]
     outcome = result["outcomes"][0]
     assert outcome.status == "sufficient"
     assert outcome.note is not None
     assert NOTE_REWRITE_INVENTED in outcome.note
     assert NOTE_REWRITE_RESTORED in outcome.note
+
+
+def test_investigate_issue_grounds_policy_rewrite_but_not_case_rewrite(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    policy_queries_seen: list[str] = []
+    case_queries_seen: list[str] = []
+
+    def fake_policy_search(
+        index: Any,
+        query: str,
+        product: str,
+        policy_start_date: date,
+        *,
+        policies_dir: Path,
+        reranker: Any,
+        top_k: int = 8,
+        identifier_boost: bool = False,
+    ) -> HybridResult:
+        del (
+            index,
+            product,
+            policy_start_date,
+            policies_dir,
+            reranker,
+            top_k,
+            identifier_boost,
+        )
+        policy_queries_seen.append(query)
+        return _make_hybrid([_make_hit("pol#1", clause_id="health:v2:7.1")])
+
+    def fake_case_search(
+        index: Any,
+        query: str,
+        *,
+        case_id: str,
+        reranker: Any,
+        top_k: int = 8,
+        identifier_boost: bool = False,
+    ) -> HybridResult:
+        del index, case_id, reranker, top_k, identifier_boost
+        case_queries_seen.append(query)
+        return _make_hybrid(
+            [_make_hit("C018/D02#0", doc_id="C018-D02", text="Discharge note.")]
+        )
+
+    monkeypatch.setattr(investigate_module, "hybrid_search_policy", fake_policy_search)
+    monkeypatch.setattr(investigate_module, "hybrid_search_case", fake_case_search)
+
+    models = _ScriptedModelFactory(
+        grades=[
+            GradeResult(
+                grades=[
+                    ChunkGrade(id="pol#1", grade="partial"),
+                    ChunkGrade(id="C018/D02#0", grade="partial"),
+                ],
+                sufficient=False,
+                missing="diagnostic exclusion wording",
+            ),
+            GradeResult(
+                grades=[
+                    ChunkGrade(id="pol#1", grade="relevant"),
+                    ChunkGrade(id="C018/D02#0", grade="relevant"),
+                ],
+                sufficient=True,
+                missing=None,
+            ),
+        ],
+        rewrites=[
+            RewriteResult(
+                policy_queries=["Section 7.1 investigation evaluation"],
+                case_queries=["Section 7.1 discharge summary"],
+            )
+        ],
+    )
+    issue = Issue(
+        issue_id="I1",
+        title="Diagnostic exclusion review",
+        policy_queries=("diagnostic admission exclusion",),
+        case_queries=("hospital discharge summary",),
+        case_refs=(),
+    )
+    task = _make_task(case_mode="search", issue=issue)
+    repo_policies_dir = Path(__file__).resolve().parents[3] / "data" / "policies"
+    runtime = _make_runtime(models, settings=_settings(policies_dir=repo_policies_dir))
+
+    result = asyncio.run(investigate_issue(task, runtime))
+
+    assert policy_queries_seen == [
+        "diagnostic admission exclusion",
+        "Section 7.1 investigation evaluation",
+    ]
+    assert case_queries_seen == [
+        "hospital discharge summary",
+        "discharge summary",
+    ]
+    outcome = result["outcomes"][0]
+    assert outcome.status == "sufficient"
+    assert outcome.note is not None
+    assert NOTE_REWRITE_INVENTED in outcome.note
 
 
 def test_insufficient_then_sufficient_rewrites_once_without_sending_chunk_text(
@@ -1569,3 +1693,25 @@ def test_investigate_issue_runs_via_langgraph_send_with_runtime_context(
         ("I1", "pol#1"),
         ("I2", "pol#2"),
     ]
+
+
+def test_grade_message_names_the_wording_in_force() -> None:
+    """The grader is told which wording code selected, right after the issue line."""
+    from proviso_core.agent.nodes.investigate import format_wordings
+    from proviso_core.agent.state import GoverningWording
+
+    wordings = (GoverningWording(product="health", version="v1", kind="base"),)
+    assert format_wordings(wordings) == "health v1 (base)"
+    assert format_wordings(()) == "none selected"
+
+    messages = investigate_module._build_grade_messages("Is it covered?", [], wordings)
+    lines = str(messages[1].content).splitlines()
+    assert lines[0] == "Issue: Is it covered?"
+    assert lines[1] == "Policy wording in force: health v1 (base)"
+
+
+def test_grade_prompt_v3_forbids_asking_for_another_version() -> None:
+    """The live grade prompt tells the grader not to ask for a different wording version."""
+    text = load_prompt(PROMPTS["grade_evidence"]).text
+    assert PROMPTS["grade_evidence"].version == 3
+    assert "Never mark the set insufficient because a different wording version" in text
