@@ -1,0 +1,32 @@
+{
+  "boost_weight": 2.0,
+  "candidates": 40,
+  "dense_model": "llama-text-embed-v2",
+  "index_name": "proviso-dev",
+  "latency_measured": "laptop to Pinecone us-east-1; rerank latency only from non-cached calls",
+  "n_cases": 20,
+  "n_queries": 84,
+  "query_file": "evals/queries/dev.jsonl",
+  "query_file_sha256": "d43a2b0c5d622ae476d76d7636f5541e9d90e1de341f825787f797313c9a9d5e",
+  "rerank_cost_usd": 0.5236,
+  "rerank_model": "cohere/rerank-4-fast",
+  "rerank_providers": [
+    "azure"
+  ],
+  "rerank_real_calls": 214,
+  "rrf_k": 60,
+  "run_date_utc": "2026-12-04",
+  "sparse_model": "pinecone-sparse-english-v0",
+  "split_digests": {
+    "dev_digest": "0dacdf60139c3516ee62286c4d2d818185c0b80f51b066d2385b0502fc12b68d",
+    "references_digest": "b65d81cfe88bc6d3ef585f56175999bdef01eb28186fffc258a777c221049b1b",
+    "test_digest": "d4a93a04c819357e7af767e984e932438208b4b4cfd7303da87062e005cc2bbe"
+  },
+  "top_k": 8,
+  "vetoed_ids_dropped": [
+    "C013-q2",
+    "C017-q3",
+    "C019-q1",
+    "C026-q1"
+  ]
+}
