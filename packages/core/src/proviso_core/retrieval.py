@@ -22,9 +22,11 @@ retry loop on top.
 """
 
 import logging
+import re
 import time
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, replace
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -32,6 +34,8 @@ from typing import Any, Final, Literal, Protocol
 
 from pydantic import BaseModel, ValidationError
 
+from proviso_core.fusion import RRF_K, rrf
+from proviso_core.rerank import RerankCandidate, RerankError, RerankResult
 from proviso_core.vectorstore import (
     KNOWN_PRODUCTS,
     POLICY_NAMESPACE,
@@ -46,8 +50,83 @@ Signal = Literal["dense", "sparse", "bm25"]
 
 DEFAULT_TOP_K: Final = 8
 MAX_TOP_K: Final = 100
+HYBRID_CANDIDATES: Final = 40
+IDENTIFIER_BM25_WEIGHT: Final = 2.0
+ALL_SIGNALS: Final[tuple[Signal, ...]] = ("dense", "sparse", "bm25")
 SEARCH_TIMEOUT_S: Final = 30.0
 MANIFEST_FILE: Final = "manifest.json"
+_MAX_FETCH_PAGES: Final = 20
+
+# Documented regex fragments for identifier_terms(), ordered most-specific first
+# so compound references ("Clause 4.1(ii)") are captured whole without overlap.
+_CLAUSE_KEYWORDS: Final = (
+    r"(?:General\s+Exceptions?|Sub-clauses?|Sub-sections?|Clauses?|Sections?|"
+    r"Conditions?|Exclusions?|Exceptions?|Notes?|Endorsements?|IMT\.?)"
+)
+_CAPITALIZED_CLAUSE_KEYWORDS: Final = (
+    r"(?:General\s+Exceptions?|GENERAL\s+EXCEPTIONS?|Sub-[Cc]lauses?|SUB-CLAUSES?|"
+    r"Sub-[Ss]ections?|SUB-SECTIONS?|Clauses?|CLAUSES?|Sections?|SECTIONS?|"
+    r"Conditions?|CONDITIONS?|Exclusions?|EXCLUSIONS?|Exceptions?|EXCEPTIONS?|"
+    r"Notes?|NOTES?|Endorsements?|ENDORSEMENTS?|IMT\.?)"
+)
+_ROMAN_NUMERAL: Final = r"(?:X{1,3}(?:IX|IV|V?I{0,3})|IX|IV|VI{0,3}|I{1,3})"
+
+# 1. Named clause references with numeric, parenthesized, or Roman+paren labels:
+#    "Clause 4.1", "Note 1", "Condition 8", "Exclusion (c)",
+#    "General Exception 3", "Section I(B)", "IMT 22".
+_NAMED_CLAUSE_RE: Final = (
+    rf"(?i:\b{_CLAUSE_KEYWORDS}\s+"
+    rf"(?:\d+(?:\.\d+)*(?:\.[A-Za-z0-9]+)*(?:\([A-Za-z0-9]{{1,4}}\))*[A-Za-z]?(?![A-Za-z0-9%])"
+    rf"|(?:\([A-Za-z0-9]{{1,4}}\))+"
+    rf"|{_ROMAN_NUMERAL}(?:\([A-Za-z0-9]{{1,4}}\))+))"
+)
+# 2. Named clause references with a bare uppercase Roman numeral:
+#    "Condition IV", "Section II" (capitalized keyword avoids matching prose
+#    such as "medical condition I had").
+_NAMED_CLAUSE_ROMAN_RE: Final = (
+    rf"\b{_CAPITALIZED_CLAUSE_KEYWORDS}\s+{_ROMAN_NUMERAL}\b"
+)
+# 3. Bare clause references without a keyword: "4.1(ii)", "6.2.i".
+#    Requires either parenthesized sub-labels or at least two dots so plain
+#    decimals like "5.5%" are not matched.
+_BARE_CLAUSE_RE: Final = (
+    r"(?<!\w)"
+    r"(?:\d+(?:\.\d+)*(?:\([A-Za-z0-9]{1,4}\))+"
+    r"|\d+\.\d+(?:\.[A-Za-z0-9]+)+(?:\([A-Za-z0-9]{1,4}\))*(?![A-Za-z0-9%]))"
+)
+# 4. Policy, claim and code numbers: tokens with "/" or "-" mixing letters and
+#    digits, such as "CLM-HL-25-04217", "PGI/HLT/2025/318742", "Code-Excl04".
+#    Excludes plain English quantity compounds like "30-day" or "24-hour".
+_REF_NUMBER_RE: Final = (
+    r"(?<![A-Za-z0-9/_-])"
+    r"(?=[A-Za-z0-9/-]*[A-Za-z])(?=[A-Za-z0-9/-]*\d)"
+    r"(?!\d+(?:st|nd|rd|th)?-[a-z]+(?![A-Za-z0-9/-]))"
+    r"[A-Za-z0-9]+(?:[/-][A-Za-z0-9]+)+"
+    r"(?![A-Za-z0-9/_-])"
+)
+# 5. Calendar dates: ISO ("2025-08-12") and slash/dash DMY or MDY ("12/08/2025").
+_DATE_RE: Final = (
+    r"\b(?:"
+    r"(?:19|20)\d{2}[/-](?:0[1-9]|1[0-2])[/-](?:0[1-9]|[12]\d|3[01])"
+    r"|(?:(?:0?[1-9]|[12]\d|3[01])[/-](?:0?[1-9]|1[0-2])"
+    r"|(?:0?[1-9]|1[0-2])[/-](?:0?[1-9]|[12]\d|3[01]))[/-](?:19|20)\d{2}"
+    r")\b"
+)
+# 6. ICD-10 diagnosis codes: "S52.5", "E11.9".
+_ICD10_RE: Final = r"(?<![A-Za-z0-9])[A-Z]\d{2}\.[0-9A-Za-z]{1,4}(?![A-Za-z0-9])"
+
+_IDENTIFIER_PATTERN: Final = re.compile(
+    "|".join(
+        (
+            _NAMED_CLAUSE_RE,
+            _NAMED_CLAUSE_ROMAN_RE,
+            _BARE_CLAUSE_RE,
+            _REF_NUMBER_RE,
+            _DATE_RE,
+            _ICD10_RE,
+        )
+    )
+)
 
 _SIGNAL_TYPES: Final[dict[Signal, str]] = {
     "dense": "embed",
@@ -120,6 +199,23 @@ class _SearchResponse(Protocol):
     def matches(self) -> Sequence[_SearchMatch]: ...
 
 
+class _FetchPagination(Protocol):
+    """Minimal pagination shape returned inside a Pinecone fetch response."""
+
+    @property
+    def next(self) -> str | None: ...
+
+
+class _FetchResponse(Protocol):
+    """Minimal response shape returned by ``index.documents.fetch``."""
+
+    @property
+    def documents(self) -> Mapping[str, _SearchMatch]: ...
+
+    @property
+    def pagination(self) -> _FetchPagination | None: ...
+
+
 class _DocumentsSearch(Protocol):
     """Minimal document-search surface of a Pinecone index."""
 
@@ -135,11 +231,45 @@ class _DocumentsSearch(Protocol):
     ) -> _SearchResponse: ...
 
 
-class SearchIndex(Protocol):
-    """Minimal index handle required by ``search_policy`` and ``search_case``."""
+class _DocumentsClient(_DocumentsSearch, Protocol):
+    """Minimal document-search and fetch surface of a Pinecone index."""
+
+    def fetch(
+        self,
+        *,
+        namespace: str,
+        filter: Mapping[str, Any] | None = None,
+        include_fields: Sequence[str] | None = None,
+        pagination_token: str | None = None,
+        limit: int | None = None,
+        timeout: float | None = None,
+    ) -> _FetchResponse: ...
+
+
+class _SearchOnlyIndex(Protocol):
+    """Index handle supporting single-signal search."""
 
     @property
     def documents(self) -> _DocumentsSearch: ...
+
+
+class SearchIndex(_SearchOnlyIndex, Protocol):
+    """Minimal index handle required by retrieval functions."""
+
+    @property
+    def documents(self) -> _DocumentsClient: ...
+
+
+class Reranking(Protocol):
+    """Minimal cross-encoder reranker interface used by hybrid search."""
+
+    def rerank(
+        self,
+        query: str,
+        candidates: Sequence[RerankCandidate],
+        *,
+        top_n: int,
+    ) -> RerankResult: ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -192,6 +322,58 @@ class NoWordingInForce:
 
     product: str
     on: date
+
+
+@dataclass(frozen=True, slots=True)
+class HybridResult:
+    """Full output of a hybrid search, including intermediate lists and timing.
+
+    Attributes:
+        hits: Final ranking (ranks 1..n, at most ``top_k``).
+        fused: Complete RRF-fused list (ranks 1..n, score = RRF score).
+        signal_hits: Per-signal raw hit lists keyed by each signal that ran.
+        reranked: Whether cross-encoder reranking succeeded for ``hits``.
+        rerank_cost_usd: Cost reported by the reranker, or ``None`` if
+            reranking did not run, hit cache, or reported no cost.
+        identifier_boost: Whether the BM25 identifier boost was applied to this
+            query.
+        parents: Parent ``clause_id`` mapped to its fetched chunks (policy search
+            with ``expand_parents=True`` only; empty for case search).
+        latency_ms: Per-stage wall-clock latency in milliseconds (each signal
+            that ran, ``"fusion"``, ``"rerank"`` if run, ``"expansion"`` if run,
+            and ``"total"``).
+    """
+
+    hits: list[Hit]
+    fused: list[Hit]
+    signal_hits: Mapping[Signal, list[Hit]]
+    reranked: bool
+    rerank_cost_usd: float | None
+    identifier_boost: bool
+    parents: Mapping[str, list[Hit]]
+    latency_ms: Mapping[str, float]
+
+
+def identifier_terms(query: str) -> list[str]:
+    """Extract literal identifiers from a query string as printed.
+
+    Matches clause references (such as ``Clause 4.1``, ``4.1(ii)``, ``6.2.i``,
+    ``Note 1``, ``Condition IV``, ``Exclusion (c)``, ``General Exception 3``,
+    ``Section I(B)``, ``IMT 22``, ``Code-Excl04``), policy and claim numbers
+    with ``/`` or ``-`` mixing letters and digits (``CLM-HL-25-04217``,
+    ``PGI/HLT/2025/318742``), calendar dates (``12/08/2025``, ``2025-08-12``),
+    and ICD-10 codes (``S52.5``, ``E11.9``). Plain numbers, percentages and
+    currency amounts (``5%``, ``24 hours``, ``Rs 5,000``) are ignored.
+
+    Args:
+        query: Raw user or system query string.
+
+    Returns:
+        Unique matched identifier substrings in order of first appearance.
+    """
+    return list(
+        dict.fromkeys(match.group(0) for match in _IDENTIFIER_PATTERN.finditer(query))
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -283,7 +465,7 @@ def wording_in_force(product: str, on: date, *, policies_dir: Path) -> str | Non
 
 
 def search_policy(
-    index: SearchIndex,
+    index: _SearchOnlyIndex,
     query: str,
     product: str,
     policy_start_date: date,
@@ -332,7 +514,7 @@ def search_policy(
 
 
 def search_case(
-    index: SearchIndex,
+    index: _SearchOnlyIndex,
     query: str,
     *,
     case_id: str,
@@ -371,6 +553,396 @@ def search_case(
     )
 
 
+def hybrid_search_policy(
+    index: SearchIndex,
+    query: str,
+    product: str,
+    policy_start_date: date,
+    *,
+    policies_dir: Path,
+    reranker: Reranking | None,
+    signals: Sequence[Signal] = ALL_SIGNALS,
+    candidates: int = HYBRID_CANDIDATES,
+    top_k: int = DEFAULT_TOP_K,
+    identifier_boost: bool = False,
+    expand_parents: bool = True,
+) -> HybridResult | NoWordingInForce:
+    """Run multi-signal hybrid search over policy wordings in force on a date.
+
+    Checks the policy manifest before any Pinecone or reranker call and returns
+    :class:`NoWordingInForce` if no wording covers ``policy_start_date``.
+    Otherwise runs each requested signal in parallel with ``top_k=candidates``,
+    fuses the lists with Reciprocal Rank Fusion, optionally reranks the fused
+    candidate pool, and optionally fetches missing parent clauses.
+
+    Args:
+        index: Pinecone index handle (or test fake).
+        query: Search query, forwarded verbatim to every signal and reranker.
+        product: Product key, such as ``"health"`` or ``"motor"``.
+        policy_start_date: Start date of the governing policy period.
+        policies_dir: Directory containing ``manifest.json``.
+        reranker: Cross-encoder reranker to score the fused candidate pool, or
+            ``None`` to return the RRF ranking directly.
+        signals: Non-empty sequence of unique signals to run in parallel.
+        candidates: Per-signal depth and fused pool cap (``top_k..MAX_TOP_K``).
+        top_k: Maximum number of final hits to return (``1..candidates``).
+        identifier_boost: When ``True`` and ``query`` contains identifiers (see
+            :func:`identifier_terms`), weights ``bm25`` by
+            :data:`IDENTIFIER_BM25_WEIGHT` during RRF.
+        expand_parents: When ``True``, fetches chunks for each distinct missing
+            ``parent_id`` referenced by the final hits.
+
+    Returns:
+        :class:`HybridResult` containing final hits, fused list, per-signal
+        lists, optional parent chunks and per-stage latencies, or
+        :class:`NoWordingInForce` if no wording was in force on
+        ``policy_start_date``.
+
+    Raises:
+        ValueError: If ``query``, ``signals``, ``candidates``, ``top_k`` or
+            ``product`` fail validation.
+    """
+    validated_signals = _validate_hybrid_args(query, signals, candidates, top_k)
+
+    version = wording_in_force(product, policy_start_date, policies_dir=policies_dir)
+    if version is None:
+        return NoWordingInForce(product=product, on=policy_start_date)
+
+    def _search_signal(sig: Signal) -> list[Hit]:
+        result = search_policy(
+            index,
+            query,
+            product,
+            policy_start_date,
+            signal=sig,
+            top_k=candidates,
+            policies_dir=policies_dir,
+        )
+        if isinstance(result, NoWordingInForce):
+            return []
+        return result
+
+    def _expand(hits: Sequence[Hit]) -> dict[str, list[Hit]]:
+        return _expand_policy_parents(
+            index=index,
+            hits=hits,
+            product=product,
+            policy_start_date=policy_start_date,
+        )
+
+    return _run_hybrid(
+        namespace=POLICY_NAMESPACE,
+        query=query,
+        signals=validated_signals,
+        candidates=candidates,
+        top_k=top_k,
+        reranker=reranker,
+        identifier_boost=identifier_boost,
+        search_fn=_search_signal,
+        expand_fn=_expand if expand_parents else None,
+    )
+
+
+def hybrid_search_case(
+    index: SearchIndex,
+    query: str,
+    *,
+    case_id: str,
+    reranker: Reranking | None,
+    signals: Sequence[Signal] = ALL_SIGNALS,
+    candidates: int = HYBRID_CANDIDATES,
+    top_k: int = DEFAULT_TOP_K,
+    identifier_boost: bool = False,
+) -> HybridResult:
+    """Run multi-signal hybrid search over one case's namespace.
+
+    ``case_id`` is keyword-only with no default so callers cannot run an
+    unscoped case search. Parent expansion is never run for case documents.
+
+    Args:
+        index: Pinecone index handle (or test fake).
+        query: Search query, forwarded verbatim to every signal and reranker.
+        case_id: Case identifier, such as ``"C018"``.
+        reranker: Cross-encoder reranker to score the fused candidate pool, or
+            ``None`` to return the RRF ranking directly.
+        signals: Non-empty sequence of unique signals to run in parallel.
+        candidates: Per-signal depth and fused pool cap (``top_k..MAX_TOP_K``).
+        top_k: Maximum number of final hits to return (``1..candidates``).
+        identifier_boost: When ``True`` and ``query`` contains identifiers (see
+            :func:`identifier_terms`), weights ``bm25`` by
+            :data:`IDENTIFIER_BM25_WEIGHT` during RRF.
+
+    Returns:
+        :class:`HybridResult` with ``parents={}``.
+
+    Raises:
+        ValueError: If ``query``, ``case_id``, ``signals``, ``candidates`` or
+            ``top_k`` fail validation.
+    """
+    validated_signals = _validate_hybrid_args(query, signals, candidates, top_k)
+    namespace = case_namespace(case_id)
+
+    def _search_signal(sig: Signal) -> list[Hit]:
+        return search_case(
+            index,
+            query,
+            case_id=case_id,
+            signal=sig,
+            top_k=candidates,
+        )
+
+    return _run_hybrid(
+        namespace=namespace,
+        query=query,
+        signals=validated_signals,
+        candidates=candidates,
+        top_k=top_k,
+        reranker=reranker,
+        identifier_boost=identifier_boost,
+        search_fn=_search_signal,
+        expand_fn=None,
+    )
+
+
+def _validate_hybrid_args(
+    query: str,
+    signals: Sequence[Signal],
+    candidates: int,
+    top_k: int,
+) -> tuple[Signal, ...]:
+    if not query or not query.strip():
+        raise ValueError("query must not be empty or whitespace")
+    if isinstance(signals, str) or not signals:
+        raise ValueError("signals must be a non-empty sequence of valid signals")
+    seen: set[Signal] = set()
+    validated: list[Signal] = []
+    for signal in signals:
+        if signal not in _SIGNAL_TYPES:
+            raise ValueError(f"unknown signal {signal!r}")
+        if signal in seen:
+            raise ValueError(f"duplicate signal {signal!r}")
+        seen.add(signal)
+        validated.append(signal)
+    if isinstance(candidates, bool) or not 1 <= candidates <= MAX_TOP_K:
+        raise ValueError(
+            f"candidates must be between 1 and {MAX_TOP_K}, got {candidates!r}"
+        )
+    if isinstance(top_k, bool) or not 1 <= top_k <= MAX_TOP_K:
+        raise ValueError(f"top_k must be between 1 and {MAX_TOP_K}, got {top_k!r}")
+    if top_k > candidates:
+        raise ValueError(f"top_k ({top_k}) must not exceed candidates ({candidates})")
+    return tuple(validated)
+
+
+def _run_hybrid(
+    *,
+    namespace: str,
+    query: str,
+    signals: tuple[Signal, ...],
+    candidates: int,
+    top_k: int,
+    reranker: Reranking | None,
+    identifier_boost: bool,
+    search_fn: Callable[[Signal], list[Hit]],
+    expand_fn: Callable[[Sequence[Hit]], dict[str, list[Hit]]] | None,
+) -> HybridResult:
+    total_started = time.perf_counter()
+    latency_ms: dict[str, float] = {}
+
+    def _timed_search(sig: Signal) -> tuple[list[Hit], float]:
+        started = time.perf_counter()
+        result = search_fn(sig)
+        return result, (time.perf_counter() - started) * 1000.0
+
+    signal_hits: dict[Signal, list[Hit]] = {}
+    with ThreadPoolExecutor(max_workers=len(signals)) as executor:
+        futures = {sig: executor.submit(_timed_search, sig) for sig in signals}
+        for sig in signals:
+            hits_for_signal, sig_ms = futures[sig].result()
+            signal_hits[sig] = hits_for_signal
+            latency_ms[sig] = sig_ms
+
+    fusion_started = time.perf_counter()
+    boost_applied = (
+        identifier_boost and "bm25" in signals and bool(identifier_terms(query))
+    )
+    weights = [
+        IDENTIFIER_BM25_WEIGHT if (boost_applied and sig == "bm25") else 1.0
+        for sig in signals
+    ]
+    rankings = [[hit.id for hit in signal_hits[sig]] for sig in signals]
+    fused_pairs = rrf(rankings, k=RRF_K, weights=weights)
+
+    first_hit_by_id: dict[str, Hit] = {}
+    for sig in signals:
+        for hit in signal_hits[sig]:
+            first_hit_by_id.setdefault(hit.id, hit)
+
+    fused = [
+        replace(first_hit_by_id[doc_id], score=score, rank=rank)
+        for rank, (doc_id, score) in enumerate(fused_pairs, start=1)
+    ]
+    pool = fused[:candidates]
+    latency_ms["fusion"] = (time.perf_counter() - fusion_started) * 1000.0
+
+    reranked = False
+    rerank_cost_usd: float | None = None
+    if reranker is not None and pool:
+        rerank_started = time.perf_counter()
+        rerank_candidates = [RerankCandidate(id=hit.id, text=hit.text) for hit in pool]
+        try:
+            rerank_result = reranker.rerank(
+                query,
+                rerank_candidates,
+                top_n=min(top_k, len(pool)),
+            )
+        except RerankError as exc:
+            latency_ms["rerank"] = (time.perf_counter() - rerank_started) * 1000.0
+            logger.warning(
+                "hybrid search rerank failed; falling back to fused ranking "
+                "namespace=%s candidates=%d top_k=%d error_type=%s",
+                namespace,
+                len(pool),
+                top_k,
+                type(exc).__name__,
+            )
+            hits = fused[:top_k]
+        else:
+            latency_ms["rerank"] = (time.perf_counter() - rerank_started) * 1000.0
+            rerank_cost_usd = rerank_result.cost_usd
+            pool_by_id = {hit.id: hit for hit in pool}
+            # Keep each pool id once, at its first (best) position; drop ids the
+            # reranker invented.
+            valid_ranked: dict[str, float] = {}
+            for doc_id, score in rerank_result.ranked:
+                if doc_id in pool_by_id and doc_id not in valid_ranked:
+                    valid_ranked[doc_id] = score
+            if valid_ranked:
+                hits = [
+                    replace(pool_by_id[doc_id], score=float(score), rank=rank)
+                    for rank, (doc_id, score) in enumerate(
+                        list(valid_ranked.items())[:top_k], start=1
+                    )
+                ]
+                reranked = True
+            else:
+                logger.warning(
+                    "hybrid search rerank returned no usable results; falling back "
+                    "to fused ranking namespace=%s candidates=%d top_k=%d",
+                    namespace,
+                    len(pool),
+                    top_k,
+                )
+                hits = fused[:top_k]
+    else:
+        hits = fused[:top_k]
+
+    parents: dict[str, list[Hit]] = {}
+    if expand_fn is not None:
+        expansion_started = time.perf_counter()
+        parents = expand_fn(hits)
+        latency_ms["expansion"] = (time.perf_counter() - expansion_started) * 1000.0
+
+    latency_ms["total"] = (time.perf_counter() - total_started) * 1000.0
+
+    stage_timings = " ".join(f"{stage}={ms:.1f}ms" for stage, ms in latency_ms.items())
+    logger.debug(
+        "hybrid search namespace=%s signals=%s fused=%d hits=%d parents=%d "
+        "reranked=%s identifier_boost=%s %s",
+        namespace,
+        ",".join(signals),
+        len(fused),
+        len(hits),
+        len(parents),
+        reranked,
+        boost_applied,
+        stage_timings,
+    )
+
+    return HybridResult(
+        hits=hits,
+        fused=fused,
+        signal_hits=signal_hits,
+        reranked=reranked,
+        rerank_cost_usd=rerank_cost_usd,
+        identifier_boost=boost_applied,
+        parents=parents,
+        latency_ms=latency_ms,
+    )
+
+
+def _expand_policy_parents(
+    *,
+    index: SearchIndex,
+    hits: Sequence[Hit],
+    product: str,
+    policy_start_date: date,
+) -> dict[str, list[Hit]]:
+    hit_clause_ids = {hit.clause_id for hit in hits if hit.clause_id is not None}
+    missing_parents = list(
+        dict.fromkeys(
+            hit.parent_id
+            for hit in hits
+            if hit.parent_id and hit.parent_id not in hit_clause_ids
+        )
+    )
+    if not missing_parents:
+        return {}
+
+    version_filter = in_force_filter(product, policy_start_date)
+    parents: dict[str, list[Hit]] = {}
+    for parent_id in missing_parents:
+        parent_filter: dict[str, Any] = {
+            "$and": [
+                {"clause_id": {"$eq": parent_id}},
+                version_filter,
+            ]
+        }
+        docs = _fetch_all_pages(index=index, parent_filter=parent_filter)
+        if not docs:
+            continue
+        raw_hits = [_to_hit(doc, rank=1) for doc in docs]
+        raw_hits.sort(key=lambda hit: (hit.part if hit.part is not None else 0, hit.id))
+        parents[parent_id] = [
+            replace(hit, rank=rank) for rank, hit in enumerate(raw_hits, start=1)
+        ]
+    return parents
+
+
+def _fetch_all_pages(
+    *,
+    index: SearchIndex,
+    parent_filter: Mapping[str, Any],
+) -> list[_SearchMatch]:
+    docs: list[_SearchMatch] = []
+    pagination_token: str | None = None
+    seen_tokens: set[str] = set()
+    for _ in range(_MAX_FETCH_PAGES):
+        response = index.documents.fetch(
+            namespace=POLICY_NAMESPACE,
+            filter=parent_filter,
+            include_fields=POLICY_INCLUDE_FIELDS,
+            pagination_token=pagination_token,
+            timeout=SEARCH_TIMEOUT_S,
+        )
+        docs.extend(response.documents.values())
+        next_token = (
+            response.pagination.next if response.pagination is not None else None
+        )
+        if not next_token or next_token in seen_tokens:
+            break
+        seen_tokens.add(next_token)
+        pagination_token = next_token
+    else:
+        logger.warning(
+            "parent fetch stopped at the page cap; parent chunks may be incomplete "
+            "pages=%d documents=%d",
+            _MAX_FETCH_PAGES,
+            len(docs),
+        )
+    return docs
+
+
 def _validate_query_and_args(query: str, signal: Signal, top_k: int) -> None:
     if not query or not query.strip():
         raise ValueError("query must not be empty or whitespace")
@@ -382,7 +954,7 @@ def _validate_query_and_args(query: str, signal: Signal, top_k: int) -> None:
 
 def _run_search(
     *,
-    index: SearchIndex,
+    index: _SearchOnlyIndex,
     namespace: str,
     query: str,
     signal: Signal,
