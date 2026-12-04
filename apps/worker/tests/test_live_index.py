@@ -73,12 +73,12 @@ def test_start_date_retrieves_only_the_wording_in_force(
 
 
 def test_case_search_returns_only_that_case(index: Any) -> None:
+    # Every case has a claim form and a complaint letter, so "claim" always matches;
+    # C018 has no discharge summary.
     response = index.documents.search(
         namespace=case_namespace("C018"),
         top_k=TOP_K,
-        score_by=[
-            {"type": "text", "fields": [TEXT_FIELD], "query": "discharge summary"}
-        ],
+        score_by=[{"type": "text", "fields": [TEXT_FIELD], "query": "claim"}],
         include_fields=["case_id"],
     )
 
