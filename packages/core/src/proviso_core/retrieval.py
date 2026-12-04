@@ -75,10 +75,11 @@ _ROMAN_NUMERAL: Final = r"(?:X{1,3}(?:IX|IV|V?I{0,3})|IX|IV|VI{0,3}|I{1,3})"
 
 # 1. Named clause references with numeric, parenthesized, or Roman+paren labels:
 #    "Clause 4.1", "Note 1", "Condition 8", "Exclusion (c)",
-#    "General Exception 3", "Section I(B)", "IMT 22".
+#    "General Exception 3", "Section I(B)", "IMT 22". A number that runs into a date
+#    ("exclusion 2024-10-01") is not a clause label, so the date pattern gets it.
 _NAMED_CLAUSE_RE: Final = (
     rf"(?i:\b{_CLAUSE_KEYWORDS}\s+"
-    rf"(?:\d+(?:\.\d+)*(?:\.[A-Za-z0-9]+)*(?:\([A-Za-z0-9]{{1,4}}\))*[A-Za-z]?(?![A-Za-z0-9%])"
+    rf"(?:\d+(?:\.\d+)*(?:\.[A-Za-z0-9]+)*(?:\([A-Za-z0-9]{{1,4}}\))*[A-Za-z]?(?![A-Za-z0-9%])(?![/-]\d)"
     rf"|(?:\([A-Za-z0-9]{{1,4}}\))+"
     rf"|{_ROMAN_NUMERAL}(?:\([A-Za-z0-9]{{1,4}}\))+))"
 )

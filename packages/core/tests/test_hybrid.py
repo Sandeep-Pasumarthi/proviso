@@ -926,3 +926,17 @@ def test_hybrid_debug_log_records_counts_and_latencies_without_query_or_text(
         msg = record.getMessage()
         assert secret_query not in msg
         assert secret_chunk not in msg
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("exclusion 2024-10-01", ["2024-10-01"]),
+        ("Section 01/11/2025 renewal", ["01/11/2025"]),
+        ("clause 4.1 from 2024-10-01", ["clause 4.1", "2024-10-01"]),
+    ],
+)
+def test_identifier_terms_date_after_clause_keyword(
+    query: str, expected: list[str]
+) -> None:
+    assert identifier_terms(query) == expected

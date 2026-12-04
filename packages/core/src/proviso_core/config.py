@@ -54,6 +54,8 @@ class Settings(BaseSettings):
     ingest_dlq_url: str | None = None
 
     policies_dir: Path = Path("data/policies")
+    # SOPs the agent reads in its system prompt (complaint handling + the product's claims SOP).
+    sops_dir: Path = Path("data/sops")
 
     # Agent models (OpenRouter IDs). The fallback is used only on provider outages, never on bad output.
     agent_model: str = "anthropic/claude-sonnet-5.5"
