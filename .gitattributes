@@ -1,3 +1,7 @@
 # Rendered case PDFs are binary: Git must never convert their line endings,
 # or their bytes (and the hashes in evals/split.json) would differ between checkouts.
 *.pdf binary
+
+# Prompt files are hashed byte for byte (the hash is logged with every model call),
+# so they must have the same line endings in every checkout.
+packages/core/src/proviso_core/agent/prompts/*.md text eol=lf
