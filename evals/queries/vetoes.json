@@ -1,0 +1,45 @@
+{
+  "rule": "evals/queries/VETO.md",
+  "vetoed": [
+    {
+      "query_id": "C013-q2",
+      "file": "dev.jsonl",
+      "rule": 3
+    },
+    {
+      "query_id": "C017-q3",
+      "file": "dev.jsonl",
+      "rule": 3
+    },
+    {
+      "query_id": "C019-q1",
+      "file": "dev.jsonl",
+      "rule": 3
+    },
+    {
+      "query_id": "C026-q1",
+      "file": "dev.jsonl",
+      "rule": 2
+    },
+    {
+      "query_id": "C010-q3",
+      "file": "dev.sol.jsonl",
+      "rule": 3
+    },
+    {
+      "query_id": "C013-q2",
+      "file": "dev.sol.jsonl",
+      "rule": 3
+    },
+    {
+      "query_id": "C017-q2",
+      "file": "dev.sol.jsonl",
+      "rule": 3
+    },
+    {
+      "query_id": "C019-q1",
+      "file": "dev.sol.jsonl",
+      "rule": 3
+    }
+  ]
+}
