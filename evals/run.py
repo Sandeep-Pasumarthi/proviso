@@ -32,7 +32,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Final, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -45,6 +45,9 @@ COSTS_FILE = Path("evals/costs.json")
 RUNS_DIR = Path("evals/reports/runs")
 TEST_LOG = Path("evals/reports/test-runs.md")
 K_VALUES = (5, 10)
+RETRIEVAL_K_VALUES: Final[tuple[int, ...]] = (5, 10, 50)
+EVIDENCE_K_VALUES: Final[tuple[int, ...]] = (3, 5)
+DEEP_RETRIEVAL_THRESHOLD: Final[int] = 10
 BOOTSTRAP_RESAMPLES = 2000
 BOOTSTRAP_SEED = 0
 CONFIDENCE = 0.95
@@ -74,6 +77,7 @@ class Prediction(BaseModel):
     version: Version | None = None
     payment: int | None = Field(default=None, ge=0)
     retrieved: list[str] = Field(default_factory=list)
+    retrieved_evidence: list[PageRef] = Field(default_factory=list)
     cited_clauses: list[str] = Field(default_factory=list)
     cited_evidence: list[PageRef] = Field(default_factory=list)
     latency_ms: float | None = Field(default=None, ge=0)
@@ -91,11 +95,13 @@ class CaseScore:
     payment_ok: bool
     recall_at: dict[int, float]
     reciprocal_rank: float
+    evidence_recall_at: dict[int, float]
     citation_precision: float | None
     citation_recall: float
     evidence_precision: float | None
     evidence_recall: float
     cost: float
+    total_pages: int | None = None
 
 
 def load_predictions(path: Path) -> dict[str, Prediction]:
@@ -172,11 +178,47 @@ def reciprocal_rank(expected: Sequence[str], retrieved: Sequence[str]) -> float:
     return 0.0
 
 
+def evidence_recall_at_k(
+    expected: set[tuple[str, int]], retrieved: Sequence[PageRef], k: int
+) -> float:
+    """Return the share of gold evidence pages found in the top k retrieved pages."""
+    if not expected:
+        return 0.0
+    top = {(p.doc_id, p.page) for p in retrieved[:k]}
+    return len(top & expected) / len(expected)
+
+
+def oracle_ceiling(cases: Sequence[CaseTuple], k: int) -> float:
+    """Return the mean maximum achievable clause recall@k across cases.
+
+    A case with G deciding clauses has at most min(k, G) / G recall@k.
+    """
+    if not cases:
+        return 0.0
+    return statistics.fmean(
+        min(k, len(case.deciding_clauses)) / len(case.deciding_clauses)
+        for case in cases
+    )
+
+
+def random_evidence_baseline(total_pages: Sequence[int], k: int) -> float:
+    """Return the mean random-order expected evidence recall@k across cases.
+
+    In a case with T total pages across all documents (evidence and distractor),
+    a uniformly random page ordering puts each gold page in the top k with
+    probability min(k, T) / T.
+    """
+    if not total_pages:
+        return 0.0
+    return statistics.fmean(min(k, pages) / pages for pages in total_pages)
+
+
 def score_case(
     case: CaseTuple,
     prediction: Prediction | None,
     evidence: set[tuple[str, int]],
     costs: CostMatrix,
+    total_pages: int | None = None,
 ) -> CaseScore:
     """Score one prediction, or a missing one, against its case.
 
@@ -185,6 +227,8 @@ def score_case(
         prediction: The system's prediction, or None if it gave none.
         evidence: The (doc_id, page) pairs that hold the case's deciding facts.
         costs: The decision cost matrix.
+        total_pages: Total page count across all documents in the case (evidence
+            and distractor), used to compute the random-order evidence baseline.
 
     Returns:
         The case's scores. A missing prediction fails everything and costs its row's maximum.
@@ -197,13 +241,15 @@ def score_case(
             decision_ok=False,
             version_ok=False,
             payment_ok=False,
-            recall_at=dict.fromkeys(K_VALUES, 0.0),
+            recall_at=dict.fromkeys(RETRIEVAL_K_VALUES, 0.0),
             reciprocal_rank=0.0,
+            evidence_recall_at=dict.fromkeys(EVIDENCE_K_VALUES, 0.0),
             citation_precision=None,
             citation_recall=0.0,
             evidence_precision=None,
             evidence_recall=0.0,
             cost=max(costs[case.expected_decision].values()),
+            total_pages=total_pages,
         )
     cited = prediction.cited_clauses
     relevant = [c for c in cited if any(covers(e, c) for e in expected)]
@@ -215,36 +261,49 @@ def score_case(
         decision_ok=prediction.decision == case.expected_decision,
         version_ok=prediction.version == case.version,
         payment_ok=prediction.payment == case.additional_payment,
-        recall_at={k: recall_at_k(expected, prediction.retrieved, k) for k in K_VALUES},
+        recall_at={
+            k: recall_at_k(expected, prediction.retrieved, k)
+            for k in RETRIEVAL_K_VALUES
+        },
         reciprocal_rank=reciprocal_rank(expected, prediction.retrieved),
+        evidence_recall_at={
+            k: evidence_recall_at_k(evidence, prediction.retrieved_evidence, k)
+            for k in EVIDENCE_K_VALUES
+        },
         citation_precision=len(relevant) / len(cited) if cited else None,
         citation_recall=len(found) / len(expected),
         evidence_precision=len(pages & evidence) / len(pages) if pages else None,
-        evidence_recall=len(pages & evidence) / len(evidence),
+        evidence_recall=len(pages & evidence) / len(evidence) if evidence else 0.0,
         cost=costs[case.expected_decision][prediction.decision],
+        total_pages=total_pages,
     )
 
 
-def bootstrap_interval(values: Sequence[float]) -> tuple[float, float]:
+def bootstrap_interval(
+    values: Sequence[float],
+    *,
+    resamples: int = BOOTSTRAP_RESAMPLES,
+    seed: int = BOOTSTRAP_SEED,
+    confidence: float = CONFIDENCE,
+) -> tuple[float, float]:
     """Return a percentile bootstrap interval for the mean, with a fixed seed.
 
     Args:
         values: One value per case.
+        resamples: Number of bootstrap draws.
+        seed: Fixed PRNG seed for reproducibility.
+        confidence: Two-sided confidence level in (0, 1).
 
     Returns:
-        The lower and upper bounds at the CONFIDENCE level.
+        The lower and upper bounds at the requested confidence level.
     """
     if not values:
         return 0.0, 0.0
-    rng = random.Random(BOOTSTRAP_SEED)
+    rng = random.Random(seed)
     n = len(values)
-    means = sorted(
-        sum(rng.choices(values, k=n)) / n for _ in range(BOOTSTRAP_RESAMPLES)
-    )
-    tail = (1 - CONFIDENCE) / 2
-    return means[int(tail * BOOTSTRAP_RESAMPLES)], means[
-        int((1 - tail) * BOOTSTRAP_RESAMPLES) - 1
-    ]
+    means = sorted(sum(rng.choices(values, k=n)) / n for _ in range(resamples))
+    tail = (1 - confidence) / 2
+    return means[int(tail * resamples)], means[int((1 - tail) * resamples) - 1]
 
 
 def _proportion(flags: Sequence[bool]) -> dict[str, Any]:
@@ -283,9 +342,18 @@ def summarise(scores: Sequence[CaseScore]) -> dict[str, Any]:
     """
     predicted = [s.prediction for s in scores if s.prediction is not None]
     has_retrieval = any(p.retrieved for p in predicted)
+    has_deep_retrieval = any(
+        len(p.retrieved) > DEEP_RETRIEVAL_THRESHOLD for p in predicted
+    )
+    has_retrieved_evidence = any(p.retrieved_evidence for p in predicted)
     has_evidence = any(p.cited_evidence for p in predicted)
     latencies = [p.latency_ms for p in predicted if p.latency_ms is not None]
     costs_usd = [p.cost_usd for p in predicted if p.cost_usd is not None]
+    active_retrieval_ks = tuple(
+        k
+        for k in RETRIEVAL_K_VALUES
+        if k <= DEEP_RETRIEVAL_THRESHOLD or has_deep_retrieval
+    )
 
     metrics: dict[str, Any] = {
         "decision_accuracy": _proportion([s.decision_ok for s in scores]),
@@ -309,10 +377,26 @@ def summarise(scores: Sequence[CaseScore]) -> dict[str, Any]:
         "citation_precision": _rate_metric(scores, lambda s: s.citation_precision),
         "citation_recall": _mean([s.citation_recall for s in scores]),
     }
+    cases = [s.case for s in scores]
+    for k in active_retrieval_ks:
+        metrics[f"recall@{k}_oracle_ceiling"] = oracle_ceiling(cases, k)
     if has_retrieval:
-        for k in K_VALUES:
+        for k in active_retrieval_ks:
             metrics[f"recall@{k}"] = _mean([s.recall_at[k] for s in scores])
         metrics["mrr"] = _mean([s.reciprocal_rank for s in scores])
+    page_counts = [
+        s.total_pages for s in scores if s.total_pages is not None and s.total_pages > 0
+    ]
+    if page_counts:
+        for k in EVIDENCE_K_VALUES:
+            metrics[f"evidence_recall@{k}_random_baseline"] = random_evidence_baseline(
+                page_counts, k
+            )
+    if has_retrieved_evidence:
+        for k in EVIDENCE_K_VALUES:
+            metrics[f"evidence_recall@{k}"] = _mean(
+                [s.evidence_recall_at[k] for s in scores]
+            )
     if has_evidence:
         metrics["evidence_precision"] = _rate_metric(
             scores, lambda s: s.evidence_precision
@@ -358,7 +442,22 @@ def summarise(scores: Sequence[CaseScore]) -> dict[str, Any]:
                 "payment_ok": s.payment_ok,
                 "cost": s.cost,
                 "citation_recall": s.citation_recall,
-                **({"mrr": s.reciprocal_rank} if has_retrieval else {}),
+                **(
+                    {
+                        **{f"recall@{k}": s.recall_at[k] for k in active_retrieval_ks},
+                        "mrr": s.reciprocal_rank,
+                    }
+                    if has_retrieval
+                    else {}
+                ),
+                **(
+                    {
+                        f"evidence_recall@{k}": s.evidence_recall_at[k]
+                        for k in EVIDENCE_K_VALUES
+                    }
+                    if has_retrieved_evidence
+                    else {}
+                ),
             }
             for s in scores
         ],
@@ -405,10 +504,27 @@ def markdown_report(result: dict[str, Any]) -> str:
         f"| Citation precision | {_fmt(m['citation_precision'])} |",
         f"| Citation recall | {_fmt(m['citation_recall'])} |",
     ]
-    for k in K_VALUES:
-        lines.append(f"| Recall@{k} | {_fmt(m.get(f'recall@{k}'))} |")
+    for k in RETRIEVAL_K_VALUES:
+        if k <= DEEP_RETRIEVAL_THRESHOLD or f"recall@{k}" in m:
+            lines.append(f"| Recall@{k} | {_fmt(m.get(f'recall@{k}'))} |")
+    ceiling_ks = [k for k in RETRIEVAL_K_VALUES if f"recall@{k}_oracle_ceiling" in m]
+    if ceiling_ks:
+        labels = " / ".join(
+            f"recall@{k}" if idx == 0 else f"@{k}" for idx, k in enumerate(ceiling_ks)
+        )
+        values = " / ".join(
+            f"{m[f'recall@{k}_oracle_ceiling']:.0%}" for k in ceiling_ks
+        )
+        lines.append(f"| Oracle ceiling ({labels}) | {values} |")
+    lines.append(f"| MRR | {_fmt(m.get('mrr'), percent=False)} |")
+    for k in EVIDENCE_K_VALUES:
+        baseline = m.get(f"evidence_recall@{k}_random_baseline")
+        if baseline is not None:
+            label = f"Evidence recall@{k} (random-order baseline {baseline:.0%})"
+        else:
+            label = f"Evidence recall@{k}"
+        lines.append(f"| {label} | {_fmt(m.get(f'evidence_recall@{k}'))} |")
     lines += [
-        f"| MRR | {_fmt(m.get('mrr'), percent=False)} |",
         f"| Evidence precision | {_fmt(m.get('evidence_precision'))} |",
         f"| Evidence recall | {_fmt(m.get('evidence_recall'))} |",
     ]
@@ -527,8 +643,18 @@ def run(predictions_path: Path, split: SplitChoice, name: str) -> Path:
 
     scores = []
     for case in cases:
-        evidence = {(e.doc_id, e.page) for e in load_content(case.case_id).evidence}
-        scores.append(score_case(case, predictions.get(case.case_id), evidence, costs))
+        content = load_content(case.case_id)
+        evidence = {(e.doc_id, e.page) for e in content.evidence}
+        total_pages = sum(len(doc.pages) for doc in content.documents)
+        scores.append(
+            score_case(
+                case,
+                predictions.get(case.case_id),
+                evidence,
+                costs,
+                total_pages=total_pages,
+            )
+        )
 
     result = summarise(scores)
     result["run"] = {
