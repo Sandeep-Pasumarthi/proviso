@@ -17,6 +17,7 @@ from proviso_core.rerank import (
     Reranker,
     RerankError,
 )
+from proviso_core.usage import bind_run_id
 
 
 def _settings(tmp_path: Path, **overrides: Any) -> Settings:
@@ -280,6 +281,7 @@ def test_usage_line_written_only_for_real_calls_without_query_or_text(
     record = json.loads(raw_lines[0])
     assert set(record) == {
         "ts",
+        "run_id",
         "kind",
         "model",
         "provider",
@@ -289,6 +291,7 @@ def test_usage_line_written_only_for_real_calls_without_query_or_text(
         "search_units",
         "latency_ms",
     }
+    assert record["run_id"] is None
     assert record["kind"] == "rerank"
     assert record["model"] == "cohere/rerank-4-fast"
     assert record["provider"] == "azure"
@@ -297,6 +300,12 @@ def test_usage_line_written_only_for_real_calls_without_query_or_text(
     assert record["cost"] == pytest.approx(0.0022)
     assert record["search_units"] == 1
     assert isinstance(record["latency_ms"], float)
+
+    with bind_run_id("run-rerank-99"):
+        reranker.rerank(f"{secret_query} second", candidates, top_n=1)
+    updated_lines = usage_path.read_text(encoding="utf-8").splitlines()
+    assert len(updated_lines) == 2
+    assert json.loads(updated_lines[1])["run_id"] == "run-rerank-99"
 
     logged = " ".join(r.getMessage() for r in caplog.records)
     assert secret_query not in logged

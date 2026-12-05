@@ -31,6 +31,7 @@ from pydantic import SecretStr, ValidationError
 from proviso_core.agent.config import ModelSpec, fallback_spec, model_specs
 from proviso_core.agent.deps import ModelRole, SchemaT
 from proviso_core.config import Settings
+from proviso_core.usage import current_run_id
 
 logger = logging.getLogger(__name__)
 
@@ -121,7 +122,11 @@ def _truncate(text: str, limit: int = MAX_REPAIR_ERROR_CHARS) -> str:
 def _format_pydantic_error(exc: ValidationError) -> str:
     parts: list[str] = []
     for err in exc.errors(include_input=False, include_url=False):
-        loc = ".".join(str(segment) for segment in err["loc"]) or "<root>"
+        segments = [str(segment) for segment in err["loc"]]
+        if err["type"] == "extra_forbidden" and segments:
+            # The unexpected key name comes from model output, which may quote documents.
+            segments[-1] = "<unexpected key>"
+        loc = ".".join(segments) or "<root>"
         parts.append(f"{loc}: {err['msg']} ({err['type']})")
     return "; ".join(parts) or "Validation failed"
 
@@ -140,13 +145,27 @@ def _format_validation_error(exc: BaseException | None) -> str:
             return _truncate(_format_pydantic_error(cause))
         if isinstance(cause, json.JSONDecodeError):
             return _truncate(f"Invalid JSON: {cause}")
-        if exc.llm_output:
-            # OutputParserException.args[0] embeds llm_output, which may quote documents.
-            if cause is not None:
-                return _truncate(f"{type(cause).__name__}: {cause}")
-            return "Model output failed schema parsing"
-        return _truncate(str(exc) or "Model output failed schema parsing")
-    return _truncate(str(exc) or type(exc).__name__)
+        # Any other parser message may embed model output (and so document text): type only.
+        if cause is not None:
+            return f"Model output failed schema parsing ({type(cause).__name__})"
+        return "Model output failed schema parsing"
+    # Refusals and other errors can echo document content in their message: type only.
+    return f"Model output failed schema parsing ({type(exc).__name__})"
+
+
+def _repair_error_text(exc: BaseException | None) -> str:
+    """Error text for the repair prompt only. It goes back to the model, never to logs or
+    raised errors, so it may keep detail (such as a parser message) that helps the repair."""
+    safe = _format_validation_error(exc)
+    if exc is None or isinstance(exc, (ValidationError, json.JSONDecodeError)):
+        return safe
+    cause = exc.__cause__
+    if isinstance(exc, OutputParserException) and isinstance(
+        cause, (ValidationError, json.JSONDecodeError)
+    ):
+        return safe
+    detail = str(cause) if cause is not None else str(exc)
+    return f"{safe}: {_truncate(detail)}" if detail else safe
 
 
 def _build_repair_messages(
@@ -373,7 +392,7 @@ class _StructuredModelRunnable(Runnable[Sequence[BaseMessage], SchemaT]):
         if parsed is not None:
             return parsed
 
-        first_error = _format_validation_error(parsing_error)
+        first_error = _repair_error_text(parsing_error)
         logger.warning(
             "structured output validation failed; retrying with repair",
             extra={
@@ -457,7 +476,7 @@ class _StructuredModelRunnable(Runnable[Sequence[BaseMessage], SchemaT]):
         if parsed is not None:
             return parsed
 
-        first_error = _format_validation_error(parsing_error)
+        first_error = _repair_error_text(parsing_error)
         logger.warning(
             "structured output validation failed; retrying with repair",
             extra={
@@ -590,6 +609,7 @@ class OpenRouterModelFactory:
 
         record = {
             "ts": datetime.now(UTC).isoformat(),
+            "run_id": current_run_id.get(),
             "kind": "llm",
             "role": role,
             "model": model,

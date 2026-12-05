@@ -29,6 +29,7 @@ import httpx2
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from proviso_core.config import Settings
+from proviso_core.usage import current_run_id
 
 logger = logging.getLogger(__name__)
 
@@ -482,6 +483,7 @@ class Reranker:
         usage_path.parent.mkdir(parents=True, exist_ok=True)
         record = {
             "ts": datetime.now(UTC).isoformat(),
+            "run_id": current_run_id.get(),
             "kind": "rerank",
             "model": self._settings.rerank_model,
             "provider": provider,

@@ -1472,9 +1472,18 @@ def test_signal_exception_propagates_with_no_partial_result(
             expand_parents=False,
         )
 
+    case_doc = _make_case_match("C042/C042-D01#0001", case_id="C042")
+    case_index = _StubIndex(
+        results_by_signal={
+            "dense": [case_doc],
+            "sparse": [case_doc],
+            "bm25": [case_doc],
+        },
+        signal_errors={failing_signal: RuntimeError(f"{failing_signal} unavailable")},
+    )
     with pytest.raises(RuntimeError, match=f"{failing_signal} unavailable"):
         hybrid_search_case(
-            index,
+            case_index,
             "hospital bill",
             case_id="C042",
             reranker=None,
@@ -1564,9 +1573,17 @@ def test_latency_ms_keys_non_negative_and_total_bounds_every_stage() -> None:
     for stage, val in full.latency_ms.items():
         assert full.latency_ms["total"] >= val, f"total < {stage}"
 
-    # 3. Case search with reranker (no expansion).
+    # 3. Case search with reranker (no expansion), over real case chunks.
+    case_doc = _make_case_match("C042/C042-D01#0001", case_id="C042")
+    case_index = _StubIndex(
+        results_by_signal={
+            "dense": [case_doc],
+            "sparse": [case_doc],
+            "bm25": [case_doc],
+        },
+    )
     case_res = hybrid_search_case(
-        index,
+        case_index,
         "hospital bill",
         case_id="C042",
         reranker=_StubReranker(),
